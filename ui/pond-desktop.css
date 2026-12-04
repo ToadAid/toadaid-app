@@ -2666,3 +2666,47 @@ body.is-modal-open { overflow: hidden; }
 .evidence-stage .evidence-card dt { color: var(--text-muted); }
 .evidence-stage .evidence-card dd { margin: 0; overflow-wrap: anywhere; }
 .evidence-stage .evidence-truth-line { position: relative; font-size: 12px; color: var(--text-soft); }
+
+/* Stage D-P35 — the footprints view: five lane tiles, a glowing consequence
+   trail, and lane columns of fixture footprints. Presentation-only; every rule
+   is scoped to .footprints-stage. Lane accents: proposed violet, refused coral,
+   observed amber, recorded teal, occurred mint. */
+
+.footprints-stage { --fp-proposed: 168, 140, 255; --fp-refused: 255, 120, 110; --fp-observed: 245, 190, 90; --fp-recorded: 90, 210, 220; --fp-occurred: 120, 230, 170; }
+.footprints-stage .footprints-summary-section,
+.footprints-stage .footprints-trail-section,
+.footprints-stage .footprints-lanes-section { position: relative; display: grid; gap: 10px; margin: 0 0 22px; }
+.footprints-stage h3 { font-size: 13px; margin: 0; letter-spacing: 0.04em; }
+.footprints-stage [data-footprint-lane="proposed"] { --fp: var(--fp-proposed); }
+.footprints-stage [data-footprint-lane="refused"] { --fp: var(--fp-refused); }
+.footprints-stage [data-footprint-lane="observed"] { --fp: var(--fp-observed); }
+.footprints-stage [data-footprint-lane="recorded"] { --fp: var(--fp-recorded); }
+.footprints-stage [data-footprint-lane="occurred"] { --fp: var(--fp-occurred); }
+.footprints-stage .footprints-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.footprints-stage .footprints-tile { position: relative; display: grid; gap: 4px; padding: 14px 14px 12px; border: 1px solid rgba(var(--fp), 0.35); border-radius: 14px; background: linear-gradient(160deg, rgba(var(--fp), 0.14), rgba(2, 13, 16, 0.62) 62%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.25); overflow: hidden; transition: transform 160ms ease, border-color 160ms ease; }
+.footprints-stage .footprints-tile:hover { transform: translateY(-2px); border-color: rgba(var(--fp), 0.7); }
+.footprints-stage .footprints-tile::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, rgba(var(--fp), 0.95), transparent); }
+.footprints-stage .footprints-tile strong { font-size: 30px; line-height: 1; color: rgb(var(--fp)); font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(var(--fp), 0.45); }
+.footprints-stage .footprints-tile span { font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-soft); }
+.footprints-stage .footprints-tile small { font-size: 11px; line-height: 1.4; color: var(--text-muted); }
+.footprints-stage .footprints-trail-note { margin: 0; font-size: 12px; color: var(--text-muted); }
+.footprints-stage .footprints-trail { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 14px; margin: 0; padding: 26px 4px 6px; list-style: none; overflow-x: auto; }
+.footprints-stage .footprints-trail::before { content: ""; position: absolute; left: 12px; right: 12px; top: 12px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(var(--fp-proposed), 0.9), rgba(var(--fp-occurred), 0.9) 45%, rgba(var(--fp-recorded), 0.9)); box-shadow: 0 0 14px rgba(var(--fp-recorded), 0.5); }
+.footprints-stage .footprints-step { position: relative; display: grid; gap: 4px; padding: 12px; border: 1px solid rgba(var(--fp), 0.4); border-radius: 12px; background: rgba(2, 13, 16, 0.66); backdrop-filter: blur(6px); }
+.footprints-stage .footprints-step::before { content: ""; position: absolute; top: -20px; left: 14px; width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--fp)); box-shadow: 0 0 0 4px rgba(var(--fp), 0.18), 0 0 16px rgba(var(--fp), 0.8); }
+.footprints-stage .footprints-step-lane { font-size: 10px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: rgb(var(--fp)); }
+.footprints-stage .footprints-step strong { font-size: 13px; }
+.footprints-stage .footprints-step small { font-size: 11px; color: var(--text-muted); overflow-wrap: anywhere; }
+.footprints-stage .footprints-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; align-items: start; }
+.footprints-stage .footprints-lane { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-top: 2px solid rgba(var(--fp), 0.85); border-radius: 14px; background: rgba(2, 13, 16, 0.5); }
+.footprints-stage .footprints-lane header { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: baseline; }
+.footprints-stage .footprints-lane h4 { margin: 0; font-size: 14px; color: rgb(var(--fp)); }
+.footprints-stage .footprints-count { font-size: 12px; font-family: var(--mono); padding: 2px 8px; border-radius: 999px; background: rgba(var(--fp), 0.16); color: rgb(var(--fp)); }
+.footprints-stage .footprints-lane header p { grid-column: 1 / -1; margin: 0; font-size: 11px; line-height: 1.45; color: var(--text-muted); }
+.footprints-stage .footprints-lane ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; max-height: 420px; overflow-y: auto; }
+.footprints-stage .footprint { display: grid; gap: 3px; padding: 8px 10px; border-left: 2px solid rgba(var(--fp), 0.7); border-radius: 0 8px 8px 0; background: rgba(var(--fp), 0.06); }
+.footprints-stage .footprint-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 10px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.footprints-stage .footprint-confined { color: rgb(var(--fp-observed)); }
+.footprints-stage .footprint-ref { font-size: 12px; font-weight: 600; }
+.footprints-stage .footprint-reason { font-size: 10px; color: var(--text-muted); overflow-wrap: anywhere; }
+.footprints-stage .footprints-truth-line { position: relative; font-size: 12px; color: var(--text-soft); }

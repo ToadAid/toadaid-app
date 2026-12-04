@@ -107,8 +107,8 @@ assert.match(
 // hand-written script tags — the module script set is unchanged, and the
 // frozen lane and renderer modules are untouched files on disk.
 assert.doesNotMatch(html, /onclick=/);
-assert.equal((html.match(/<script type="module"/g) || []).length, 25,
-  "the module script set is unchanged — widened in D-P32, D-P33 and D-P34: the additive docking-lane, scopes-view and evidence-view renderers join it (frozen files untouched on disk preserved)");
+assert.equal((html.match(/<script type="module"/g) || []).length, 26,
+  "the module script set is unchanged — widened in D-P32, D-P33, D-P34 and D-P35: the additive docking-lane, scopes-view, evidence-view and footprints-view renderers join it (frozen files untouched on disk preserved)");
 for (const untouched of [
   "ui/pond-shell.js",
   "ui/pond-agents-view.js",
