@@ -202,7 +202,7 @@ assert.equal(ui.includes("forge"), false, "the evidence view must not reuse the 
 for (const forbidden of ["fetch(", "WebSocket", "localStorage", "sessionStorage", "innerHTML", "addEventListener", "JSON.stringify"]) {
   assert.equal(ui.includes(forbidden), false, forbidden);
 }
-const block = css.slice(css.indexOf("Stage D-P34"));
+const block = css.slice(css.indexOf("Stage D-P34"), css.indexOf("Stage D-P35")); /* D-P35 recorded seam: the block ends where the footprints block begins */
 assert.ok(block.length > 0);
 for (const rule of block.split("\n").filter((l) => l.includes("{") && !l.trim().startsWith("/*"))) {
   assert.ok(rule.trim().startsWith(".evidence-stage"), `D-P34 rule must stay evidence-stage scoped: ${rule}`);

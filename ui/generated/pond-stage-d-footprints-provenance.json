@@ -1,0 +1,22 @@
+{
+  "record": "src/footprints/pond-stage-d-footprints-record.ts",
+  "inputs": [
+    "src/fixtures/stage-d-p17-pond-delivery.ts",
+    "src/fixtures/stage-d-p18-pond-dispatch.ts",
+    "src/fixtures/stage-d-p19-pond-receipts.ts",
+    "src/fixtures/stage-d-p20-pond-transport.ts"
+  ],
+  "renderedStages": [
+    "D-P35"
+  ],
+  "contractVersions": [
+    "pond-footprints-view-d-p35"
+  ],
+  "bundler": {
+    "name": "esbuild",
+    "version": "0.28.2"
+  },
+  "authority": "none",
+  "runtimeActivationPosture": "not_included",
+  "note": "In-memory consequence-history presentation only; the view sorts committed D-P17..D-P20 fixture assessments into proposed, refused, observed, recorded and occurred without sending, storing or auditing anything; fixture footprints are never real user activity."
+}
