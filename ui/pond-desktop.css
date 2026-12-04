@@ -2710,3 +2710,95 @@ body.is-modal-open { overflow: hidden; }
 .footprints-stage .footprint-ref { font-size: 12px; font-weight: 600; }
 .footprints-stage .footprint-reason { font-size: 10px; color: var(--text-muted); overflow-wrap: anywhere; }
 .footprints-stage .footprints-truth-line { position: relative; font-size: 12px; color: var(--text-soft); }
+
+/* Shell polish S1 — side panel. Presentation-only restyle of the existing nav:
+   a wider column so no label or status escapes its tab, glass-and-grid panel
+   background, chip icons, status pills and a lit current tab. No markup,
+   behaviour or authority change. */
+
+.pond-shell { grid-template-columns: 212px minmax(560px, 1fr) 310px; }
+.side-nav {
+  position: relative;
+  overflow: hidden;
+  margin: 18px 0 24px 20px;
+  padding: 20px 12px 14px;
+  border: 1px solid rgba(99, 244, 224, 0.28);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(99, 244, 224, 0.07), transparent 120px),
+    repeating-linear-gradient(0deg, rgba(99, 244, 224, 0.035) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(99, 244, 224, 0.035) 0 1px, transparent 1px 22px),
+    linear-gradient(165deg, rgba(3, 22, 26, 0.94), rgba(2, 12, 15, 0.9) 55%, rgba(5, 26, 28, 0.86));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 40px rgba(50, 201, 194, 0.05), 18px 0 46px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.side-nav::before { content: ""; position: absolute; top: 18px; bottom: 18px; right: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(99, 244, 224, 0.7), rgba(168, 140, 255, 0.5), transparent); pointer-events: none; }
+.side-nav::after { content: ""; position: absolute; inset: -40% -60% auto auto; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(67, 232, 242, 0.12), transparent 70%); pointer-events: none; }
+.nav-list { position: relative; z-index: 1; gap: 4px; }
+.nav-item {
+  position: relative;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 11px;
+  row-gap: 3px;
+  min-height: 52px;
+  padding: 8px 10px 8px 8px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.nav-item > span:not(.nav-symbol) { grid-column: 2; grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; }
+.nav-item small {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: 1px 7px;
+  overflow: hidden;
+  border: 1px solid rgba(99, 244, 224, 0.16);
+  border-radius: 999px;
+  background: rgba(99, 244, 224, 0.05);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav-symbol {
+  grid-row: 1 / 3;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(99, 244, 224, 0.3);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(67, 232, 242, 0.14), rgba(2, 13, 16, 0.6));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.nav-item[href]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(99, 244, 224, 0.1) 50%, transparent 70%); transform: translateX(-100%); transition: transform 420ms ease; pointer-events: none; }
+.nav-item[href]:hover { border-color: rgba(99, 244, 224, 0.3); background: rgba(67, 232, 242, 0.05); transform: none; }
+.nav-item[href]:hover::after { transform: translateX(100%); }
+.nav-item[href]:hover .nav-symbol { border-color: rgba(99, 244, 224, 0.7); box-shadow: 0 0 14px rgba(67, 232, 242, 0.35); transform: scale(1.05); }
+.nav-item.is-current {
+  border-color: rgba(99, 244, 224, 0.45);
+  background: linear-gradient(95deg, rgba(67, 232, 242, 0.18), rgba(67, 232, 242, 0.04) 70%, transparent);
+  box-shadow: inset 3px 0 0 var(--green), 0 0 22px rgba(67, 232, 242, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.nav-item.is-current small { border-color: rgba(120, 230, 170, 0.45); background: rgba(120, 230, 170, 0.12); }
+.is-current .nav-symbol { background: linear-gradient(145deg, rgba(120, 230, 170, 0.28), rgba(2, 13, 16, 0.6)); box-shadow: 0 0 16px var(--green-soft), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.nav-item.is-later { opacity: 0.62; }
+.nav-item.is-later .nav-symbol { border-style: dashed; background: transparent; box-shadow: none; }
+.nav-item.is-later small { border-style: dashed; }
+.nav-divider { position: relative; z-index: 1; margin: 18px 6px 14px; }
+.nav-subtitle { position: relative; z-index: 1; margin: 0 8px 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; }
+.nav-secondary { position: relative; z-index: 1; gap: 4px; padding-inline: 4px; }
+.nav-secondary li { align-items: center; gap: 8px; min-width: 0; padding: 4px 6px 4px 8px; border: 1px dashed rgba(99, 244, 224, 0.12); border-radius: 9px; font-size: 13px; line-height: 1.6; }
+.nav-secondary small { flex: none; padding: 0 6px; border: 1px dashed rgba(99, 244, 224, 0.18); border-radius: 999px; font-family: var(--mono); font-size: 10px; }
+.host-note { position: relative; z-index: 1; border-radius: 12px; background: linear-gradient(145deg, rgba(11, 54, 58, 0.35), rgba(2, 13, 16, 0.5)); }
+@media (max-width: 1180px) {
+  .pond-shell { grid-template-columns: 188px minmax(0, 1fr); }
+  .side-nav { margin: 0; border-radius: 0; }
+}
+@media (max-width: 800px) {
+  .side-nav { margin: 0; padding: 10px 13px; border-radius: 0; overflow-x: auto; overflow-y: hidden; }
+  .side-nav::before, .side-nav::after { display: none; }
+  .nav-item { width: 136px; }
+}
