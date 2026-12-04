@@ -31,6 +31,18 @@ const validRecord = (source) =>
   source.law?.renderingOrRetrievalIsRelease === false &&
   source.law?.proofConfersAuthority === false;
 
+// D-P33-R1: the fixture-only cut accepts exactly the committed fixture record.
+// Same principals, scope identities and order, cell-to-column binding,
+// visibility vocabulary, record refs, source posture and authority-none law.
+// Any read that throws (hostile getter, cycle) is simply "not the fixture".
+const matchesCommittedFixture = (source) => {
+  try {
+    return JSON.stringify(source) === JSON.stringify(record);
+  } catch {
+    return false;
+  }
+};
+
 export const renderPondScopesView = (
   doc = (typeof document !== "undefined" ? document : undefined),
   projectionSource = record,
@@ -47,18 +59,25 @@ export const renderPondScopesView = (
     active.replaceChildren(text(doc, "p", "cockpit-note", "Withheld"));
     kinds.replaceChildren();
     grid.replaceChildren();
+    delete active.dataset.scopeKind;
     truthLine.textContent = `Unavailable — ${reason}`;
     root.dataset.scopesRenderPosture = "fail_closed";
     root.dataset.authority = "none";
     return false;
   };
 
-  if (
-    projectionSource === null ||
-    typeof projectionSource !== "object" ||
-    root.dataset.scopesRecordVersion !== projectionSource.contractVersion ||
-    !validRecord(projectionSource)
-  ) return failClosed("projection record failed validation");
+  let accepted = false;
+  try {
+    accepted =
+      projectionSource !== null &&
+      typeof projectionSource === "object" &&
+      root.dataset.scopesRecordVersion === projectionSource.contractVersion &&
+      validRecord(projectionSource) &&
+      matchesCommittedFixture(projectionSource);
+  } catch {
+    accepted = false;
+  }
+  if (!accepted) return failClosed("projection record failed validation");
 
   const current = projectionSource.activeScope;
   active.replaceChildren(

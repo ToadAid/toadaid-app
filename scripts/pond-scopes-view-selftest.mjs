@@ -130,6 +130,63 @@ const makeDom = () => {
   assert.equal(root.dataset.scopesRenderPosture, "fail_closed");
 }
 
+// 4b. D-P33-R1 adversarial cases: the renderer accepts only the exact
+// committed fixture projection; every other record fails closed, clears the
+// presentation, keeps authority none, and never throws.
+const mutate = (fn) => { const bad = clone(generatedRecord); fn(bad); return bad; };
+const adversarial = {
+  "null grid cell": mutate((r) => { r.grid[0].cells[1] = null; }),
+  "malformed grid cell": mutate((r) => { r.grid[1].cells[2] = { scopeRef: 7 }; }),
+  "reordered scope cells": mutate((r) => { r.grid[0].cells.reverse(); }),
+  "duplicate scope cell": mutate((r) => { r.grid[0].cells[1] = clone(r.grid[0].cells[0]); }),
+  "reordered scope headings": mutate((r) => { r.scopes.reverse(); }),
+  "reordered principals": mutate((r) => { r.principals.reverse(); }),
+  "unknown visibility": mutate((r) => { r.grid[0].cells[0].visibility = "sees_everything"; }),
+  "cross-personal visibility": mutate((r) => {
+    r.grid[0].cells[1].visibility = "sees_only_scope_owned_records";
+    r.grid[0].cells[1].includedRecordRefs = [...r.grid[1].cells[1].includedRecordRefs];
+  }),
+  "wrong included record refs": mutate((r) => { r.grid[1].cells[4].includedRecordRefs = ["record:other"]; }),
+  "wrong source identity": mutate((r) => { r.source.sourceId = "pond:live:somewhere-else"; }),
+  "wrong source kind": mutate((r) => { r.source.sourceKind = "network"; }),
+};
+for (const [name, bad] of Object.entries(adversarial)) {
+  const { doc, root, parts } = makeDom();
+  let result;
+  assert.doesNotThrow(() => { result = renderPondScopesView(doc, bad); }, name);
+  assert.equal(result, false, name);
+  assert.equal(root.dataset.scopesRenderPosture, "fail_closed", name);
+  assert.equal(root.dataset.authority, "none", name);
+  assert.equal(parts.grid.children.length, 0, name);
+  assert.equal(parts.kinds.children.length, 0, name);
+  assert.match(parts.truth.textContent, /^Unavailable/, name);
+}
+{
+  // hostile record: a throwing getter must fail closed, not throw
+  const { doc, root } = makeDom();
+  const hostile = clone(generatedRecord);
+  Object.defineProperty(hostile, "grid", { get() { throw new Error("boom"); }, enumerable: true });
+  assert.doesNotThrow(() => renderPondScopesView(doc, hostile));
+  assert.equal(renderPondScopesView(doc, hostile), false);
+  assert.equal(root.dataset.authority, "none");
+}
+{
+  // invalid projection after a previously successful render clears it
+  const { doc, root, parts } = makeDom();
+  assert.equal(renderPondScopesView(doc), true);
+  assert.equal(parts.grid.children.length, 1);
+  assert.equal(parts.active.dataset.scopeKind, "project");
+  assert.equal(renderPondScopesView(doc, adversarial["reordered scope cells"]), false);
+  assert.equal(root.dataset.scopesRenderPosture, "fail_closed");
+  assert.equal(root.dataset.authority, "none");
+  assert.equal(parts.grid.children.length, 0);
+  assert.equal(parts.kinds.children.length, 0);
+  assert.equal(parts.active.dataset.scopeKind, undefined);
+  assert.match(JSON.stringify(parts.active), /Withheld/);
+  assert.doesNotMatch(JSON.stringify(parts.active), /Project X/);
+  assert.match(parts.truth.textContent, /^Unavailable/);
+}
+
 // 5. Shell and nav: Scopes leaves "Later" for a read-only view link, and the
 // shell routes #pond-scopes without disturbing the agents route.
 const [html, css, ui, shellJs, packageJson] = await Promise.all([
@@ -182,4 +239,4 @@ assert.match(
   "the D-P33 step must land after D-P32 in lane order",
 );
 
-console.log("POND_STAGE_DP33_SCOPES_VIEW_SELFTEST_PASS · 7 blocks");
+console.log("POND_STAGE_DP33_SCOPES_VIEW_SELFTEST_PASS · 7 blocks + R1 adversarial");
