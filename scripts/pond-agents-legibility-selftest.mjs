@@ -99,15 +99,16 @@ const steps = (ci.match(/Verify Stage D-P30 presentation touch-ups/g) || []).len
 assert.equal(steps, 2, "the D-P30 step must run in both verify jobs");
 assert.match(
   ci,
-  /Verify Stage D-P29 home posture block[\s\S]{0,300}Verify Stage D-P30 presentation touch-ups[\s\S]{0,300}Check committed diff whitespace/,
+  // Widened in D-P33: the additive test:stage-d-p33 step lands after D-P32 (P30→gate 300→500, recorded seam).
+  /Verify Stage D-P29 home posture block[\s\S]{0,300}Verify Stage D-P30 presentation touch-ups[\s\S]{0,500}Check committed diff whitespace/,
 );
 
 // 8. The cut is presentation-only: no behavior, no new affordances, no
 // hand-written script tags — the module script set is unchanged, and the
 // frozen lane and renderer modules are untouched files on disk.
 assert.doesNotMatch(html, /onclick=/);
-assert.equal((html.match(/<script type="module"/g) || []).length, 23,
-  "the module script set is unchanged — widened in D-P32: the additive docking-lane renderer joins it (frozen files untouched on disk preserved)");
+assert.equal((html.match(/<script type="module"/g) || []).length, 24,
+  "the module script set is unchanged — widened in D-P32 and D-P33: the additive docking-lane and scopes-view renderers join it (frozen files untouched on disk preserved)");
 for (const untouched of [
   "ui/pond-shell.js",
   "ui/pond-agents-view.js",
