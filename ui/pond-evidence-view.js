@@ -15,6 +15,7 @@ const QUESTION_IDS = ["know", "origin", "scope", "verified", "uncertain"];
 const MAX_DEPTH = 6;
 const MAX_NODES = 800;
 const MAX_STRING = 240;
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 // Bounded structural copy. Throws on anything that is not plain data.
 const snapshot = (value) => {
@@ -41,8 +42,10 @@ const snapshot = (value) => {
     }
     if (Object.getOwnPropertySymbols(input).length > 0) throw new Error("symbol");
     const keys = Object.getOwnPropertyNames(input).filter((key) => !(isArray && key === "length"));
-    const out = isArray ? [] : {};
+    // Null-prototype objects: no own key can rewire the snapshot's prototype.
+    const out = isArray ? [] : Object.create(null);
     for (const key of keys) {
+      if (FORBIDDEN_KEYS.has(key)) throw new Error("prototype-key");
       const descriptor = Object.getOwnPropertyDescriptor(input, key);
       if (!descriptor || !("value" in descriptor) || !descriptor.enumerable) throw new Error("accessor");
       if (isArray && !/^(0|[1-9]\d*)$/.test(key)) throw new Error("array-key");
@@ -114,7 +117,7 @@ const card = (doc, s, entry, questions) => {
   const sections = [
     [questions[0], [["Subject revision", entry.subject.subjectRevision], ["Status", SUMMARY[entry.state]], ["Observation", when]]],
     [questions[1], [["Source", entry.source.sourceRef], ["Class", `${entry.source.sourceClass} · ${entry.source.projectionMechanism}`], ["Trust", entry.source.trustPosture]]],
-    [questions[2], [["Subject", entry.subject.subjectRef], ["Scope", entry.scopeRef], ["Applicability", entry.applicability]]],
+    [questions[2], [["Subject", entry.subject.subjectRef], ["Source scope", entry.scopeRef], ["Applicability", entry.applicability]]],
     [questions[3], [["Verified here", "0 — not independently verified by this workspace"], ["Meaning", "not a judgment of validity"], ["References", entry.evidence.length === 0 ? "none listed" : entry.evidence.map((r) => r.evidenceRef).join(", ")], ["Binding check", entry.subject.bindingComparison]]],
     [questions[4], [["Outcome", entry.canonicalOutcome ?? "none — observation is fresh"], ["Redaction", entry.redactionPosture], ["Basis", o.freshnessBasis ?? "—"]]],
   ];
@@ -181,7 +184,7 @@ export const renderPondEvidenceView = (
     return node;
   };
   summary.replaceChildren(
-    tile("known and current", count((e) => e.state === "fresh"), "known"),
+    tile("fixture-declared fresh", count((e) => e.state === "fresh"), "known"),
     tile("uncertain or unavailable", count((e) => e.state !== "fresh"), "uncertain"),
     tile("independently verified here", count((e) => e.verifiedCount > 0), "verified"),
   );

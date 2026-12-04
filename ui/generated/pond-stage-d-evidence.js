@@ -225,7 +225,7 @@ var pondStageDEvidenceRecord = Object.freeze({
   questions: Object.freeze([
     Object.freeze({ id: "know", title: "What do we know?", plainWords: "The subject and revision this projection describes, and whether the observation is current." }),
     Object.freeze({ id: "origin", title: "Where did it come from?", plainWords: "The fixture source and mechanism that produced the projection." }),
-    Object.freeze({ id: "scope", title: "What subject and scope?", plainWords: "The subject it concerns and the scope that owns it." }),
+    Object.freeze({ id: "scope", title: "What subject and scope?", plainWords: "The subject it concerns and the source scope the fixture declares for it." }),
     Object.freeze({ id: "verified", title: "What has been verified?", plainWords: "Nothing has been independently verified by this workspace. Evidence is listed as a reference only — that is not a judgment that the evidence is invalid." }),
     Object.freeze({ id: "uncertain", title: "What is uncertain or unavailable?", plainWords: "Anything stale, missing, unknown or in conflict — with no winner chosen." })
   ]),

@@ -136,6 +136,38 @@ for (const [name, bad] of Object.entries(adversarial)) {
   }
 }
 {
+  // D-P34-R1: own enumerable prototype-related keys, root and nested, fail closed —
+  // including after a successful render.
+  const own = (target, key) => Object.defineProperty(target, key, { value: { inherited: true }, enumerable: true, writable: true, configurable: true });
+  const cases = {};
+  for (const key of ["__proto__", "constructor", "prototype"]) {
+    cases[`root ${key}`] = own(clone(generatedRecord), key);
+    const nested = clone(generatedRecord); own(nested.entries[0], key); cases[`nested ${key}`] = nested;
+    const deep = clone(generatedRecord); own(deep.entries[0].subject, key); cases[`deep ${key}`] = deep;
+  }
+  const parsed = JSON.parse(JSON.stringify(generatedRecord).replace(/^\{/, '{"__proto__":{"x":1},'));
+  assert.ok(Object.hasOwn(parsed, "__proto__"));
+  cases["JSON.parse own __proto__"] = parsed;
+  for (const [name, bad] of Object.entries(cases)) {
+    const { doc, root, parts } = makeDom();
+    assert.equal(renderPondEvidenceView(doc), true, name);
+    let result;
+    assert.doesNotThrow(() => { result = renderPondEvidenceView(doc, bad); }, name);
+    assert.equal(result, false, name);
+    assert.equal(root.dataset.evidenceRenderPosture, "fail_closed", name);
+    assert.equal(root.dataset.authority, "none", name);
+    assert.equal(parts.cards.children.length, 0, name);
+  }
+  // Wording: fixture truth, not current runtime truth or canonical ownership.
+  const { doc, parts } = makeDom();
+  assert.equal(renderPondEvidenceView(doc), true);
+  const shown = JSON.stringify(parts.summary) + JSON.stringify(parts.cards);
+  assert.match(shown, /fixture-declared fresh/);
+  assert.doesNotMatch(shown, /known and current/);
+  assert.match(shown, /Source scope/);
+  assert.doesNotMatch(shown, /scope that owns/);
+}
+{
   // Invalid after success clears the view.
   const { doc, root, parts } = makeDom();
   assert.equal(renderPondEvidenceView(doc), true);
