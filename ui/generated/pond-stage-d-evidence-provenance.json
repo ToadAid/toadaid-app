@@ -1,0 +1,21 @@
+{
+  "record": "src/evidence/pond-stage-d-evidence-record.ts",
+  "inputs": [
+    "src/contracts/pond-projection-envelope.ts",
+    "src/fixtures/stage-a4-projection-envelope.ts"
+  ],
+  "renderedStages": [
+    "D-P34"
+  ],
+  "contractVersions": [
+    "pond-evidence-view-d-p34",
+    "pond-projection-envelope-a4"
+  ],
+  "bundler": {
+    "name": "esbuild",
+    "version": "0.28.2"
+  },
+  "authority": "none",
+  "runtimeActivationPosture": "not_included",
+  "note": "In-memory evidence presentation only; the view shows the A4 projection-envelope matrix without verifying evidence, contacting any source, releasing any record, or selecting a winner among conflicting observations."
+}

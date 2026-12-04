@@ -158,6 +158,9 @@ jobs:
       - name: Verify Stage D-P33 scopes view
         run: npm run test:stage-d-p33
 
+      - name: Verify Stage D-P34 evidence view
+        run: npm run test:stage-d-p34
+
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}
         env:
@@ -314,6 +317,9 @@ jobs:
 
       - name: Verify Stage D-P33 scopes view
         run: npm run test:stage-d-p33
+
+      - name: Verify Stage D-P34 evidence view
+        run: npm run test:stage-d-p34
 
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}
