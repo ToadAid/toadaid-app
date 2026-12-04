@@ -155,7 +155,7 @@ assert.match(shellJs, /view === "footprints"\s*\n\s*\? "#pond-footprints"/);
 for (const forbidden of ["fetch(", "WebSocket", "localStorage", "sessionStorage", "indexedDB", "innerHTML", "addEventListener", "JSON.stringify", "postMessage"]) {
   assert.equal(ui.includes(forbidden), false, forbidden);
 }
-const block = css.slice(css.indexOf("Stage D-P35"));
+const block = css.slice(css.indexOf("Stage D-P35"), css.indexOf("Shell polish S1") < 0 ? undefined : css.indexOf("Shell polish S1")); /* S1 recorded seam: the block ends where the side-panel polish begins */
 assert.ok(block.length > 0);
 for (const rule of block.split("\n").filter((l) => l.includes("{") && !l.trim().startsWith("/*"))) {
   assert.ok(rule.trim().startsWith(".footprints-stage"), `D-P35 rule must stay footprints-stage scoped: ${rule}`);
