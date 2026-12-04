@@ -67,7 +67,7 @@ assert.ok(summaryAt > asideOpen, "summary card must sit on the Home context pane
 
 // 5. The shell wires the fourth view: supported view, hash map, title, and
 // context, with the agents case additive to the existing three.
-assert.match(shellJs, /new Set\(\["home", "world", "knowledge", "agents"(?:, "scopes")?(?:, "evidence")?\]\)/ /* widened in D-P33 and D-P34: the additive scopes and evidence views join the supported set (recorded seam) */);
+assert.match(shellJs, /new Set\(\["home", "world", "knowledge", "agents"(?:, "scopes")?(?:, "evidence")?(?:, "footprints")?\]\)/ /* widened in D-P33, D-P34 and D-P35: the additive scopes, evidence and footprints views join the supported set (recorded seam) */);
 assert.match(shellJs, /"#pond-agents": "agents"/);
 assert.match(shellJs, /view === "agents"\s*\n\s*\? "Agents"/);
 assert.match(shellJs, /<span>Governed agents<\/span><small>Fixture projection · authority none<\/small>/);
@@ -115,7 +115,7 @@ assert.match(
   ci,
   // The window to the whitespace gate widened again in D-P31 (the additive
   // test:stage-d-p31 step lands after D-P30 in both verify jobs).
-  /Verify Stage D-P24[\s\S]{0,160}Verify Stage D-P25[\s\S]{0,120}Verify Stage D-P26[\s\S]{0,800}Check committed diff whitespace/,
+  /Verify Stage D-P24[\s\S]{0,160}Verify Stage D-P25[\s\S]{0,120}Verify Stage D-P26[\s\S]{0,1000}Check committed diff whitespace/, /* window widened 800→1000 in D-P35 (recorded seam: the additive footprints step lands before the gate) */
   "the Stage D steps must keep their lane order (the D-P27 steps land after D-P26)",
 );
 

@@ -10,7 +10,7 @@ const walletStatus = document.querySelector("#wallet-status");
 const heroArt = document.querySelector(".imagined-world-art");
 const loreIslands = [...document.querySelectorAll(".lore-island")];
 
-const supportedViews = new Set(["home", "world", "knowledge", "agents", "scopes", "evidence"]);
+const supportedViews = new Set(["home", "world", "knowledge", "agents", "scopes", "evidence", "footprints"]);
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
@@ -23,6 +23,7 @@ const viewByHash = Object.freeze({
   "#pond-agents": "agents",
   "#pond-scopes": "scopes",
   "#pond-evidence": "evidence",
+  "#pond-footprints": "footprints",
 });
 
 const viewFromHash = () => viewByHash[window.location.hash] || "home";
@@ -71,7 +72,9 @@ const setView = (view, { moveFocus = false } = {}) => {
             ? "Scopes"
             : view === "evidence"
               ? "Evidence"
-              : "Tobyworld";
+              : view === "footprints"
+                ? "Footprints"
+                : "Tobyworld";
   }
 
   if (topbarContext) {
@@ -85,7 +88,9 @@ const setView = (view, { moveFocus = false } = {}) => {
             ? "<span>Scope isolation</span><small>Fixture projection · authority none</small>"
             : view === "evidence"
               ? "<span>Evidence state</span><small>Fixture projection · authority none</small>"
-              : "<span>Project X</span><small>Project · static fixture</small>";
+              : view === "footprints"
+                ? "<span>Consequence history</span><small>Fixture footprints · not user activity</small>"
+                : "<span>Project X</span><small>Project · static fixture</small>";
   }
 
   if (moveFocus) {
@@ -107,7 +112,9 @@ for (const link of viewLinks) {
             ? "#pond-scopes"
             : view === "evidence"
               ? "#pond-evidence"
-              : "#pond-home";
+              : view === "footprints"
+                ? "#pond-footprints"
+                : "#pond-home";
     window.history.pushState({ pondView: view }, "", hash);
     setView(view, { moveFocus: true });
   });
