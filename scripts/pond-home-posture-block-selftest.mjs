@@ -96,8 +96,8 @@ assert.ok(html.slice(asideClose, asideClose + 300).includes('class="voice-dock"'
 // and no hand-written script tags.
 assert.doesNotMatch(html, /onclick=/);
 assert.doesNotMatch(html, /onchange=/);
-assert.equal((html.match(/<script type="module"/g) || []).length, 26,
-  "the module script set is unchanged — widened in D-P32, D-P33, D-P34 and D-P35: the additive docking-lane, scopes-view, evidence-view and footprints-view renderers join it (frozen files untouched on disk preserved)");
+assert.equal((html.match(/<script type="module"/g) || []).length, 27,
+  "the module script set is unchanged — widened in D-P32, D-P33, D-P34, D-P35 and D-P36: the additive docking-lane, scopes-view, evidence-view, footprints-view and connections-view renderers join it (frozen files untouched on disk preserved)");
 
 // 6. The stylesheet carries the posture-block rules and reuses the D-P28
 // lane-stack affordance; the pre-ladder typography ladder stays intact.
@@ -134,7 +134,7 @@ assert.match(
   // The D-P29→gate window is a floor, not an exact total: later
   // presentation cuts land between D-P29 and the gate. Widened in D-P32
   // (the additive test:stage-d-p32 step lands after D-P31).
-  /Verify Stage D-P28 chat surface[\s\S]{0,300}Verify Stage D-P29 home posture block[\s\S]{0,600}Check committed diff whitespace/,
+  /Verify Stage D-P28 chat surface[\s\S]{0,300}Verify Stage D-P29 home posture block[\s\S]{0,700}Check committed diff whitespace/ /* window widened 600→700 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
 );
 
 // 8. Nothing outside the presentation surface moved: the frozen lane and

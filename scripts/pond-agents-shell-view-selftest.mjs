@@ -67,7 +67,7 @@ assert.ok(summaryAt > asideOpen, "summary card must sit on the Home context pane
 
 // 5. The shell wires the fourth view: supported view, hash map, title, and
 // context, with the agents case additive to the existing three.
-assert.match(shellJs, /new Set\(\["home", "world", "knowledge", "agents"(?:, "scopes")?(?:, "evidence")?(?:, "footprints")?\]\)/ /* widened in D-P33, D-P34 and D-P35: the additive scopes, evidence and footprints views join the supported set (recorded seam) */);
+assert.match(shellJs, /new Set\(\["home", "world", "knowledge", "agents"(?:, "scopes")?(?:, "evidence")?(?:, "footprints")?(?:, "connections")?\]\)/ /* widened in D-P33, D-P34, D-P35 and D-P36: the additive scopes, evidence, footprints and connections views join the supported set (recorded seam) */);
 assert.match(shellJs, /"#pond-agents": "agents"/);
 assert.match(shellJs, /view === "agents"\s*\n\s*\? "Agents"/);
 assert.match(shellJs, /<span>Governed agents<\/span><small>Fixture projection · authority none<\/small>/);

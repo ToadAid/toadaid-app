@@ -10,7 +10,7 @@ const walletStatus = document.querySelector("#wallet-status");
 const heroArt = document.querySelector(".imagined-world-art");
 const loreIslands = [...document.querySelectorAll(".lore-island")];
 
-const supportedViews = new Set(["home", "world", "knowledge", "agents", "scopes", "evidence", "footprints"]);
+const supportedViews = new Set(["home", "world", "knowledge", "agents", "scopes", "evidence", "footprints", "connections"]);
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
@@ -24,6 +24,7 @@ const viewByHash = Object.freeze({
   "#pond-scopes": "scopes",
   "#pond-evidence": "evidence",
   "#pond-footprints": "footprints",
+  "#pond-connections": "connections",
 });
 
 const viewFromHash = () => viewByHash[window.location.hash] || "home";
@@ -74,7 +75,9 @@ const setView = (view, { moveFocus = false } = {}) => {
               ? "Evidence"
               : view === "footprints"
                 ? "Footprints"
-                : "Tobyworld";
+                : view === "connections"
+                  ? "Connections"
+                  : "Tobyworld";
   }
 
   if (topbarContext) {
@@ -90,7 +93,9 @@ const setView = (view, { moveFocus = false } = {}) => {
               ? "<span>Evidence state</span><small>Fixture projection · authority none</small>"
               : view === "footprints"
                 ? "<span>Consequence history</span><small>Fixture footprints · not user activity</small>"
-                : "<span>Project X</span><small>Project · static fixture</small>";
+                : view === "connections"
+                  ? "<span>Connection posture</span><small>Fixture composition · nothing connected</small>"
+                  : "<span>Project X</span><small>Project · static fixture</small>";
   }
 
   if (moveFocus) {
@@ -114,7 +119,9 @@ for (const link of viewLinks) {
               ? "#pond-evidence"
               : view === "footprints"
                 ? "#pond-footprints"
-                : "#pond-home";
+                : view === "connections"
+                  ? "#pond-connections"
+                  : "#pond-home";
     window.history.pushState({ pondView: view }, "", hash);
     setView(view, { moveFocus: true });
   });

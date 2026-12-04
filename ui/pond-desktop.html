@@ -41,13 +41,13 @@
           <li><a class="nav-item" href="#pond-evidence" data-pond-view-link="evidence" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◈</span><span>Evidence</span><small>Read-only</small></a></li>
           <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">◌</span><span>Voice</span><small>Later</small></span></li>
           <li><a class="nav-item" href="#pond-footprints" data-pond-view-link="footprints" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">⌁</span><span>Footprints</span><small>Read-only</small></a></li>
+          <li><a class="nav-item" href="#pond-connections" data-pond-view-link="connections" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">⇄</span><span>Connections</span><small>Read-only</small></a></li>
         </ul>
         <div class="nav-divider" aria-hidden="true"></div>
         <p class="nav-subtitle">Planned areas</p>
         <ul class="nav-secondary" aria-label="Additional areas planned for later stages">
           <li>Projects <small>Later</small></li>
           <li>Inbox <small>Later</small></li>
-          <li>Connections <small>Later</small></li>
         </ul>
         <p class="host-note"><span aria-hidden="true">○</span><span><strong>Host neutral</strong><small>No host integration</small></span></p>
       </nav>
@@ -911,6 +911,50 @@
         <p class="world-boundary-note"><strong>Not an audit ledger:</strong> this view re-reads committed D-P17 to D-P20 fixture assessments. It stores nothing, records nothing new, and is no history authority. A recorded fixture receipt is historical fixture evidence, not proof that anything was delivered.</p>
       </main>
 
+      <main
+        class="world-stage connections-stage"
+        id="pond-connections"
+        tabindex="-1"
+        data-pond-view="connections"
+        data-authority="none"
+        data-runtime-connection="not_included"
+        data-connections-view
+        data-connections-record-version="pond-connections-view-d-p36"
+        hidden
+      >
+        <div class="world-stage-glow" aria-hidden="true"></div>
+        <header class="world-hero">
+          <div>
+            <span class="eyebrow">Stage D · connections · fixture composition</span>
+            <h1>Connections</h1>
+            <p>Which connections are represented, what each one declares versus what is actually established, which identity and admission steps remain, and what evidence would legitimately satisfy them. Nothing here is connected.</p>
+          </div>
+          <div class="read-only-seal" aria-label="Connections authority posture">
+            <span>Connections</span>
+            <strong>READ ONLY</strong>
+            <small>Fixture posture · nothing connected</small>
+          </div>
+        </header>
+        <section class="connections-summary-section" aria-labelledby="connections-summary-title">
+          <h3 id="connections-summary-title">Connection posture</h3>
+          <div class="connections-summary" data-connections-summary></div>
+        </section>
+        <section class="connections-distinctions-section" aria-labelledby="connections-distinctions-title">
+          <h3 id="connections-distinctions-title">Five distinctions that never collapse</h3>
+          <ul class="connections-distinctions" data-connections-distinctions></ul>
+        </section>
+        <section class="connections-cards-section" aria-labelledby="connections-cards-title">
+          <h3 id="connections-cards-title">Every represented connection</h3>
+          <div class="connections-cards" data-connections-cards></div>
+        </section>
+        <section class="connections-boundary-section" aria-labelledby="connections-boundary-title">
+          <h3 id="connections-boundary-title">Transport and provider boundary</h3>
+          <div class="connections-boundary" data-connections-boundary></div>
+        </section>
+        <p class="connections-truth-line" data-connections-truth-line></p>
+        <p class="world-boundary-note"><strong>Not a connection manager:</strong> this view composes committed D-P25, D-P32 and D-P20 fixture projections. It opens no connection, discovers nothing, holds no credential and decides no admission.</p>
+      </main>
+
       <aside class="context-panel" aria-labelledby="context-panel-title" data-home-surface>
         <div class="panel-corners" aria-hidden="true"></div>
         <header class="context-heading">
@@ -1303,6 +1347,7 @@
     <script type="module" src="pond-scopes-view.js"></script>
     <script type="module" src="pond-evidence-view.js"></script>
     <script type="module" src="pond-footprints-view.js"></script>
+    <script type="module" src="pond-connections-view.js"></script>
     <script type="module" src="pond-knowledge-forge-inspector.js"></script>
     <script type="module" src="pond-knowledge-forge-workflow.js"></script>
     <script type="module" src="pond-knowledge-forge-library.js"></script>

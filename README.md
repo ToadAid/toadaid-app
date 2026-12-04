@@ -130,6 +130,12 @@ The implemented foundation includes:
   read-only consequence history over the D-P17..D-P20 fixtures: what was
   proposed, refused, observed, recorded, and what occurred inside the fixture
   boundary. Fixture footprints, never user activity; no ledger or authority.
+- **Stage D-P36 (stage doc:**
+  `docs/stage-d-p36-connections-view.md`**):** the Connections view — a
+  read-only composition of the D-P25, D-P32 and D-P20 fixtures: what each
+  connection declares versus what is established, which identity and
+  admission steps remain, and what evidence would satisfy them. Nothing is
+  connected; provider-neutral; no authority.
 - **Lane 3 plan (plan doc:**
   `docs/lane-3-trusted-connection-provider-plan.md`**):** the docs-only plan
   for the trusted connection-provider that would own admitted-agent intake
