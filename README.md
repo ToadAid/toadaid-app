@@ -119,6 +119,12 @@ The implemented foundation includes:
   active scope card (fixture, not a live selection), the four scope kinds
   in plain words, and a "who sees what" grid. No switching, sharing,
   release, or authority; presentation only.
+- **Stage D-P34 (stage doc:**
+  `docs/stage-d-p34-evidence-view.md`**):** the Evidence view — a read-only
+  workspace over the A4 projection-envelope matrix: what we know, where it
+  came from, what subject and scope it concerns, what has been verified
+  (nothing), and what remains uncertain. Complements the Knowledge Forge
+  Evidence Inspector. No verification, transport, or authority.
 - **Lane 3 plan (plan doc:**
   `docs/lane-3-trusted-connection-provider-plan.md`**):** the docs-only plan
   for the trusted connection-provider that would own admitted-agent intake
@@ -188,6 +194,8 @@ npm run test:stage-d-p33
 npm run stage-d:render-generic-agent-front-face -- --check
 npm run stage-d:render-agent-docking-lane -- --check
 npm run stage-d:render-scopes-view -- --check
+npm run test:stage-d-p34
+npm run stage-d:render-evidence-view -- --check
 git diff --check
 ```
 

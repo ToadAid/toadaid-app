@@ -10,7 +10,7 @@ const walletStatus = document.querySelector("#wallet-status");
 const heroArt = document.querySelector(".imagined-world-art");
 const loreIslands = [...document.querySelectorAll(".lore-island")];
 
-const supportedViews = new Set(["home", "world", "knowledge", "agents", "scopes"]);
+const supportedViews = new Set(["home", "world", "knowledge", "agents", "scopes", "evidence"]);
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
@@ -22,6 +22,7 @@ const viewByHash = Object.freeze({
   "#pond-knowledge": "knowledge",
   "#pond-agents": "agents",
   "#pond-scopes": "scopes",
+  "#pond-evidence": "evidence",
 });
 
 const viewFromHash = () => viewByHash[window.location.hash] || "home";
@@ -68,7 +69,9 @@ const setView = (view, { moveFocus = false } = {}) => {
           ? "Agents"
           : view === "scopes"
             ? "Scopes"
-            : "Tobyworld";
+            : view === "evidence"
+              ? "Evidence"
+              : "Tobyworld";
   }
 
   if (topbarContext) {
@@ -80,7 +83,9 @@ const setView = (view, { moveFocus = false } = {}) => {
           ? "<span>Governed agents</span><small>Fixture projection · authority none</small>"
           : view === "scopes"
             ? "<span>Scope isolation</span><small>Fixture projection · authority none</small>"
-            : "<span>Project X</span><small>Project · static fixture</small>";
+            : view === "evidence"
+              ? "<span>Evidence state</span><small>Fixture projection · authority none</small>"
+              : "<span>Project X</span><small>Project · static fixture</small>";
   }
 
   if (moveFocus) {
@@ -100,7 +105,9 @@ for (const link of viewLinks) {
           ? "#pond-agents"
           : view === "scopes"
             ? "#pond-scopes"
-            : "#pond-home";
+            : view === "evidence"
+              ? "#pond-evidence"
+              : "#pond-home";
     window.history.pushState({ pondView: view }, "", hash);
     setView(view, { moveFocus: true });
   });

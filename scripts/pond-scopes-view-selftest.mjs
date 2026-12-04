@@ -219,7 +219,7 @@ assert.ok(viewScriptAt > 0 && viewScriptAt < html.indexOf('src="pond-shell.js"')
 for (const forbidden of ["fetch(", "WebSocket", "localStorage", "sessionStorage", "innerHTML", "addEventListener"]) {
   assert.equal(ui.includes(forbidden), false, forbidden);
 }
-const block = css.slice(css.indexOf("Stage D-P33"));
+const block = css.slice(css.indexOf("Stage D-P33"), css.indexOf("Stage D-P34")); /* D-P34 recorded seam: the block ends where the evidence block begins */
 assert.ok(block.length > 0 && css.includes("Stage D-P33"));
 for (const rule of block.split("\n").filter((line) => line.includes("{") && !line.trim().startsWith("/*"))) {
   assert.ok(rule.trim().startsWith(".scopes-stage"), `D-P33 rule must stay scopes-stage scoped: ${rule}`);

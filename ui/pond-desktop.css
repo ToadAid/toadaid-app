@@ -2640,3 +2640,29 @@ body.is-modal-open { overflow: hidden; }
 .scopes-stage .scopes-grid thead th small { display: block; font-size: 11px; color: var(--text-muted); font-family: var(--mono); }
 .scopes-stage .scopes-grid td[data-visibility="no_view_in_fixture"] { color: var(--text-muted); }
 .scopes-stage .scopes-truth-line { position: relative; font-size: 12px; color: var(--text-soft); }
+
+/* Stage D-P34 — the evidence view: an at-a-glance strip and five projection
+   cards, each answering the five evidence questions over the A4 envelope
+   matrix. Presentation-only; every rule is scoped to .evidence-stage. */
+
+.evidence-stage .evidence-summary-section,
+.evidence-stage .evidence-cards-section { position: relative; display: grid; gap: 8px; margin: 0 0 18px; }
+.evidence-stage h3 { font-size: 13px; margin: 0; }
+.evidence-stage .evidence-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.evidence-stage .evidence-tile { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(2, 13, 16, 0.5); }
+.evidence-stage .evidence-tile strong { font-size: 24px; }
+.evidence-stage .evidence-tile span { font-size: 11px; color: var(--text-muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.evidence-stage .evidence-tile[data-tone="verified"] strong { color: var(--text-muted); }
+.evidence-stage .evidence-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.evidence-stage .evidence-card { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(2, 13, 16, 0.5); }
+.evidence-stage .evidence-card[data-evidence-state="fresh"] { border-color: rgba(120, 220, 170, 0.5); }
+.evidence-stage .evidence-card[data-evidence-state="conflicting"] { border-color: rgba(240, 180, 90, 0.6); }
+.evidence-stage .evidence-card header { display: grid; gap: 2px; }
+.evidence-stage .evidence-state { font-size: 12px; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.evidence-stage .evidence-card code { font-size: 11px; color: var(--text-muted); overflow-wrap: anywhere; }
+.evidence-stage .evidence-card h4 { font-size: 12px; margin: 0 0 2px; }
+.evidence-stage .evidence-card dl { display: grid; gap: 2px; margin: 0; font-size: 12px; }
+.evidence-stage .evidence-card dl div { display: grid; grid-template-columns: 96px 1fr; gap: 6px; }
+.evidence-stage .evidence-card dt { color: var(--text-muted); }
+.evidence-stage .evidence-card dd { margin: 0; overflow-wrap: anywhere; }
+.evidence-stage .evidence-truth-line { position: relative; font-size: 12px; color: var(--text-soft); }
