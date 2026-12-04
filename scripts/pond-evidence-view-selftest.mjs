@@ -64,7 +64,10 @@ const makeDom = () => {
   }
   const text = JSON.stringify(parts.summary);
   assert.match(text, /"1"|1/);
-  assert.match(JSON.stringify(parts.cards), /0 — nothing verified/);
+  assert.match(JSON.stringify(parts.cards), /0 — not independently verified by this workspace/);
+  assert.match(JSON.stringify(parts.cards), /not a judgment of validity/);
+  assert.doesNotMatch(JSON.stringify(parts.cards), /invalid evidence|evidence is invalid/);
+  assert.match(JSON.stringify(parts.summary), /independently verified here/);
   assert.match(JSON.stringify(parts.cards.children[4]), /no winner|fixture-r2 @/);
   assert.match(parts.truth.textContent, /not proof/);
 }

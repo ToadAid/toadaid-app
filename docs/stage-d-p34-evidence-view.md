@@ -19,7 +19,7 @@
 
 ## Goal
 
-Five questions per projection: (1) what do we know — subject revision and observation status; (2) where did it come from — source ref, class, mechanism, trust; (3) what subject and scope — subject ref, owning scope, applicability; (4) what has been verified — always zero: evidence is `reference_only_not_verified` and the binding comparison is `not_performed_fixture_only`; (5) what is uncertain or unavailable — canonical outcome, redaction, freshness basis, and for the conflicting case both observations with no winner chosen. An at-a-glance strip counts known-and-current, uncertain-or-unavailable, and verified.
+Five questions per projection: (1) what do we know — subject revision and observation status; (2) where did it come from — source ref, class, mechanism, trust; (3) what subject and scope — subject ref, owning scope, applicability; (4) what has been verified — always zero, meaning *not independently verified by this workspace* (not a judgment that the evidence is invalid): evidence is `reference_only_not_verified` and the binding comparison is `not_performed_fixture_only`; (5) what is uncertain or unavailable — canonical outcome, redaction, freshness basis, and for the conflicting case both observations with no winner chosen. An at-a-glance strip counts known-and-current, uncertain-or-unavailable, and verified.
 
 ## Load-bearing mechanism
 

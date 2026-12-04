@@ -115,7 +115,7 @@ const card = (doc, s, entry, questions) => {
     [questions[0], [["Subject revision", entry.subject.subjectRevision], ["Status", SUMMARY[entry.state]], ["Observation", when]]],
     [questions[1], [["Source", entry.source.sourceRef], ["Class", `${entry.source.sourceClass} · ${entry.source.projectionMechanism}`], ["Trust", entry.source.trustPosture]]],
     [questions[2], [["Subject", entry.subject.subjectRef], ["Scope", entry.scopeRef], ["Applicability", entry.applicability]]],
-    [questions[3], [["Verified", "0 — nothing verified"], ["References", entry.evidence.length === 0 ? "none listed" : entry.evidence.map((r) => r.evidenceRef).join(", ")], ["Binding check", entry.subject.bindingComparison]]],
+    [questions[3], [["Verified here", "0 — not independently verified by this workspace"], ["Meaning", "not a judgment of validity"], ["References", entry.evidence.length === 0 ? "none listed" : entry.evidence.map((r) => r.evidenceRef).join(", ")], ["Binding check", entry.subject.bindingComparison]]],
     [questions[4], [["Outcome", entry.canonicalOutcome ?? "none — observation is fresh"], ["Redaction", entry.redactionPosture], ["Basis", o.freshnessBasis ?? "—"]]],
   ];
   if (o.observations) {
@@ -183,7 +183,7 @@ export const renderPondEvidenceView = (
   summary.replaceChildren(
     tile("known and current", count((e) => e.state === "fresh"), "known"),
     tile("uncertain or unavailable", count((e) => e.state !== "fresh"), "uncertain"),
-    tile("verified", count((e) => e.verifiedCount > 0), "verified"),
+    tile("independently verified here", count((e) => e.verifiedCount > 0), "verified"),
   );
   cards.replaceChildren(...s.entries.map((entry) => card(doc, s, entry, s.questions)));
   truthLine.textContent = s.truthLine;
