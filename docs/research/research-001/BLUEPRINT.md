@@ -30,7 +30,7 @@ Tokens: keep S1 glass/grid, 212px nav (collapses to 72px icon rail <900px), lit-
 
 ## 4. Identities (proposed presentation; unverified against Agent0/pond-agent source)
 - **Diamond Temple (Agent0):** project/specialist profile, crystalline facet visual, home landmark on the island. Role: steward / reasoning partner.
-- **Keeper (Pond Agent):** community profile, pond-edge figure, role: community memory and lore. 
+- **Keeper (Pond Agent):** community profile, pond-edge figure, role: community memory and lore.
 - Both rendered from pond-agent-descriptor; visual identity is presentation-only, authority "none" unchanged.
 
 ## 5. Human–agent collaboration model
