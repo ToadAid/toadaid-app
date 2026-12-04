@@ -1,0 +1,21 @@
+{
+  "record": "src/scopes/pond-stage-d-scopes-record.ts",
+  "inputs": [
+    "src/contracts/pond-scope-isolation-proof.ts",
+    "src/fixtures/stage-a6-scope-isolation-proof.ts"
+  ],
+  "renderedStages": [
+    "D-P33"
+  ],
+  "contractVersions": [
+    "pond-scopes-view-d-p33",
+    "pond-scope-isolation-proof-a6"
+  ],
+  "bundler": {
+    "name": "esbuild",
+    "version": "0.28.2"
+  },
+  "authority": "none",
+  "runtimeActivationPosture": "not_included",
+  "note": "In-memory scopes presentation only; the view shows the A6 isolation proof corpus without selecting or switching a scope, sharing or releasing any record, evaluating read authorization, or establishing membership."
+}

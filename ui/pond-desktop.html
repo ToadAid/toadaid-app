@@ -37,7 +37,7 @@
           <li><a class="nav-item" href="#pond-world" data-pond-view-link="world" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◎</span><span>World</span><small>Read-only</small></a></li>
           <li><a class="nav-item" href="#pond-knowledge" data-pond-view-link="knowledge" data-resting-label="Projection"><span class="nav-symbol" aria-hidden="true">◇</span><span>Knowledge</span><small>Projection</small></a></li>
           <li><a class="nav-item" href="#pond-agents" data-pond-view-link="agents" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">♙</span><span>Agents</span><small>Read-only</small></a></li>
-          <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">◉</span><span>Scopes</span><small>Later</small></span></li>
+          <li><a class="nav-item" href="#pond-scopes" data-pond-view-link="scopes" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◉</span><span>Scopes</span><small>Read-only</small></a></li>
           <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">◌</span><span>Voice</span><small>Later</small></span></li>
           <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">⌁</span><span>Footprints</span><small>Later</small></span></li>
         </ul>
@@ -795,6 +795,45 @@
         <p class="world-boundary-note"><strong>Truth boundary:</strong> every panel on this stage is a fixture projection or a receiver-recorded posture — presentation is not admission, opens no channel, and establishes no authority. The D-P16 conversation lane stays in the Home composer; agents never reply from the desktop; voice stays inactive.</p>
       </main>
 
+      <main
+        class="world-stage scopes-stage"
+        id="pond-scopes"
+        tabindex="-1"
+        data-pond-view="scopes"
+        data-authority="none"
+        data-runtime-connection="not_included"
+        data-scopes-view
+        data-scopes-record-version="pond-scopes-view-d-p33"
+        hidden
+      >
+        <div class="world-stage-glow" aria-hidden="true"></div>
+        <header class="world-hero">
+          <div>
+            <span class="eyebrow">Stage D · scopes · fixture projection</span>
+            <h1>Scopes</h1>
+            <p>Where things live and who can see them. Every record belongs to exactly one scope, and a view shows only that scope's own records. Presentation only: no switching, no sharing, no authority.</p>
+          </div>
+          <div class="read-only-seal" aria-label="Scopes authority posture">
+            <span>Scopes</span>
+            <strong>READ ONLY</strong>
+            <small>Fixture projection</small>
+          </div>
+        </header>
+        <section class="scopes-active" aria-labelledby="scopes-active-title">
+          <h3 id="scopes-active-title">Active scope</h3>
+          <div class="scopes-active-card" data-scopes-active></div>
+        </section>
+        <section class="scopes-kinds-section" aria-labelledby="scopes-kinds-title">
+          <h3 id="scopes-kinds-title">Four kinds of scope</h3>
+          <div class="scopes-kinds" data-scopes-kinds></div>
+        </section>
+        <section class="scopes-grid-section" aria-labelledby="scopes-grid-title">
+          <h3 id="scopes-grid-title">Who sees what</h3>
+          <div class="scopes-grid" data-scopes-grid></div>
+        </section>
+        <p class="scopes-truth-line" data-scopes-truth-line></p>
+      </main>
+
       <aside class="context-panel" aria-labelledby="context-panel-title" data-home-surface>
         <div class="panel-corners" aria-hidden="true"></div>
         <header class="context-heading">
@@ -1184,6 +1223,7 @@
     <script type="module" src="pond-agent-registry.js"></script>
     <script type="module" src="pond-generic-agent-front-face.js"></script>
     <script type="module" src="pond-agent-docking-lane.js"></script>
+    <script type="module" src="pond-scopes-view.js"></script>
     <script type="module" src="pond-knowledge-forge-inspector.js"></script>
     <script type="module" src="pond-knowledge-forge-workflow.js"></script>
     <script type="module" src="pond-knowledge-forge-library.js"></script>
