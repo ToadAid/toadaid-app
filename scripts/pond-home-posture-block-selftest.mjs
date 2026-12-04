@@ -96,8 +96,8 @@ assert.ok(html.slice(asideClose, asideClose + 300).includes('class="voice-dock"'
 // and no hand-written script tags.
 assert.doesNotMatch(html, /onclick=/);
 assert.doesNotMatch(html, /onchange=/);
-assert.equal((html.match(/<script type="module"/g) || []).length, 23,
-  "the module script set is unchanged — widened in D-P32: the additive docking-lane renderer joins it (frozen files untouched on disk preserved)");
+assert.equal((html.match(/<script type="module"/g) || []).length, 24,
+  "the module script set is unchanged — widened in D-P32 and D-P33: the additive docking-lane and scopes-view renderers join it (frozen files untouched on disk preserved)");
 
 // 6. The stylesheet carries the posture-block rules and reuses the D-P28
 // lane-stack affordance; the pre-ladder typography ladder stays intact.

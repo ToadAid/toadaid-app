@@ -113,6 +113,12 @@ The implemented foundation includes:
   interlock, the untouched consequence path, revocation/e-stop dominance).
   Nothing docks — no listener, no intake channel, no admission backend, no
   docking operation control; presentation only.
+- **Stage D-P33 (stage doc:**
+  `docs/stage-d-p33-scopes-view.md`**):** the Scopes view — the Scopes
+  nav item opens a read-only view over the A6 scope-isolation proof: the
+  active scope card (fixture, not a live selection), the four scope kinds
+  in plain words, and a "who sees what" grid. No switching, sharing,
+  release, or authority; presentation only.
 - **Lane 3 plan (plan doc:**
   `docs/lane-3-trusted-connection-provider-plan.md`**):** the docs-only plan
   for the trusted connection-provider that would own admitted-agent intake
@@ -178,8 +184,10 @@ npm run test:stage-d-p29
 npm run test:stage-d-p30
 npm run test:stage-d-p31
 npm run test:stage-d-p32
+npm run test:stage-d-p33
 npm run stage-d:render-generic-agent-front-face -- --check
 npm run stage-d:render-agent-docking-lane -- --check
+npm run stage-d:render-scopes-view -- --check
 git diff --check
 ```
 
