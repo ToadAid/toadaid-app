@@ -42,7 +42,26 @@ assert.equal(r.transport.policies, p20.length);
 assert.equal(r.transport.recorded + r.transport.refused, p20.length);
 assert.deepEqual([r.transport.recorded, r.transport.refused], [2, 17]);
 assert.deepEqual(r.distinctions, ["Descriptor ≠ identity proof", "Reachability ≠ admission", "Admission ≠ Grant", "Transport ≠ authority", "Receipt ≠ proof of delivery"]);
-assert.equal(r.provider.posture, "not_present");
+assert.equal(r.provider.posture, "no_projection_available_to_this_workspace");
+// R1 semantic regressions: fixture-bounded admission wording, unknown stays
+// unknown, the ladder is a docking reference, capability authorization is
+// separate from connection/admission, and provider absence is workspace-bounded.
+{
+  const all = JSON.stringify(r);
+  assert.doesNotMatch(all, /in any scope|not_present|no (?:connection-)?provider exists(?! elsewhere)/i);
+  for (const c of r.connections) {
+    assert.match(c.unavailableBecause[2], new RegExp(`^admission is ${c.admissionState.replaceAll("_", " ")} in this fixture — no admission decision is established by this projection$`));
+    assert.match(c.unavailableBecause[0], /available to this workspace/);
+  }
+  assert.equal(r.connections.find((c) => c.agentId === "agent:community:sample-generic").admissionState, "unknown", "unknown stays unknown");
+  assert.match(r.stepsReference, /remote\/community docking reference/);
+  assert.match(r.stepsReference, /not every agent profile necessarily requires the same admission ceremony/);
+  assert.deepEqual(r.steps.map((x) => x.phase), ["connection_and_admission", "connection_and_admission", "connection_and_admission", "connection_and_admission", "separate_capability_authorization", "separate_capability_authorization"]);
+  const grant = r.steps.find((x) => x.id === "separate_current_capability_authorization");
+  assert.match(grant.wouldSatisfy, /not to establish a connection/);
+  assert.match(r.provider.plainWords, /available to this workspace/);
+  assert.match(r.provider.plainWords, /not a claim that no provider exists elsewhere/);
+}
 assert.equal(r.source.sourceKind, "in_memory_fixture_only");
 assert.match(r.source.providerBoundaryPosture, /^provider_neutral_no_transport_or_intake/);
 assert.equal(r.authority, "none");
@@ -87,7 +106,7 @@ const makeDom = () => {
   assert.equal(parts.cards.children.length, 4);
   assert.deepEqual(parts.boundary.children.map((b) => b.dataset.connectionBoundary), ["transport", "provider"]);
   const shown = JSON.stringify(parts);
-  for (const must of [/not established/, /declared, not verified/, /descriptor only — not identity proof/, /declared, not granted/, /Admission is not a Grant/, /not present/, /no external transport exists/, /2 recorded · 17 refused/]) {
+  for (const must of [/not established/, /declared, not verified/, /descriptor only — not identity proof/, /declared, not granted/, /Admission is not a Grant/, /no projection available here/, /docking reference/, /not to establish a connection/, /no external transport exists/, /2 recorded · 17 refused/]) {
     assert.match(shown, must);
   }
   assert.doesNotMatch(shown, /\bconnected successfully\b|\bonline\b|\bverified identity\b/i);
@@ -106,6 +125,9 @@ const adversarial = {
   "contract law flipped": mutate((x) => { x.law.compositionIsConnectionContract = true; }),
   "provider hardcoded": mutate((x) => { x.law.providerIsHardcoded = true; }),
   "provider present": mutate((x) => { x.provider.posture = "present"; }),
+  "reference dropped": mutate((x) => { delete x.stepsReference; }),
+  "categorical admission claim": mutate((x) => { x.connections[0].unavailableBecause[2] = "admission is not established — no admission decision exists in any scope"; }),
+  "grant made universal": mutate((x) => { x.steps[5].phase = "connection_and_admission"; }),
   "source widened": mutate((x) => { x.source.sourceKind = "conforming_provider_projected_source"; }),
   "posture promoted": mutate((x) => { x.connections[3].posture = "admitted_fixture"; }),
   "admission rewritten": mutate((x) => { x.connections[0].admissionState = "active"; }),

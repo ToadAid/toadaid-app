@@ -94,7 +94,8 @@ const validShape = (s) =>
   s.law?.compositionIsConnectionContract === false &&
   s.law?.providerIsHardcoded === false &&
   s.law?.renderingConfersAuthority === false &&
-  s.provider?.posture === "not_present" &&
+  s.provider?.posture === "no_projection_available_to_this_workspace" &&
+  typeof s.stepsReference === "string" &&
   Array.isArray(s.postures) && s.postures.length === 3 &&
   s.postures.every((p, i) => p?.id === POSTURES[i]) &&
   Array.isArray(s.steps) && s.steps.length === 6 &&
@@ -157,13 +158,14 @@ const connectionCard = (doc, s, c) => {
     const step = s.steps.find((x) => x.id === id);
     const item = doc.createElement("li");
     item.dataset.connectionStep = id;
+    if (step) item.dataset.connectionStepPhase = step.phase;
     item.append(text(doc, "strong", null, step ? step.title : plain(id)), text(doc, "small", null, step ? step.wouldSatisfy : ""));
     return item;
   }));
 
   const satisfy = doc.createElement("details");
   satisfy.className = "connection-satisfy";
-  satisfy.append(text(doc, "summary", null, `What would legitimately satisfy it · ${c.outstandingSteps.length} steps outstanding`), ladder);
+  satisfy.append(text(doc, "summary", null, `Docking reference · what evidence would satisfy each step · ${c.outstandingSteps.length} steps`), text(doc, "p", "connection-satisfy-note", s.stepsReference), ladder);
 
   card.append(
     head, split,
@@ -246,7 +248,7 @@ export const renderPondConnectionsView = (
   const owed = doc.createElement("ul");
   owed.append(...s.provider.outstanding.map((o) => text(doc, "li", null, o)));
   provider.append(
-    text(doc, "h4", null, "Connection provider · not present"),
+    text(doc, "h4", null, "Connection provider · no projection available here"),
     text(doc, "p", null, s.provider.plainWords),
     text(doc, "h5", null, "Responsibilities still outstanding"),
     owed,

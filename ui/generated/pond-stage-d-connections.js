@@ -28,7 +28,7 @@ const pondStageDConnectionsRecord = deepFreeze({
     {
       "id": "awaiting_admission",
       "title": "Awaiting admission",
-      "plainWords": "A descriptor is present, but no admission decision exists in any scope."
+      "plainWords": "A descriptor is present, but no admission decision is established by this projection."
     },
     {
       "id": "admitted_fixture",
@@ -36,36 +36,43 @@ const pondStageDConnectionsRecord = deepFreeze({
       "plainWords": "A fixture admission state only — admission is still not a Grant."
     }
   ],
+  "stepsReference": "D-P32 remote/community docking reference — not every agent profile necessarily requires the same admission ceremony",
   "steps": [
     {
       "id": "external_identity_evidence",
       "title": "External identity evidence",
+      "phase": "connection_and_admission",
       "wouldSatisfy": "Identity evidence presented by the agent through a conforming provider, e.g. an A2A agent card or deployment identity."
     },
     {
       "id": "evidence_verification",
       "title": "Evidence verification",
+      "phase": "connection_and_admission",
       "wouldSatisfy": "A verification result for that evidence — declared evidence is not verified evidence."
     },
     {
       "id": "local_agentid_and_binding_decision",
       "title": "Local AgentId and binding",
+      "phase": "connection_and_admission",
       "wouldSatisfy": "A local AgentId and binding decision recorded by the governing owner, not by this view."
     },
     {
       "id": "explicit_scope_relationship",
       "title": "Explicit scope relationship",
+      "phase": "connection_and_admission",
       "wouldSatisfy": "A human-sovereign admission record in the requested scope."
     },
     {
       "id": "capability_eligibility",
-      "title": "Capability eligibility",
-      "wouldSatisfy": "An eligibility assessment of declared capabilities — declared is not granted."
+      "title": "Capability eligibility (separate)",
+      "phase": "separate_capability_authorization",
+      "wouldSatisfy": "Separate from connection and admission: an eligibility assessment of declared capabilities — declared is not granted."
     },
     {
       "id": "separate_current_capability_authorization",
-      "title": "Current capability authorization",
-      "wouldSatisfy": "A separate, current Grant through the bounded-consequence sequence. Admission is not a Grant."
+      "title": "Current capability authorization (separate)",
+      "phase": "separate_capability_authorization",
+      "wouldSatisfy": "Separate from connection and admission: a current Grant through the bounded-consequence sequence, needed only to use a capability — not to establish a connection. Admission is not a Grant."
     }
   ],
   "connections": [
@@ -102,9 +109,9 @@ const pondStageDConnectionsRecord = deepFreeze({
         "separate_current_capability_authorization"
       ],
       "unavailableBecause": [
-        "no conforming connection-provider projection is present — this is fixture data only",
+        "no conforming connection-provider projection is available to this workspace — this is fixture data only",
         "no identity evidence has been presented",
-        "admission is not established — no admission decision exists in any scope"
+        "admission is not established in this fixture — no admission decision is established by this projection"
       ]
     },
     {
@@ -140,9 +147,9 @@ const pondStageDConnectionsRecord = deepFreeze({
         "separate_current_capability_authorization"
       ],
       "unavailableBecause": [
-        "no conforming connection-provider projection is present — this is fixture data only",
+        "no conforming connection-provider projection is available to this workspace — this is fixture data only",
         "no identity evidence has been presented",
-        "admission is not established — no admission decision exists in any scope"
+        "admission is not established in this fixture — no admission decision is established by this projection"
       ]
     },
     {
@@ -187,9 +194,9 @@ const pondStageDConnectionsRecord = deepFreeze({
         "separate_current_capability_authorization"
       ],
       "unavailableBecause": [
-        "no conforming connection-provider projection is present — this is fixture data only",
+        "no conforming connection-provider projection is available to this workspace — this is fixture data only",
         "presented identity evidence is declared, not verified",
-        "admission is unknown — no admission decision exists in any scope"
+        "admission is unknown in this fixture — no admission decision is established by this projection"
       ]
     },
     {
@@ -230,9 +237,9 @@ const pondStageDConnectionsRecord = deepFreeze({
         "separate_current_capability_authorization"
       ],
       "unavailableBecause": [
-        "no conforming connection-provider projection is present — this is fixture data only",
+        "no conforming connection-provider projection is available to this workspace — this is fixture data only",
         "presented identity evidence is declared, not verified",
-        "admission is not established — no admission decision exists in any scope"
+        "admission is not established in this fixture — no admission decision is established by this projection"
       ]
     }
   ],
@@ -244,8 +251,8 @@ const pondStageDConnectionsRecord = deepFreeze({
     "plainWords": "Fixture transport policies, recorded in-process only — no external transport exists and a recorded policy confers no authority."
   },
   "provider": {
-    "posture": "not_present",
-    "plainWords": "A conforming trusted connection-provider is assigned outside this app (ADR-0001). ToadAid App stays provider-neutral and consumes projections only.",
+    "posture": "no_projection_available_to_this_workspace",
+    "plainWords": "No conforming connection-provider projection is available to this workspace — not a claim that no provider exists elsewhere. The boundary is assigned outside this app (ADR-0001); ToadAid App stays provider-neutral.",
     "outstanding": [
       "Publish a trusted-channel map with precedence (its first deliverable)",
       "Hold an admission-first intake boundary for admitted senders only",

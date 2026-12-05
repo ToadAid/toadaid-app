@@ -10,14 +10,18 @@ import { stageDP20TransportPolicyMatrix } from "../fixtures/stage-d-p20-pond-tra
 import { POND_STAGE_DP32_SEQUENCE_STEPS } from "../contracts/pond-agent-docking-lane.js";
 
 // Plain words for the frozen D-P32 six-step canonical sequence (vocabulary
-// reused, not widened): what evidence would legitimately satisfy each step.
-const STEP_WORDS: Record<string, { title: string; wouldSatisfy: string }> = {
-  external_identity_evidence: { title: "External identity evidence", wouldSatisfy: "Identity evidence presented by the agent through a conforming provider, e.g. an A2A agent card or deployment identity." },
-  evidence_verification: { title: "Evidence verification", wouldSatisfy: "A verification result for that evidence — declared evidence is not verified evidence." },
-  local_agentid_and_binding_decision: { title: "Local AgentId and binding", wouldSatisfy: "A local AgentId and binding decision recorded by the governing owner, not by this view." },
-  explicit_scope_relationship: { title: "Explicit scope relationship", wouldSatisfy: "A human-sovereign admission record in the requested scope." },
-  capability_eligibility: { title: "Capability eligibility", wouldSatisfy: "An eligibility assessment of declared capabilities — declared is not granted." },
-  separate_current_capability_authorization: { title: "Current capability authorization", wouldSatisfy: "A separate, current Grant through the bounded-consequence sequence. Admission is not a Grant." },
+// reused, not widened): what evidence would legitimately satisfy each step. It is
+// the remote/community docking reference, not a ceremony every agent profile
+// necessarily requires. Steps 1-4 are connection/admission prerequisites;
+// steps 5-6 are separate capability authorization, never a prerequisite merely
+// to establish a connection.
+const STEP_WORDS: Record<string, { title: string; phase: string; wouldSatisfy: string }> = {
+  external_identity_evidence: { title: "External identity evidence", phase: "connection_and_admission", wouldSatisfy: "Identity evidence presented by the agent through a conforming provider, e.g. an A2A agent card or deployment identity." },
+  evidence_verification: { title: "Evidence verification", phase: "connection_and_admission", wouldSatisfy: "A verification result for that evidence — declared evidence is not verified evidence." },
+  local_agentid_and_binding_decision: { title: "Local AgentId and binding", phase: "connection_and_admission", wouldSatisfy: "A local AgentId and binding decision recorded by the governing owner, not by this view." },
+  explicit_scope_relationship: { title: "Explicit scope relationship", phase: "connection_and_admission", wouldSatisfy: "A human-sovereign admission record in the requested scope." },
+  capability_eligibility: { title: "Capability eligibility (separate)", phase: "separate_capability_authorization", wouldSatisfy: "Separate from connection and admission: an eligibility assessment of declared capabilities — declared is not granted." },
+  separate_current_capability_authorization: { title: "Current capability authorization (separate)", phase: "separate_capability_authorization", wouldSatisfy: "Separate from connection and admission: a current Grant through the bounded-consequence sequence, needed only to use a capability — not to establish a connection. Admission is not a Grant." },
 };
 
 const POSTURE = (connectionState: string | null, admissionState: string) =>
@@ -59,9 +63,9 @@ const connections = Object.freeze(ids.map((agentId) => {
     admissionState,
     outstandingSteps: Object.freeze(POND_STAGE_DP32_SEQUENCE_STEPS.map(String)),
     unavailableBecause: Object.freeze([
-      "no conforming connection-provider projection is present — this is fixture data only",
+      "no conforming connection-provider projection is available to this workspace — this is fixture data only",
       ...(evidence.length === 0 ? ["no identity evidence has been presented"] : ["presented identity evidence is declared, not verified"]),
-      `admission is ${admissionState.replaceAll("_", " ")} — no admission decision exists in any scope`,
+      `admission is ${admissionState.replaceAll("_", " ")} in this fixture — no admission decision is established by this projection`,
     ]),
   });
 }));
@@ -83,9 +87,10 @@ export const pondStageDConnectionsRecord = Object.freeze({
   }),
   postures: Object.freeze([
     Object.freeze({ id: "declared_only", title: "Declared only", plainWords: "Seen as a declaration or discovery — nothing about it is established." }),
-    Object.freeze({ id: "awaiting_admission", title: "Awaiting admission", plainWords: "A descriptor is present, but no admission decision exists in any scope." }),
+    Object.freeze({ id: "awaiting_admission", title: "Awaiting admission", plainWords: "A descriptor is present, but no admission decision is established by this projection." }),
     Object.freeze({ id: "admitted_fixture", title: "Admitted (fixture)", plainWords: "A fixture admission state only — admission is still not a Grant." }),
   ]),
+  stepsReference: "D-P32 remote/community docking reference — not every agent profile necessarily requires the same admission ceremony",
   steps: Object.freeze(POND_STAGE_DP32_SEQUENCE_STEPS.map((id) => Object.freeze({ id: String(id), ...STEP_WORDS[id] }))),
   connections,
   transport: Object.freeze({
@@ -96,8 +101,8 @@ export const pondStageDConnectionsRecord = Object.freeze({
     plainWords: "Fixture transport policies, recorded in-process only — no external transport exists and a recorded policy confers no authority.",
   }),
   provider: Object.freeze({
-    posture: "not_present" as const,
-    plainWords: "A conforming trusted connection-provider is assigned outside this app (ADR-0001). ToadAid App stays provider-neutral and consumes projections only.",
+    posture: "no_projection_available_to_this_workspace" as const,
+    plainWords: "No conforming connection-provider projection is available to this workspace — not a claim that no provider exists elsewhere. The boundary is assigned outside this app (ADR-0001); ToadAid App stays provider-neutral.",
     outstanding: Object.freeze([
       "Publish a trusted-channel map with precedence (its first deliverable)",
       "Hold an admission-first intake boundary for admitted senders only",

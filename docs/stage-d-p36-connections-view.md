@@ -60,9 +60,24 @@ shapes and the L3-P1 candidate literals are untouched.
   legitimately satisfy it); source stamp. Built to move into a future
   Connections primary space without a rewrite.
 - **Boundary cards:** transport policies (recorded/refused counts) and the
-  connection provider (not present, responsibilities outstanding).
+  connection provider (no conforming projection available to this workspace —
+  not a claim that no provider exists elsewhere; responsibilities outstanding).
 - Styles appended after the S1 block, all scoped to `.connections-stage`, with a
   720px single-column breakpoint.
+
+## R1 semantic correction
+
+- Admission wording is fixture-bounded: "no admission decision is established by
+  this projection". It never claims that no decision exists in any scope, and
+  `unknown` stays `unknown`.
+- The six-step ladder is labelled the D-P32 remote/community docking reference;
+  not every agent profile necessarily requires the same admission ceremony.
+- Steps 5-6 are marked as separate capability authorization: a Grant is needed
+  only to use a capability, never merely to establish a connection.
+- Provider wording: no conforming provider projection is available to this
+  workspace — not that no provider exists elsewhere.
+- Four cards, classifications, the six step identifiers, transport counts and
+  the visual design are unchanged. Wording regressions pin all of this.
 
 ## Recorded seams
 

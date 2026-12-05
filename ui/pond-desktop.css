@@ -2844,6 +2844,8 @@ body.is-modal-open { overflow: hidden; }
 .connections-stage .connection-why { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 12px; color: var(--text-soft); }
 .connections-stage .connection-satisfy summary { cursor: pointer; font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: rgb(var(--cx)); padding: 6px 0; }
 .connections-stage .connection-satisfy[open] summary { margin-bottom: 6px; }
+.connections-stage .connection-satisfy-note { margin: 0 0 8px; font-size: 11px; line-height: 1.4; color: var(--text-muted); }
+.connections-stage .connection-ladder li[data-connection-step-phase="separate_capability_authorization"] { border-left-style: dotted; opacity: 0.88; }
 .connections-stage .connection-ladder { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: cx-step; }
 .connections-stage .connection-ladder li { position: relative; display: grid; gap: 2px; padding: 6px 10px 6px 34px; border-left: 2px dashed rgba(var(--cx), 0.5); counter-increment: cx-step; }
 .connections-stage .connection-ladder li::before { content: counter(cx-step); position: absolute; left: 8px; top: 7px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-family: var(--mono); border: 1px solid rgba(var(--cx), 0.6); color: rgb(var(--cx)); }
