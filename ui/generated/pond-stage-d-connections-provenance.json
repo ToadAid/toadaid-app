@@ -1,0 +1,21 @@
+{
+  "record": "src/connections/pond-stage-d-connections-record.ts",
+  "inputs": [
+    "src/fixtures/stage-d-p25-generic-agent-front-face.ts",
+    "src/fixtures/stage-d-p32-agent-docking-lane.ts",
+    "src/fixtures/stage-d-p20-pond-transport.ts"
+  ],
+  "renderedStages": [
+    "D-P36"
+  ],
+  "contractVersions": [
+    "pond-connections-view-d-p36"
+  ],
+  "bundler": {
+    "name": "esbuild",
+    "version": "0.28.2"
+  },
+  "authority": "none",
+  "runtimeActivationPosture": "not_included",
+  "note": "One bounded presentation-only composition of committed D-P25, D-P32 and D-P20 fixtures; no connection, discovery, transport, intake, admission or Grant exists, and the provider boundary stays neutral."
+}

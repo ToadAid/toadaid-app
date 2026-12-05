@@ -164,6 +164,9 @@ jobs:
       - name: Verify Stage D-P35 footprints view
         run: npm run test:stage-d-p35
 
+      - name: Verify Stage D-P36 connections view
+        run: npm run test:stage-d-p36
+
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}
         env:
@@ -326,6 +329,9 @@ jobs:
 
       - name: Verify Stage D-P35 footprints view
         run: npm run test:stage-d-p35
+
+      - name: Verify Stage D-P36 connections view
+        run: npm run test:stage-d-p36
 
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}

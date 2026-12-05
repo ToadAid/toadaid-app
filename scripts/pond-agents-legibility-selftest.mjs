@@ -100,15 +100,15 @@ assert.equal(steps, 2, "the D-P30 step must run in both verify jobs");
 assert.match(
   ci,
   // Widened in D-P33: the additive test:stage-d-p33 step lands after D-P32 (P30→gate 300→500, recorded seam).
-  /Verify Stage D-P29 home posture block[\s\S]{0,300}Verify Stage D-P30 presentation touch-ups[\s\S]{0,500}Check committed diff whitespace/,
+  /Verify Stage D-P29 home posture block[\s\S]{0,300}Verify Stage D-P30 presentation touch-ups[\s\S]{0,600}Check committed diff whitespace/ /* window widened 500→600 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
 );
 
 // 8. The cut is presentation-only: no behavior, no new affordances, no
 // hand-written script tags — the module script set is unchanged, and the
 // frozen lane and renderer modules are untouched files on disk.
 assert.doesNotMatch(html, /onclick=/);
-assert.equal((html.match(/<script type="module"/g) || []).length, 26,
-  "the module script set is unchanged — widened in D-P32, D-P33, D-P34 and D-P35: the additive docking-lane, scopes-view, evidence-view and footprints-view renderers join it (frozen files untouched on disk preserved)");
+assert.equal((html.match(/<script type="module"/g) || []).length, 27,
+  "the module script set is unchanged — widened in D-P32, D-P33, D-P34, D-P35 and D-P36: the additive docking-lane, scopes-view, evidence-view, footprints-view and connections-view renderers join it (frozen files untouched on disk preserved)");
 for (const untouched of [
   "ui/pond-shell.js",
   "ui/pond-agents-view.js",

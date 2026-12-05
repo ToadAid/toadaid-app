@@ -2802,3 +2802,62 @@ body.is-modal-open { overflow: hidden; }
   .side-nav::before, .side-nav::after { display: none; }
   .nav-item { width: 136px; }
 }
+
+/* Stage D-P36 — the connections view: posture tiles, the five distinctions,
+   ConnectionCards (declared vs established, why unavailable, the evidence
+   ladder) and the transport/provider boundary. Presentation-only; every rule
+   is scoped to .connections-stage. Posture accents: declared violet, awaiting
+   amber, admitted-fixture teal, established muted (always zero). */
+
+.connections-stage { --cx-declared_only: 168, 140, 255; --cx-awaiting_admission: 245, 190, 90; --cx-admitted_fixture: 90, 210, 220; --cx-established: 150, 165, 170; }
+.connections-stage .connections-summary-section,
+.connections-stage .connections-distinctions-section,
+.connections-stage .connections-cards-section,
+.connections-stage .connections-boundary-section { position: relative; display: grid; gap: 10px; margin: 0 0 22px; }
+.connections-stage h3 { font-size: 13px; margin: 0; letter-spacing: 0.04em; }
+.connections-stage [data-connection-posture="declared_only"] { --cx: var(--cx-declared_only); }
+.connections-stage [data-connection-posture="awaiting_admission"] { --cx: var(--cx-awaiting_admission); }
+.connections-stage [data-connection-posture="admitted_fixture"] { --cx: var(--cx-admitted_fixture); }
+.connections-stage [data-connection-posture="established"] { --cx: var(--cx-established); }
+.connections-stage .connections-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.connections-stage .connections-tile { position: relative; display: grid; gap: 4px; padding: 14px 14px 12px; border: 1px solid rgba(var(--cx), 0.35); border-radius: 14px; background: linear-gradient(160deg, rgba(var(--cx), 0.14), rgba(2, 13, 16, 0.62) 62%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.25); overflow: hidden; }
+.connections-stage .connections-tile::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, rgba(var(--cx), 0.95), transparent); }
+.connections-stage .connections-tile strong { font-size: 30px; line-height: 1; color: rgb(var(--cx)); font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(var(--cx), 0.45); }
+.connections-stage .connections-tile span { font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-soft); }
+.connections-stage .connections-tile small { font-size: 11px; line-height: 1.4; color: var(--text-muted); }
+.connections-stage .connections-distinctions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.connections-stage .connections-distinctions li { font-size: 12px; font-family: var(--mono); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(2, 13, 16, 0.55); color: var(--text-soft); }
+.connections-stage .connections-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.connections-stage .connection-card { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-top: 2px solid rgba(var(--cx), 0.85); border-radius: 16px; background: linear-gradient(170deg, rgba(var(--cx), 0.08), rgba(2, 13, 16, 0.6) 40%); backdrop-filter: blur(6px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); }
+.connections-stage .connection-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.connections-stage .connection-card h4 { margin: 0; font-size: 16px; }
+.connections-stage .connection-type { display: block; margin-top: 2px; font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.connections-stage .connection-pill { flex: none; font-size: 11px; font-family: var(--mono); padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(var(--cx), 0.5); background: rgba(var(--cx), 0.16); color: rgb(var(--cx)); white-space: nowrap; }
+.connections-stage .connection-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.connections-stage .connection-split dl { display: grid; gap: 6px; margin: 0; padding: 10px; border-radius: 10px; background: rgba(2, 13, 16, 0.5); border: 1px solid var(--line); }
+.connections-stage .connection-established { border-style: dashed; }
+.connections-stage .connection-split-title { font-size: 10px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-soft); }
+.connections-stage .connection-fact { display: grid; gap: 1px; }
+.connections-stage .connection-fact dt { font-size: 10px; color: var(--text-muted); }
+.connections-stage .connection-fact dd { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.connections-stage .connection-card h5 { margin: 4px 0 0; font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-soft); }
+.connections-stage .connection-why { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 12px; color: var(--text-soft); }
+.connections-stage .connection-satisfy summary { cursor: pointer; font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: rgb(var(--cx)); padding: 6px 0; }
+.connections-stage .connection-satisfy[open] summary { margin-bottom: 6px; }
+.connections-stage .connection-satisfy-note { margin: 0 0 8px; font-size: 11px; line-height: 1.4; color: var(--text-muted); }
+.connections-stage .connection-ladder li[data-connection-step-phase="separate_capability_authorization"] { border-left-style: dotted; opacity: 0.88; }
+.connections-stage .connection-ladder { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: cx-step; }
+.connections-stage .connection-ladder li { position: relative; display: grid; gap: 2px; padding: 6px 10px 6px 34px; border-left: 2px dashed rgba(var(--cx), 0.5); counter-increment: cx-step; }
+.connections-stage .connection-ladder li::before { content: counter(cx-step); position: absolute; left: 8px; top: 7px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-family: var(--mono); border: 1px solid rgba(var(--cx), 0.6); color: rgb(var(--cx)); }
+.connections-stage .connection-ladder strong { font-size: 12px; }
+.connections-stage .connection-ladder small { font-size: 11px; line-height: 1.4; color: var(--text-muted); }
+.connections-stage .connection-sources { margin: 0; font-size: 10px; font-family: var(--mono); color: var(--text-muted); }
+.connections-stage .connections-boundary { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.connections-stage .connections-boundary-card { display: grid; gap: 8px; padding: 14px; border: 1px dashed var(--line); border-radius: 14px; background: rgba(2, 13, 16, 0.5); }
+.connections-stage .connections-boundary-card h4 { margin: 0; font-size: 14px; }
+.connections-stage .connections-boundary-card p { margin: 0; font-size: 12px; color: var(--text-soft); }
+.connections-stage .connections-boundary-card h5 { margin: 0; font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+.connections-stage .connections-boundary-card ul { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: 12px; color: var(--text-soft); }
+.connections-stage .connections-boundary-count { font-family: var(--mono); }
+.connections-stage .connections-truth-line { position: relative; font-size: 12px; color: var(--text-soft); }
+@media (max-width: 720px) { .connections-stage .connection-split { grid-template-columns: 1fr; } .connections-stage .connections-cards { grid-template-columns: 1fr; } }
