@@ -29,6 +29,35 @@ const viewByHash = Object.freeze({
 
 const viewFromHash = () => viewByHash[window.location.hash] || "home";
 
+// Shell S2A — Pond Compass. One mapping drives desktop and narrow layouts.
+// Lenses (Scopes, Evidence, Footprints) never change the current space: the
+// remembered space is navigation context only, not evidence scope, and no lens
+// is filtered by it.
+const spaceByView = Object.freeze({
+  home: "home",
+  world: "home",
+  agents: "agents",
+  knowledge: "work",
+  connections: "connections",
+});
+const spaceLinks = [...document.querySelectorAll("[data-pond-space-link]")];
+const spacePageGroups = [...document.querySelectorAll("[data-pond-space-pages]")];
+let currentSpace = "home";
+
+const updateCompass = (view) => {
+  if (Object.hasOwn(spaceByView, view)) currentSpace = spaceByView[view];
+  shell.dataset.activeSpace = currentSpace;
+  for (const link of spaceLinks) {
+    const isCurrent = link.dataset.pondSpaceLink === currentSpace;
+    link.classList.toggle("is-space-current", isCurrent);
+    if (isCurrent) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+  for (const group of spacePageGroups) {
+    group.hidden = group.dataset.pondSpacePages !== currentSpace;
+  }
+};
+
 const setView = (view, { moveFocus = false } = {}) => {
   if (!supportedViews.has(view)) return;
 
@@ -52,6 +81,8 @@ const setView = (view, { moveFocus = false } = {}) => {
       image.removeAttribute("data-src");
     }
   }
+
+  updateCompass(view);
 
   for (const link of viewLinks) {
     const isCurrent = link.dataset.pondViewLink === view;
@@ -122,6 +153,17 @@ for (const link of viewLinks) {
                 : view === "connections"
                   ? "#pond-connections"
                   : "#pond-home";
+    window.history.pushState({ pondView: view }, "", hash);
+    setView(view, { moveFocus: true });
+  });
+}
+
+for (const link of spaceLinks) {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const hash = link.getAttribute("href");
+    const view = viewByHash[hash];
+    if (!view) return;
     window.history.pushState({ pondView: view }, "", hash);
     setView(view, { moveFocus: true });
   });

@@ -136,6 +136,11 @@ The implemented foundation includes:
   connection declares versus what is established, which identity and
   admission steps remain, and what evidence would satisfy them. Nothing is
   connected; provider-neutral; no authority.
+- **Shell S2A (stage doc:**
+  `docs/shell-s2a-pond-compass-navigation.md`**):** Pond Compass navigation —
+  four spaces (Home, Agents, Work, Connections), current-space pages, lens
+  links to the existing full pages, and a bottom space bar on narrow screens.
+  All eight routes unchanged; presentation only.
 - **Lane 3 plan (plan doc:**
   `docs/lane-3-trusted-connection-provider-plan.md`**):** the docs-only plan
   for the trusted connection-provider that would own admitted-agent intake

@@ -71,7 +71,7 @@ assert.match(
   // The second window is a floor, not an exact total: later presentation
   // cuts (D-P28, D-P29, D-P30) add steps between D-P27 and the gate.
   // Widened in D-P32: the additive test:stage-d-p32 step lands after D-P31.
-  /Verify Stage D-P26 agents shell view[\s\S]{0,300}Verify Stage D-P27 readable typography[\s\S]{0,900}Check committed diff whitespace/ /* window widened 800→900 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
+  /Verify Stage D-P26 agents shell view[\s\S]{0,300}Verify Stage D-P27 readable typography[\s\S]{0,1000}Check committed diff whitespace/ /* window widened 900→1000 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */ /* window widened 800→900 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
 );
 
 // 7. The cut is CSS-only: the D-P27 record lists every touched file and the
