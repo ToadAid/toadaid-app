@@ -134,7 +134,7 @@ assert.match(
   // The D-P29→gate window is a floor, not an exact total: later
   // presentation cuts land between D-P29 and the gate. Widened in D-P32
   // (the additive test:stage-d-p32 step lands after D-P31).
-  /Verify Stage D-P28 chat surface[\s\S]{0,300}Verify Stage D-P29 home posture block[\s\S]{0,700}Check committed diff whitespace/ /* window widened 600→700 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
+  /Verify Stage D-P28 chat surface[\s\S]{0,300}Verify Stage D-P29 home posture block[\s\S]{0,800}Check committed diff whitespace/ /* window widened 700→800 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */ /* window widened 600→700 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
 );
 
 // 8. Nothing outside the presentation surface moved: the frozen lane and

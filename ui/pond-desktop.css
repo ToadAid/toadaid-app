@@ -2803,6 +2803,81 @@ body.is-modal-open { overflow: hidden; }
   .nav-item { width: 136px; }
 }
 
+/* Shell S2A — Pond Compass navigation foundation. Presentation-only: a
+   centred four-space compass, the current space's pages beneath it, lens links
+   to the existing full-page views, and a bottom space bar on narrow screens.
+   One set of controls serves every width; hidden page groups leave the tab
+   order. No route, data or authority change. */
+.pond-shell {
+  grid-template-columns: minmax(560px, 1fr) 310px;
+  grid-template-rows: 78px 52px minmax(598px, 1fr) auto;
+  grid-template-areas: "top top" "nav nav" "stage panel" "voice panel";
+}
+.pond-shell .world-stage { grid-column: 1 / -1; grid-row: 3 / -1; }
+.pond-compass {
+  z-index: 31;
+  grid-area: nav;
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "pages lenses";
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(2, 12, 15, 0.92), rgba(2, 12, 15, 0.72));
+  backdrop-filter: blur(14px);
+}
+.compass-spaces { position: absolute; z-index: 2; top: -65px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; margin: 0; padding: 5px; list-style: none; border: 1px solid var(--line); border-radius: 999px; background: rgba(4, 19, 23, 0.85); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+.compass-space { display: flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; color: var(--text-soft); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+.compass-space-symbol { font-weight: 400; opacity: 0.85; }
+.compass-space:hover { color: var(--text); background: rgba(67, 232, 242, 0.08); }
+.compass-space.is-space-current { color: #02130f; background: linear-gradient(135deg, #7ff5e6, var(--cyan)); box-shadow: 0 0 22px rgba(67, 232, 242, 0.42); }
+.compass-pages { grid-area: pages; display: flex; justify-content: flex-start; min-width: 0; }
+.topbar-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.topbar-context { grid-column: 3; }
+.compass-page-group { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.compass-page-group[hidden] { display: none; }
+.pond-compass .nav-item { display: inline-flex; align-items: center; gap: 8px; min-height: 0; padding: 5px 12px 5px 6px; border: 1px solid transparent; border-radius: 999px; overflow: visible; white-space: nowrap; }
+.pond-compass .nav-item > span:not(.nav-symbol) { overflow: visible; font-size: 13px; }
+.pond-compass .nav-item .nav-symbol { width: 24px; height: 24px; border-radius: 8px; font-size: 12px; }
+.pond-compass .nav-item small { overflow: visible; }
+.pond-compass .nav-item.is-current { border-color: rgba(99, 244, 224, 0.45); background: rgba(67, 232, 242, 0.1); box-shadow: inset 0 -2px 0 var(--green); }
+.compass-lenses { grid-area: lenses; justify-self: end; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.compass-lens-title { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+.compass-lens-list { display: flex; flex-direction: row; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.compass-lens-list .nav-item small { display: none; }
+.pond-compass .host-note { display: none; }
+.compass-space:focus-visible,
+.pond-compass .nav-item:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (max-width: 1180px) {
+  .pond-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: 72px auto minmax(620px, auto) auto auto; grid-template-areas: "top" "nav" "stage" "panel" "voice"; }
+  .pond-shell .world-stage { grid-column: 1; grid-row: 3 / -1; }
+  .pond-shell .world-stage::before { left: 0; }
+  .pond-compass { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 16px; }
+  .compass-spaces { position: static; transform: none; order: 1; }
+  .compass-lenses { order: 2; margin-left: auto; }
+  .compass-pages { order: 3; flex-basis: 100%; }
+  .topbar-title { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+@media (max-width: 800px) {
+  .pond-shell { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .topbar-context { grid-column: auto; }
+  .pond-compass { display: grid; grid-template-columns: 1fr; grid-template-areas: "pages" "lenses"; gap: 8px; padding: 10px 14px; overflow: visible; backdrop-filter: none; }
+  .compass-pages { justify-content: flex-start; overflow-x: auto; }
+  .compass-page-group { flex-wrap: nowrap; justify-content: flex-start; }
+  .pond-compass .nav-item small { display: none; }
+  .compass-lenses { justify-self: start; max-width: 100%; overflow-x: auto; }
+  .compass-spaces { position: fixed; z-index: 40; inset: auto 0 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: rgba(2, 9, 12, 0.96); backdrop-filter: blur(14px); }
+  .compass-space { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; border-radius: 12px; font-size: 12px; }
+  .compass-space-symbol { font-size: 17px; }
+  .compass-space.is-space-current { color: var(--cyan); background: rgba(67, 232, 242, 0.1); box-shadow: inset 0 2px 0 var(--cyan); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compass-space { transition: none; }
+}
+
 /* Stage D-P36 — the connections view: posture tiles, the five distinctions,
    ConnectionCards (declared vs established, why unavailable, the evidence
    ladder) and the transport/provider boundary. Presentation-only; every rule

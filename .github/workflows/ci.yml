@@ -167,6 +167,9 @@ jobs:
       - name: Verify Stage D-P36 connections view
         run: npm run test:stage-d-p36
 
+      - name: Verify Shell S2A Pond Compass navigation
+        run: npm run test:shell-s2a
+
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}
         env:
@@ -332,6 +335,9 @@ jobs:
 
       - name: Verify Stage D-P36 connections view
         run: npm run test:stage-d-p36
+
+      - name: Verify Shell S2A Pond Compass navigation
+        run: npm run test:shell-s2a
 
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}

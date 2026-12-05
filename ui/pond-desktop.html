@@ -31,24 +31,39 @@
         </div>
       </header>
 
-      <nav class="side-nav" aria-label="Pond sections">
-        <ul class="nav-list">
+      <nav class="pond-compass" aria-label="Pond spaces">
+        <ul class="compass-spaces" aria-label="Spaces">
+          <li><a class="compass-space is-space-current" href="#pond-home" aria-current="true" data-pond-space-link="home"><span class="compass-space-symbol" aria-hidden="true">⌂</span><span>Home</span></a></li>
+          <li><a class="compass-space" href="#pond-agents" data-pond-space-link="agents"><span class="compass-space-symbol" aria-hidden="true">♙</span><span>Agents</span></a></li>
+          <li><a class="compass-space" href="#pond-knowledge" data-pond-space-link="work"><span class="compass-space-symbol" aria-hidden="true">◇</span><span>Work</span></a></li>
+          <li><a class="compass-space" href="#pond-connections" data-pond-space-link="connections"><span class="compass-space-symbol" aria-hidden="true">⇄</span><span>Connections</span></a></li>
+        </ul>
+        <div class="compass-pages">
+        <ul class="nav-list compass-page-group" data-pond-space-pages="home" aria-label="Home pages">
           <li><a class="nav-item is-current" href="#pond-home" aria-current="page" data-pond-view-link="home" data-resting-label="Ready"><span class="nav-symbol" aria-hidden="true">⌂</span><span>Home</span><small>Current</small></a></li>
           <li><a class="nav-item" href="#pond-world" data-pond-view-link="world" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◎</span><span>World</span><small>Read-only</small></a></li>
-          <li><a class="nav-item" href="#pond-knowledge" data-pond-view-link="knowledge" data-resting-label="Projection"><span class="nav-symbol" aria-hidden="true">◇</span><span>Knowledge</span><small>Projection</small></a></li>
+        </ul>
+        <ul class="nav-list compass-page-group" data-pond-space-pages="agents" aria-label="Agents pages" hidden>
           <li><a class="nav-item" href="#pond-agents" data-pond-view-link="agents" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">♙</span><span>Agents</span><small>Read-only</small></a></li>
-          <li><a class="nav-item" href="#pond-scopes" data-pond-view-link="scopes" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◉</span><span>Scopes</span><small>Read-only</small></a></li>
-          <li><a class="nav-item" href="#pond-evidence" data-pond-view-link="evidence" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◈</span><span>Evidence</span><small>Read-only</small></a></li>
           <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">◌</span><span>Voice</span><small>Later</small></span></li>
-          <li><a class="nav-item" href="#pond-footprints" data-pond-view-link="footprints" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">⌁</span><span>Footprints</span><small>Read-only</small></a></li>
+        </ul>
+        <ul class="nav-list compass-page-group" data-pond-space-pages="work" aria-label="Work pages" hidden>
+          <li><a class="nav-item" href="#pond-knowledge" data-pond-view-link="knowledge" data-resting-label="Projection"><span class="nav-symbol" aria-hidden="true">◇</span><span>Knowledge</span><small>Projection</small></a></li>
+          <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">▤</span><span>Projects</span><small>Later</small></span></li>
+          <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">✉</span><span>Inbox</span><small>Later</small></span></li>
+        </ul>
+        <ul class="nav-list compass-page-group" data-pond-space-pages="connections" aria-label="Connections pages" hidden>
           <li><a class="nav-item" href="#pond-connections" data-pond-view-link="connections" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">⇄</span><span>Connections</span><small>Read-only</small></a></li>
         </ul>
-        <div class="nav-divider" aria-hidden="true"></div>
-        <p class="nav-subtitle">Planned areas</p>
-        <ul class="nav-secondary" aria-label="Additional areas planned for later stages">
-          <li>Projects <small>Later</small></li>
-          <li>Inbox <small>Later</small></li>
-        </ul>
+        </div>
+        <div class="compass-lenses">
+          <p class="compass-lens-title" id="compass-lens-title">Lenses</p>
+          <ul class="nav-list compass-lens-list" aria-labelledby="compass-lens-title">
+            <li><a class="nav-item" href="#pond-scopes" data-pond-view-link="scopes" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◉</span><span>Scopes</span><small>Read-only</small></a></li>
+            <li><a class="nav-item" href="#pond-evidence" data-pond-view-link="evidence" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◈</span><span>Evidence</span><small>Read-only</small></a></li>
+            <li><a class="nav-item" href="#pond-footprints" data-pond-view-link="footprints" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">⌁</span><span>Footprints</span><small>Read-only</small></a></li>
+          </ul>
+        </div>
         <p class="host-note"><span aria-hidden="true">○</span><span><strong>Host neutral</strong><small>No host integration</small></span></p>
       </nav>
 
