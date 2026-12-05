@@ -2867,7 +2867,9 @@ body.is-modal-open { overflow: hidden; }
   .pond-compass { display: grid; grid-template-columns: 1fr; grid-template-areas: "pages" "lenses"; gap: 8px; padding: 10px 14px; overflow: visible; backdrop-filter: none; }
   .compass-pages { justify-content: flex-start; overflow-x: auto; }
   .compass-page-group { flex-wrap: nowrap; justify-content: flex-start; }
-  .pond-compass .nav-item small { display: none; }
+  .pond-compass .nav-item { width: auto; }
+  .pond-compass .nav-item:not(.is-later) small { display: none; }
+  .pond-compass .nav-item.is-later small { display: inline-block; flex: none; padding: 0 6px; font-size: 10px; }
   .compass-lenses { justify-self: start; max-width: 100%; overflow-x: auto; }
   .compass-spaces { position: fixed; z-index: 40; inset: auto 0 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: rgba(2, 9, 12, 0.96); backdrop-filter: blur(14px); }
   .compass-space { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; border-radius: 12px; font-size: 12px; }

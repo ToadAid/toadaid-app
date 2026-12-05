@@ -23,6 +23,10 @@ All eight production hashes are unchanged (`#pond-home`, `#pond-world`, `#pond-k
 - The current space (`aria-current="true"`) is distinct from the current page (`aria-current="page"`).
 - No activity, identity or connection posture is fabricated.
 
+## R1 — Later indicators at narrow widths
+
+At ≤800px only the redundant posture pills on linked pages are hidden. The Later indicators on the unavailable Voice, Projects and Inbox items stay visible and readable (10px, not truncated), and compass items size to their content instead of S1's fixed 104px narrow width. A selftest regression pins this. Browser qualification at 800, 700 and 390px confirms Agents shows Voice · Later and Work shows Projects · Later and Inbox · Later, with zero primary-label truncation, no overflow and keyboard access unchanged.
+
 ## Recorded seams
 
 1. The S1 `<nav class="side-nav">` is replaced by `<nav class="pond-compass">`. Its link lines are reused verbatim. The S1 side-panel styles remain but no longer match an element.

@@ -72,6 +72,11 @@ assert.ok(css.indexOf("Shell polish S1") < css.indexOf("Shell S2A") && css.index
 assert.match(block, /:focus-visible/);
 assert.match(block, /prefers-reduced-motion: reduce/);
 assert.match(block, /@media \(max-width: 800px\)[\s\S]*\.compass-spaces \{ position: fixed;/, "bottom space bar on narrow screens");
+// R1: narrow widths hide only redundant posture pills; Later stays visible.
+const narrow = block.slice(block.indexOf("@media (max-width: 800px)"));
+assert.doesNotMatch(narrow, /\.pond-compass \.nav-item small \{ display: none; \}/, "no blanket pill hiding at narrow widths");
+assert.match(narrow, /\.pond-compass \.nav-item:not\(\.is-later\) small \{ display: none; \}/);
+assert.match(narrow, /\.pond-compass \.nav-item\.is-later small \{ display: inline-block;/);
 assert.match(block, /padding-bottom: calc\(76px \+ env\(safe-area-inset-bottom\)\)/, "content clears the bottom bar");
 assert.match(block, /backdrop-filter: none/, "no containing block traps the fixed bar");
 for (const size of [...block.matchAll(/font-size: (\d+(?:\.\d+)?)px/g)].map((m) => Number.parseFloat(m[1]))) {
