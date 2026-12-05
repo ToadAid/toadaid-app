@@ -170,6 +170,9 @@ jobs:
       - name: Verify Shell S2A Pond Compass navigation
         run: npm run test:shell-s2a
 
+      - name: Verify Shell S2B governance lens drawer
+        run: npm run test:shell-s2b
+
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}
         env:
@@ -338,6 +341,9 @@ jobs:
 
       - name: Verify Shell S2A Pond Compass navigation
         run: npm run test:shell-s2a
+
+      - name: Verify Shell S2B governance lens drawer
+        run: npm run test:shell-s2b
 
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}

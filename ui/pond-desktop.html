@@ -63,9 +63,29 @@
             <li><a class="nav-item" href="#pond-evidence" data-pond-view-link="evidence" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">◈</span><span>Evidence</span><small>Read-only</small></a></li>
             <li><a class="nav-item" href="#pond-footprints" data-pond-view-link="footprints" data-resting-label="Read-only"><span class="nav-symbol" aria-hidden="true">⌁</span><span>Footprints</span><small>Read-only</small></a></li>
           </ul>
+          <button class="compass-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" aria-label="Preview governance lenses" data-lens-preview-open><span class="compass-preview-symbol" aria-hidden="true">◐</span><span>Preview</span></button>
         </div>
         <p class="host-note"><span aria-hidden="true">○</span><span><strong>Host neutral</strong><small>No host integration</small></span></p>
       </nav>
+
+      <aside class="lens-drawer" id="pond-lens-drawer" aria-labelledby="lens-drawer-title" data-lens-drawer data-authority="none" data-runtime-connection="not_included" hidden>
+        <header class="lens-drawer-head">
+          <div>
+            <p class="lens-drawer-eyebrow">Lens preview · fixture</p>
+            <h2 class="lens-drawer-title" id="lens-drawer-title" tabindex="-1" data-lens-title>Lens preview</h2>
+          </div>
+          <button class="lens-drawer-close" type="button" aria-label="Close lens preview" data-lens-close><span aria-hidden="true">×</span></button>
+        </header>
+        <div class="lens-drawer-switch" role="group" aria-label="Choose a lens to preview">
+          <button type="button" aria-pressed="false" data-lens-switch="scopes"><span aria-hidden="true">◉</span> Scopes</button>
+          <button type="button" aria-pressed="false" data-lens-switch="evidence"><span aria-hidden="true">◈</span> Evidence</button>
+          <button type="button" aria-pressed="false" data-lens-switch="footprints"><span aria-hidden="true">⌁</span> Footprints</button>
+        </div>
+        <p class="lens-drawer-whole" data-lens-whole></p>
+        <div class="lens-drawer-summary" data-lens-summary></div>
+        <p class="lens-drawer-truth" data-lens-truth></p>
+        <a class="lens-drawer-full" href="#pond-scopes" data-lens-full>Open the full Scopes page →</a>
+      </aside>
 
       <main class="spatial-stage" id="pond-home" tabindex="-1" data-pond-view="home">
         <div class="lore-world-scene">

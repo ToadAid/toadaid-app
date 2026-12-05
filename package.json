@@ -51,6 +51,7 @@
     "test:stage-d-p35": "node scripts/pond-footprints-view-selftest.mjs",
     "test:stage-d-p36": "node scripts/pond-connections-view-selftest.mjs",
     "test:shell-s2a": "node scripts/pond-shell-s2a-selftest.mjs",
+    "test:shell-s2b": "node scripts/pond-shell-s2b-selftest.mjs",
     "test:p5b-knowledge-forge": "node scripts/pond-knowledge-forge-surface-selftest.mjs",
     "test:p5c-knowledge-forge-library": "node scripts/pond-knowledge-forge-library-selftest.mjs",
     "test:p5d-knowledge-forge-inspector": "node scripts/pond-knowledge-forge-inspector-selftest.mjs",
