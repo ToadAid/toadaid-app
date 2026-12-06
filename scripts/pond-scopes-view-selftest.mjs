@@ -235,7 +235,7 @@ const ci = await readRepo(".github/workflows/ci.yml");
 assert.equal((ci.match(/Verify Stage D-P33 scopes view/g) || []).length, 2, "the D-P33 step must run in both verify jobs");
 assert.match(
   ci,
-  /Verify Stage D-P32 agent docking lane[\s\S]{0,300}Verify Stage D-P33 scopes view[\s\S]{0,600}Check committed diff whitespace/ /* window widened 500→600 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 400→500 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */ /* window widened 300→400 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
+  /Verify Stage D-P32 agent docking lane[\s\S]{0,300}Verify Stage D-P33 scopes view[\s\S]{0,700}Check committed diff whitespace/ /* window widened 600→700 in S2C1B (recorded seam: the additive Shell S2C1B step) */ /* window widened 500→600 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 400→500 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */ /* window widened 300→400 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
   "the D-P33 step must land after D-P32 in lane order",
 );
 

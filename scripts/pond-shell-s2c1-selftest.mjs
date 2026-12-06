@@ -234,7 +234,7 @@ const makeDoc = () => {
   assert.match(css, /Shell S2C1 — Daily Intelligence Home/);
   assert.doesNotMatch(css.slice(css.indexOf("Shell S2C1"), css.indexOf("/* Stage D-P36")), /animation\s*:|transition\s*:/);
   assert.match(pkg, /"test:shell-s2c1": "node scripts\/pond-shell-s2c1-selftest\.mjs"/);
-  assert.equal((pkg.match(/"test:/g) || []).length, 53);
+  assert.equal((pkg.match(/"test:/g) || []).length, 54); /* 53→54 in S2C1B (recorded seam: test:shell-s2c1b) */
   assert.equal((ci.match(/Verify Shell S2C1 daily intelligence Home/g) || []).length, 2);
   assert.match(ci, /Verify Shell S2B governance lens drawer[\s\S]{0,200}Verify Shell S2C1 daily intelligence Home/);
   blocks += 1;

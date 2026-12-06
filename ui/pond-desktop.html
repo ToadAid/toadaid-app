@@ -143,7 +143,18 @@
         </div>
 
         <div class="home-layer" data-home-layer>
-          <section class="home-welcome" aria-labelledby="home-greeting">
+          <div class="home-layout-bar">
+            <p class="home-seal" data-home-seal role="status"></p>
+            <div class="home-presets" role="group" aria-label="Home layout">
+              <button type="button" data-home-preset="workspace" aria-pressed="true">Workspace</button>
+              <button type="button" data-home-preset="relaxed" aria-pressed="false">Relaxed</button>
+              <button type="button" data-home-preset="immersive" aria-pressed="false">Immersive</button>
+            </div>
+            <span class="home-layout-status" data-home-layout-status aria-live="polite"></span>
+          </div>
+          <nav class="home-shelf" data-home-shelf aria-label="Folded panels" hidden></nav>
+          <section class="home-welcome" aria-labelledby="home-greeting" data-home-panel="welcome">
+            <button class="home-fold" type="button" data-home-fold="welcome" aria-expanded="true" aria-label="Fold Welcome">Fold</button>
             <span class="eyebrow">Lore Land · imagined presentation</span>
             <h2 class="home-greeting" id="home-greeting">Welcome to the Pond, frog.</h2>
             <p class="home-lede">A place to think, explore and work alongside intelligence. Your decisions remain your own.</p>
@@ -152,13 +163,13 @@
               <a class="home-action" href="#pond-world">Explore World</a>
             </div>
           </section>
-          <section class="home-today" aria-labelledby="home-today-title" data-home-summary data-authority="none" data-runtime-connection="not_included">
-            <header class="home-card-head"><span class="eyebrow">Source-labelled · read only</span><h2 id="home-today-title">Today in the Pond</h2></header>
+          <section class="home-today" aria-labelledby="home-today-title" data-home-panel="today" data-home-summary data-authority="none" data-runtime-connection="not_included">
+            <header class="home-card-head"><span class="eyebrow">Source-labelled · read only</span><h2 id="home-today-title">Today in the Pond</h2><button class="home-fold" type="button" data-home-fold="today" aria-expanded="true" aria-label="Fold Today in the Pond">Fold</button></header>
             <ol class="home-today-list" data-home-summary-list aria-live="polite"></ol>
             <p class="home-today-note">Every line names its source. Missing information is never shown as zero.</p>
           </section>
-          <section class="home-lenses" aria-labelledby="home-lenses-title">
-            <header class="home-card-head"><span class="eyebrow">Governance</span><h2 id="home-lenses-title">Lenses</h2></header>
+          <section class="home-lenses" aria-labelledby="home-lenses-title" data-home-panel="lenses">
+            <header class="home-card-head"><span class="eyebrow">Governance</span><h2 id="home-lenses-title">Lenses</h2><button class="home-fold" type="button" data-home-fold="lenses" aria-expanded="true" aria-label="Fold Lenses">Fold</button></header>
             <ul class="home-lens-list">
               <li class="home-lens"><span class="home-lens-symbol" aria-hidden="true">◉</span><span class="home-lens-name">Scopes<small>Where things may happen</small></span><a class="home-lens-open" href="#pond-scopes">Open<span class="visually-hidden"> the full Scopes page</span></a><button class="home-lens-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" data-lens-preview-target="scopes">Preview<span class="visually-hidden"> Scopes</span></button></li>
               <li class="home-lens"><span class="home-lens-symbol" aria-hidden="true">◈</span><span class="home-lens-name">Evidence<small>What was recorded</small></span><a class="home-lens-open" href="#pond-evidence">Open<span class="visually-hidden"> the full Evidence page</span></a><button class="home-lens-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" data-lens-preview-target="evidence">Preview<span class="visually-hidden"> Evidence</span></button></li>
@@ -166,8 +177,9 @@
             </ul>
             <p class="home-card-note">Open: full page. Preview: whole fixture record. Your space and scope never change.</p>
           </section>
-          <section class="home-continue" aria-labelledby="home-continue-title">
+          <section class="home-continue" aria-labelledby="home-continue-title" data-home-panel="continue">
             <h2 class="home-continue-title" id="home-continue-title">Continue</h2>
+            <button class="home-fold" type="button" data-home-fold="continue" aria-expanded="true" aria-label="Fold Continue">Fold</button>
             <p data-home-continue></p>
             <button class="home-action" type="button" data-home-continue-action hidden>Return to the conversation</button>
           </section>
@@ -1020,7 +1032,8 @@
         <p class="world-boundary-note"><strong>Not a connection manager:</strong> this view composes committed D-P25, D-P32 and D-P20 fixture projections. It opens no connection, discovers nothing, holds no credential and decides no admission.</p>
       </main>
 
-      <aside class="context-panel" aria-labelledby="context-panel-title" data-home-surface>
+      <aside class="context-panel" aria-labelledby="context-panel-title" data-home-surface data-home-panel="context">
+        <button class="home-fold" type="button" data-home-fold="context" aria-expanded="true" aria-label="Fold Context and diagnostics">Fold</button>
         <div class="panel-corners" aria-hidden="true"></div>
         <header class="context-heading">
           <span class="eyebrow">Static fixture</span>
@@ -1326,7 +1339,8 @@
         </section>
       </aside>
 
-      <footer class="voice-dock" data-home-surface>
+      <footer class="voice-dock" data-home-surface data-home-panel="dock">
+        <button class="home-fold" type="button" data-home-fold="dock" aria-expanded="true" aria-label="Fold Conversation">Fold</button>
         <div class="dock-side-rail">
           <div class="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="voice-control">
