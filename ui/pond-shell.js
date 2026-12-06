@@ -1,3 +1,5 @@
+import { initLensDrawer, closeLensDrawer } from "./pond-lens-drawer.js";
+
 const shell = document.querySelector(".pond-shell");
 const viewLinks = [...document.querySelectorAll("[data-pond-view-link]")];
 const views = [...document.querySelectorAll("[data-pond-view]")];
@@ -83,6 +85,8 @@ const setView = (view, { moveFocus = false } = {}) => {
   }
 
   updateCompass(view);
+  // Actual page navigation closes a lens preview without stealing focus.
+  closeLensDrawer(document, { restoreFocus: false });
 
   for (const link of viewLinks) {
     const isCurrent = link.dataset.pondViewLink === view;
@@ -242,5 +246,6 @@ walletForm?.addEventListener("submit", (event) => {
   window.pondDeedLookup?.lookup(value);
 });
 
+initLensDrawer(document);
 setView(viewFromHash());
 window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));

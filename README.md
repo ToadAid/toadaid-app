@@ -141,6 +141,11 @@ The implemented foundation includes:
   four spaces (Home, Agents, Work, Connections), current-space pages, lens
   links to the existing full pages, and a bottom space bar on narrow screens.
   All eight routes unchanged; presentation only.
+- **Shell S2B (stage doc:**
+  `docs/shell-s2b-governance-lens-drawer.md`**):** a Preview button opens one
+  non-modal drawer summarising the whole committed Scopes, Evidence and
+  Footprints fixture records — never filtered by the current space. Lens links
+  still open the full pages; presentation only.
 - **Lane 3 plan (plan doc:**
   `docs/lane-3-trusted-connection-provider-plan.md`**):** the docs-only plan
   for the trusted connection-provider that would own admitted-agent intake
