@@ -100,7 +100,7 @@ assert.equal(steps, 2, "the D-P30 step must run in both verify jobs");
 assert.match(
   ci,
   // Widened in D-P33: the additive test:stage-d-p33 step lands after D-P32 (P30→gate 300→500, recorded seam).
-  /Verify Stage D-P29 home posture block[\s\S]{0,300}Verify Stage D-P30 presentation touch-ups[\s\S]{0,800}Check committed diff whitespace/ /* window widened 700→800 in S2B (recorded seam: the additive Shell S2B step) */ /* window widened 600→700 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */ /* window widened 500→600 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
+  /Verify Stage D-P29 home posture block[\s\S]{0,300}Verify Stage D-P30 presentation touch-ups[\s\S]{0,900}Check committed diff whitespace/ /* window widened 800→900 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 700→800 in S2B (recorded seam: the additive Shell S2B step) */ /* window widened 600→700 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */ /* window widened 500→600 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */,
 );
 
 // 8. The cut is presentation-only: no behavior, no new affordances, no

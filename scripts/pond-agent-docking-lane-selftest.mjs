@@ -286,7 +286,7 @@ const steps = (ci.match(/Verify Stage D-P32 agent docking lane/g) || []).length;
 assert.equal(steps, 2, "the D-P32 step must run in both verify jobs");
 assert.match(
   ci,
-  /Verify Stage D-P31 chat surface room[\s\S]{0,600}Verify Stage D-P32 agent docking lane[\s\S]{0,600}Check committed diff whitespace/ /* window widened 500→600 in S2B (recorded seam: the additive Shell S2B step) */, /* window widened 300→500 in D-P35 (recorded seam: the additive footprints step lands before the gate) */
+  /Verify Stage D-P31 chat surface room[\s\S]{0,600}Verify Stage D-P32 agent docking lane[\s\S]{0,700}Check committed diff whitespace/ /* window widened 600→700 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 500→600 in S2B (recorded seam: the additive Shell S2B step) */, /* window widened 300→500 in D-P35 (recorded seam: the additive footprints step lands before the gate) */
   "the D-P32 step must land after D-P31 in lane order",
 );
 
