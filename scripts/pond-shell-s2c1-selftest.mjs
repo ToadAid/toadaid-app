@@ -156,6 +156,14 @@ const makeDoc = () => {
   d.compose.click();
   assert.equal(d.composer.focused, 2);
   assert.equal(d.composer.value, "Explain Scopes simply.", "Start does not clear or send the draft");
+  // R1: a nonempty human draft is preserved, never overwritten; focus still moves.
+  d.composer.value = "My own question about Deeds";
+  d.chips[0].click();
+  assert.equal(d.composer.value, "My own question about Deeds", "human draft preserved");
+  assert.equal(d.composer.focused, 3);
+  d.composer.value = "   ";
+  d.chips[0].click();
+  assert.equal(d.composer.value, "What is a Lore Land Deed?", "whitespace-only draft counts as empty");
   blocks += 1;
 }
 
@@ -211,6 +219,8 @@ const makeDoc = () => {
   assert.match(html, /data-home-starter="[^"]+"/);
   assert.doesNotMatch(html, /type="submit"[^>]*data-home-starter/);
   assert.doesNotMatch(html, /intention|Quiet mode/i, "deferred items absent");
+  assert.match(html, /Footprints<small>Consequence assessments<\/small>/);
+  assert.ok(!html.includes("What acted, and when"), "R1: fixture-honest Footprints wording");
   for (const kept of ["data-conversation-address", "data-conversation-send", "data-chat-transcript", "mic-button", "lore-island-grove", "agent-presence"]) {
     assert.ok(html.includes(kept), `${kept} preserved`);
   }

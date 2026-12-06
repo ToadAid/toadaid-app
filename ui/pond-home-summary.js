@@ -197,7 +197,8 @@ export const initHome = (doc = globalThis.document) => {
   for (const chip of doc.querySelectorAll("[data-home-starter]")) {
     chip.addEventListener("click", () => {
       if (!composer) return;
-      composer.value = chip.dataset.homeStarter;
+      // S2C1-R1: never overwrite a human draft; only an empty draft is filled.
+      if (composer.value.trim() === "") composer.value = chip.dataset.homeStarter;
       focusComposer();
     });
   }

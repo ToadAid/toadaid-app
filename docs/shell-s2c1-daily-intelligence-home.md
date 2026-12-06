@@ -62,6 +62,11 @@ Director decisions applied:
 
 Result: **0 failures**.
 
+## S2C1-R1 — UX corrections
+
+- **Human drafts are preserved.** A starter chip fills the composer only when the draft is empty or whitespace. A nonempty human draft is left untouched, and the chip just focuses the composer. There is no draft store. Regression tests cover both cases.
+- **Fixture-honest Footprints wording.** The Home lens row describes Footprints as "Consequence assessments" (it was "What acted, and when").
+
 ## Not included
 
 Today's intention, Quiet mode, native Diamond Temple and Keeper identity binding (waits on H1), new state, persistence, network, dependencies, contract change, HP change and runtime activation.
