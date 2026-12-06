@@ -17,7 +17,7 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 const node = (tag = "div") => ({
   tag, dataset: {}, className: "", children: [], textContent: "", hidden: false, attrs: {}, listeners: {}, focused: 0,
   append(...c) { this.children.push(...c); }, replaceChildren(...c) { this.children = c; },
-  setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return this.attrs[k] ?? null; },
+  setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return this.attrs[k] ?? null; }, removeAttribute(k) { delete this.attrs[k]; },
   addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }, focus() { this.focused += 1; },
   get childElementCount() { return this.children.length; },
 });
@@ -133,6 +133,8 @@ for (const lens of LENSES) {
     assert.equal(parts.summary.children[0].textContent, "Unavailable", `${lens} ${name}`);
   }
 }
+// S2B-R1: the committed adversarial set is exactly 24 cases (8 per lens).
+assert.equal(LENSES.reduce((n, lens) => n + Object.keys(adversarial[lens]).length, 0), 24, "24 adversarial cases");
 function COMMITTED_SAFE(lens) { return { scopes, evidence, footprints }[lens]; }
 
 // 5. Open, switch, Escape, Close and navigation-close focus behaviour.
@@ -166,6 +168,54 @@ function COMMITTED_SAFE(lens) { return { scopes, evidence, footprints }[lens]; }
   openLensDrawer(doc, "evidence", opener);
   closeLensDrawer(doc, { restoreFocus: false });
   assert.equal(opener.focused, 2);
+}
+
+// 5b. S2B-R1: modal precedence, current-page full link, no focus left hidden.
+{
+  // Deed-detail modal open; the drawer listener runs first.
+  const { doc, root, opener, docListeners } = makeDom();
+  const bodyClasses = new Set();
+  doc.body = { classList: { contains: (c) => bodyClasses.has(c) } };
+  initLensDrawer(doc);
+  opener.listeners.click[0]();
+  bodyClasses.add("is-modal-open");
+  let prevented = false;
+  docListeners.keydown[0]({ key: "Escape", defaultPrevented: false, preventDefault() { prevented = true; } });
+  assert.equal(root.hidden, false, "Escape over the modal leaves the drawer open");
+  assert.equal(prevented, false);
+  assert.equal(opener.focused, 0, "drawer does not pull focus from the modal");
+  // The modal's own listener ran first and consumed Escape.
+  bodyClasses.delete("is-modal-open");
+  docListeners.keydown[0]({ key: "Escape", defaultPrevented: true, preventDefault() {} });
+  assert.equal(root.hidden, false, "Escape consumed by the modal does not also close the drawer");
+  // Next Escape, modal gone: the drawer closes and restores focus.
+  docListeners.keydown[0]({ key: "Escape", defaultPrevented: false, preventDefault() {} });
+  assert.equal(root.hidden, true);
+  assert.equal(opener.focused, 1);
+}
+{
+  const { doc, root, parts, opener, shell } = makeDom();
+  initLensDrawer(doc);
+  shell.dataset.activeView = "evidence";
+  openLensDrawer(doc, "scopes", opener);
+  assert.equal(parts.full.dataset.lensFullCurrent, "false");
+  assert.equal(parts.full.getAttribute("aria-current"), null);
+  assert.equal(parts.full.textContent, "Open the full Scopes page →");
+  renderLensPreview(doc, "evidence");
+  assert.equal(parts.full.dataset.lensFullCurrent, "true");
+  assert.equal(parts.full.getAttribute("aria-current"), "page");
+  assert.equal(parts.full.textContent, "You are on the full Evidence page — close preview");
+  let prevented = false;
+  parts.full.listeners.click[0]({ preventDefault() { prevented = true; } });
+  assert.ok(prevented, "no same-page navigation");
+  assert.equal(root.hidden, true);
+  assert.equal(opener.focused, 1, "focus returns to the opener, not the hidden link");
+  // Navigation close with focus still inside the drawer falls back to the opener.
+  openLensDrawer(doc, "scopes", opener);
+  doc.activeElement = parts.full;
+  root.contains = (n) => n === parts.full;
+  closeLensDrawer(doc, { restoreFocus: false });
+  assert.equal(opener.focused, 2, "no focus left on a hidden element");
 }
 
 // 6. Markup, shell wiring and hygiene.
@@ -202,4 +252,4 @@ assert.match(packageJson, /"test:shell-s2b": "node scripts\/pond-shell-s2b-selft
 assert.equal((ci.match(/Verify Shell S2B governance lens drawer/g) || []).length, 2);
 assert.match(ci, /Verify Shell S2A Pond Compass navigation[\s\S]{0,200}Verify Shell S2B governance lens drawer/);
 
-console.log("POND_SHELL_S2B_LENS_DRAWER_SELFTEST_PASS · 7 blocks + adversarial");
+console.log("POND_SHELL_S2B_LENS_DRAWER_SELFTEST_PASS · 7 blocks + 24 adversarial + R1");

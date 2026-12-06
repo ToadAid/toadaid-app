@@ -142,8 +142,14 @@ export const renderLensPreview = (doc, lens, source = COMMITTED[lens]) => {
   root.dataset.lensPreview = lens;
   root.dataset.authority = "none";
   title.textContent = `${TITLE[lens]} preview`;
+  // S2B-R1: when the full page is already the current page, say so instead of
+  // offering navigation that would go nowhere.
+  const onPage = doc.querySelector(".pond-shell")?.dataset?.activeView === lens;
   full.setAttribute("href", `#pond-${lens}`);
-  full.textContent = `Open the full ${TITLE[lens]} page →`;
+  full.dataset.lensFullCurrent = String(onPage);
+  if (onPage) full.setAttribute("aria-current", "page");
+  else full.removeAttribute("aria-current");
+  full.textContent = onPage ? `You are on the full ${TITLE[lens]} page — close preview` : `Open the full ${TITLE[lens]} page →`;
 
   let s = null;
   try {
@@ -203,6 +209,12 @@ export const closeLensDrawer = (doc, { restoreFocus = true } = {}) => {
   opener = null;
   currentLens = null;
   if (restoreFocus) back?.focus({ preventScroll: true });
+  // Never leave keyboard focus on an element inside the hidden drawer: fall
+  // back to the opener (page navigation then moves focus to its destination).
+  const active = doc.activeElement;
+  if (active && active !== doc.body && drawer.contains?.(active) && !restoreFocus) {
+    back?.focus({ preventScroll: true });
+  }
   return true;
 };
 
@@ -225,8 +237,19 @@ export const initLensDrawer = (doc) => {
   drawer.querySelector("[data-lens-close]")?.addEventListener("click", () => closeLensDrawer(doc));
   // Following a link out of the drawer is page navigation: close without
   // pulling focus back from the destination.
-  drawer.querySelector("[data-lens-full]")?.addEventListener("click", () => closeLensDrawer(doc, { restoreFocus: false }));
+  // When the destination is already the current page there is no navigation:
+  // close and return focus to the opener.
+  const full = drawer.querySelector("[data-lens-full]");
+  full?.addEventListener("click", (event) => {
+    const here = full.dataset.lensFullCurrent === "true";
+    if (here) event?.preventDefault?.();
+    closeLensDrawer(doc, { restoreFocus: here });
+  });
   doc.addEventListener("keydown", (event) => {
+    // Modal precedence (S2B-R1): while the Lore Land deed-detail modal is
+    // open, Escape belongs to the modal alone. is-modal-open covers this
+    // listener running first; defaultPrevented covers the modal's running first.
+    if (event.defaultPrevented || doc.body?.classList?.contains("is-modal-open")) return;
     if (event.key === "Escape" && !drawer.hidden) {
       event.preventDefault();
       closeLensDrawer(doc);

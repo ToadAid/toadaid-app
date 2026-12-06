@@ -29,7 +29,7 @@ Opening, switching and closing change no space, page, hash, history or storage. 
 
 ## Qualification
 
-`npm run test:shell-s2b` runs after S2A in both CI verify jobs. It drives the real drawer module through a small DOM: exact derivation of all three summaries; whole-record wording; identical summaries across spaces; no stale content when switching; 32 fail-closed adversarial cases after a successful render (forged scope binding, live-promoted active scope, rewritten states, forged verification, lane promotion, dropped items, prototype keys, accessors, symbols, cycles, exotic prototypes, oversized values, null); and open, switch, Escape, Close and navigation-close focus behaviour. It also checks markup, wiring and hygiene (no network, storage, history or hash access in the drawer).
+`npm run test:shell-s2b` runs after S2A in both CI verify jobs. It drives the real drawer module through a small DOM: exact derivation of all three summaries; whole-record wording; identical summaries across spaces; no stale content when switching; 24 fail-closed adversarial cases (8 per lens, count asserted) after a successful render (forged scope binding, live-promoted active scope, rewritten states, forged verification, lane promotion, dropped items, prototype keys, accessors, symbols, cycles, exotic prototypes, oversized values, null); and open, switch, Escape, Close and navigation-close focus behaviour. It also checks markup, wiring and hygiene (no network, storage, history or hash access in the drawer).
 
 **Browser qualification** (Playwright, outside the repository) at 1440, 1180, 1024, 900, 860, 801, 800, 700 and 390px:
 - **Opening:** keyboard open from Agents; space, page, hash and history length unchanged; focus moves to the heading.
@@ -43,3 +43,10 @@ Result: **0 failures** (S2B and S2A).
 ## Not included
 
 No Home redesign, native identities, Proposal Cards, contextual filtering, contract change, dependency, HP change or runtime integration.
+
+## S2B-R1 — interaction closeout
+
+- **Modal precedence.** While the Lore Land deed-detail modal is open, Escape belongs to the modal alone: the drawer's listener ignores Escape when `body.is-modal-open` is set (drawer listener first) or the event is already `defaultPrevented` (modal listener first). The modal closes and returns focus to its deed card; the next Escape closes the drawer and returns focus to Preview. The deed lookup module is unchanged.
+- **Current-page full link.** When the previewed lens is already the current page, the link carries `aria-current="page"` and reads "You are on the full … page — close preview"; activating it does not navigate, closes the drawer and returns focus to Preview.
+- **No hidden focus.** If focus is still inside the drawer when it hides, it falls back to Preview; page navigation then moves focus to the destination view.
+- **Case count.** The committed selftest has 24 adversarial cases (8 per lens); the earlier "32" in this note was wrong and is corrected. The selftest now asserts the count.
