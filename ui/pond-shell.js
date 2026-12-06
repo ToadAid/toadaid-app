@@ -1,4 +1,5 @@
 import { initLensDrawer, closeLensDrawer } from "./pond-lens-drawer.js";
+import { initHome } from "./pond-home-summary.js";
 
 const shell = document.querySelector(".pond-shell");
 const viewLinks = [...document.querySelectorAll("[data-pond-view-link]")];
@@ -247,5 +248,6 @@ walletForm?.addEventListener("submit", (event) => {
 });
 
 initLensDrawer(document);
+initHome(document);
 setView(viewFromHash());
 window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));

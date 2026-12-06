@@ -142,6 +142,36 @@
           <p class="visually-hidden">Imagined Lore Land presentation with no live world state.</p>
         </div>
 
+        <div class="home-layer" data-home-layer>
+          <section class="home-welcome" aria-labelledby="home-greeting">
+            <span class="eyebrow">Lore Land · imagined presentation</span>
+            <h2 class="home-greeting" id="home-greeting">Welcome to the Pond, frog.</h2>
+            <p class="home-lede">A place to think, explore and work alongside intelligence. Your decisions remain your own.</p>
+            <div class="home-actions">
+              <button class="home-action is-primary" type="button" data-home-compose>Start a conversation</button>
+              <a class="home-action" href="#pond-world">Explore World</a>
+            </div>
+          </section>
+          <section class="home-today" aria-labelledby="home-today-title" data-home-summary data-authority="none" data-runtime-connection="not_included">
+            <header class="home-card-head"><span class="eyebrow">Source-labelled · read only</span><h2 id="home-today-title">Today in the Pond</h2></header>
+            <ol class="home-today-list" data-home-summary-list aria-live="polite"></ol>
+            <p class="home-today-note">Every line names its source. Missing information is never shown as zero.</p>
+          </section>
+          <section class="home-lenses" aria-labelledby="home-lenses-title">
+            <header class="home-card-head"><span class="eyebrow">Governance</span><h2 id="home-lenses-title">Lenses</h2></header>
+            <ul class="home-lens-list">
+              <li class="home-lens"><span class="home-lens-symbol" aria-hidden="true">◉</span><span class="home-lens-name">Scopes<small>Where things may happen</small></span><a class="home-lens-open" href="#pond-scopes">Open<span class="visually-hidden"> the full Scopes page</span></a><button class="home-lens-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" data-lens-preview-target="scopes">Preview<span class="visually-hidden"> Scopes</span></button></li>
+              <li class="home-lens"><span class="home-lens-symbol" aria-hidden="true">◈</span><span class="home-lens-name">Evidence<small>What was recorded</small></span><a class="home-lens-open" href="#pond-evidence">Open<span class="visually-hidden"> the full Evidence page</span></a><button class="home-lens-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" data-lens-preview-target="evidence">Preview<span class="visually-hidden"> Evidence</span></button></li>
+              <li class="home-lens"><span class="home-lens-symbol" aria-hidden="true">⌁</span><span class="home-lens-name">Footprints<small>Consequence assessments</small></span><a class="home-lens-open" href="#pond-footprints">Open<span class="visually-hidden"> the full Footprints page</span></a><button class="home-lens-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" data-lens-preview-target="footprints">Preview<span class="visually-hidden"> Footprints</span></button></li>
+            </ul>
+            <p class="home-card-note">Open: full page. Preview: whole fixture record. Your space and scope never change.</p>
+          </section>
+          <section class="home-continue" aria-labelledby="home-continue-title">
+            <h2 class="home-continue-title" id="home-continue-title">Continue</h2>
+            <p data-home-continue></p>
+            <button class="home-action" type="button" data-home-continue-action hidden>Return to the conversation</button>
+          </section>
+        </div>
         <section class="agent-presence" aria-labelledby="agent-presence-title">
           <div class="presence-copy">
             <span class="presence-rule" aria-hidden="true"></span>
@@ -1306,6 +1336,11 @@
         </div>
         <form class="composer" data-conversation aria-label="Conversation composer">
           <label for="pond-conversation-message">Message a specialist agent</label>
+          <div class="home-starters" role="group" aria-label="Starter questions — fill the draft only">
+            <button type="button" data-home-starter="What is a Lore Land Deed?">What is a Lore Land Deed?</button>
+            <button type="button" data-home-starter="Explain Scopes simply.">Explain Scopes simply</button>
+            <button type="button" data-home-starter="What can Pond do today?">What can Pond do today?</button>
+          </div>
           <div class="chat-transcript-region" data-chat-transcript-region>
             <div class="chat-transcript" data-chat-transcript></div>
           </div>

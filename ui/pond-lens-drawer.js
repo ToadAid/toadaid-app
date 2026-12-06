@@ -184,6 +184,10 @@ const setSwitches = (doc, lens) => {
   for (const b of doc.querySelectorAll("[data-lens-switch]")) {
     b.setAttribute("aria-pressed", String(b.dataset.lensSwitch === lens));
   }
+  // S2C1 seam: targeted preview controls report expanded only for their lens.
+  for (const b of doc.querySelectorAll("[data-lens-preview-target]")) {
+    b.setAttribute("aria-expanded", String(lens !== null && b.dataset.lensPreviewTarget === lens));
+  }
 };
 
 export const openLensDrawer = (doc, lens, from) => {
@@ -205,6 +209,7 @@ export const closeLensDrawer = (doc, { restoreFocus = true } = {}) => {
   doc.querySelector(".pond-shell")?.classList.remove("has-lens-drawer");
   for (const b of doc.querySelectorAll("[data-lens-preview-open]")) b.setAttribute("aria-expanded", "false");
   drawer.querySelector("[data-lens-summary]")?.replaceChildren();
+  setSwitches(doc, null);
   const back = opener;
   opener = null;
   currentLens = null;
@@ -226,6 +231,11 @@ export const initLensDrawer = (doc) => {
       if (!drawer.hidden) closeLensDrawer(doc);
       else openLensDrawer(doc, currentLens ?? "scopes", b);
     });
+  }
+  // S2C1 seam: a Home control opens the one existing drawer directly to its
+  // lens and becomes the focus-restoration target. No URL, history or scope.
+  for (const b of doc.querySelectorAll("[data-lens-preview-target]")) {
+    b.addEventListener("click", () => openLensDrawer(doc, b.dataset.lensPreviewTarget, b));
   }
   for (const b of doc.querySelectorAll("[data-lens-switch]")) {
     b.addEventListener("click", () => {

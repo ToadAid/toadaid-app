@@ -2924,6 +2924,94 @@ body.is-modal-open { overflow: hidden; }
   .lens-drawer { animation: none; }
 }
 
+/* Shell S2C1 — Daily Intelligence Home. Presentation only: a welcome, a
+   source-labelled "Today in the Pond" summary, targeted lens access and a
+   Continue line layered over the existing Lore Land scene. The scene, its
+   interactions, the agent presentation and the conversation dock are kept.
+   No animation is added, so reduced-motion behaviour is unchanged. */
+.home-layer {
+  position: absolute;
+  z-index: 6;
+  inset: 150px 346px auto 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
+  grid-template-areas: "welcome today" "lenses today" "continue today";
+  align-items: start;
+  gap: 14px 22px;
+  pointer-events: none;
+}
+.home-layer > * { pointer-events: auto; }
+.home-welcome { grid-area: welcome; max-width: 520px; }
+.home-today { grid-area: today; }
+.home-lenses { grid-area: lenses; max-width: 520px; }
+.home-continue { grid-area: continue; max-width: 520px; }
+.home-greeting { margin: 8px 0 6px; font-size: clamp(26px, 3vw, 38px); font-weight: 300; line-height: 1.12; letter-spacing: 0.03em; color: var(--text); }
+.home-lede { margin: 0; max-width: 46ch; color: var(--text-soft); }
+.home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.home-action {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 15px;
+  border: 1px solid var(--line); border-radius: 12px; background: rgba(6, 35, 40, 0.72);
+  color: var(--text); font: 600 14px var(--display); text-decoration: none; cursor: pointer;
+}
+.home-action.is-primary { border-color: transparent; background: var(--cyan); color: #022024; }
+.home-today, .home-lenses, .home-continue {
+  padding: 13px 16px; border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(180deg, rgba(8, 34, 39, 0.86), rgba(4, 20, 24, 0.92));
+  backdrop-filter: blur(10px);
+}
+.home-card-head h2 { margin: 3px 0 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.home-today-list { margin: 10px 0 0; padding: 0; list-style: none; }
+.home-today-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 7px 0; border-top: 1px solid rgba(76, 218, 220, 0.14); }
+.home-today-row:first-child { border-top: 0; }
+.home-today-body strong { display: block; font-weight: 600; color: var(--text); }
+.home-today-body small { display: block; margin-top: 1px; color: var(--text-muted); font-size: 11.5px; line-height: 1.35; }
+.home-today-body .home-today-source { color: var(--text-soft); }
+.home-badge { padding: 3px 7px; border: 1px solid; border-radius: 6px; font: 10px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.home-badge.is-current_session_observation { color: var(--cyan); border-color: var(--cyan-soft); }
+.home-badge.is-known_zero { color: var(--green); border-color: var(--green-soft); }
+.home-badge.is-fixture_derived_count { color: var(--gold); border-color: rgba(215, 189, 98, 0.4); }
+.home-badge.is-not_loaded, .home-badge.is-unavailable { color: var(--text-muted); border-color: rgba(112, 155, 155, 0.4); border-style: dashed; }
+.home-today-note, .home-card-note { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; }
+.home-lens-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.home-lens { display: flex; align-items: center; gap: 10px; padding: 4px 0; border-top: 1px solid rgba(76, 218, 220, 0.14); }
+.home-lens:first-child { border-top: 0; }
+.home-lens-symbol { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--cyan); }
+.home-lens-name { flex: 1; color: var(--text); }
+.home-lens-name small { margin-left: 8px; color: var(--text-muted); font-size: 12px; }
+.home-lens-open, .home-lens-preview {
+  min-height: 32px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 9px;
+  background: rgba(5, 32, 37, 0.6); color: var(--text-soft); font: 600 12px var(--display); text-decoration: none; cursor: pointer;
+}
+.home-lens-preview { border-style: dashed; }
+.home-lens-preview[aria-expanded="true"] { border-style: solid; border-color: var(--line-bright); color: var(--text); }
+.home-continue { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.home-continue-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.home-continue p { flex: 1 1 240px; margin: 0; color: var(--text-soft); font-size: 13px; }
+.home-continue .home-action { min-height: 34px; }
+.home-starters { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.home-starters button {
+  min-height: 30px; padding: 4px 11px; border: 1px solid rgba(76, 218, 220, 0.3); border-radius: 20px;
+  background: rgba(4, 23, 27, 0.8); color: var(--text-soft); font: 12px var(--display); cursor: pointer;
+}
+.home-action:focus-visible, .home-lens-open:focus-visible, .home-lens-preview:focus-visible, .home-starters button:focus-visible {
+  outline: 2px solid var(--green); outline-offset: 2px;
+}
+.home-action:hover, .home-lens-open:hover, .home-lens-preview:hover, .home-starters button:hover { border-color: var(--line-bright); color: var(--text); }
+.home-action.is-primary:hover { color: #022024; }
+@media (max-width: 1180px) {
+  /* Narrow: cards flow first; the Lore Land scene keeps its own band below. */
+  .spatial-stage { padding-bottom: var(--home-scene-band, 600px); }
+  .spatial-stage .lore-world-scene, .spatial-stage .world-vignette { top: auto; height: var(--home-scene-band, 600px); }
+  .spatial-stage .stage-heading { top: auto; bottom: calc(var(--home-scene-band, 600px) - 64px); }
+  .home-layer { position: relative; inset: auto; padding: 18px 20px 0; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }
+}
+@media (max-width: 800px) {
+  .home-layer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "welcome" "today" "lenses" "continue"; padding: 16px 14px 0; }
+  .spatial-stage { --home-scene-band: 470px; }
+  .home-welcome, .home-lenses, .home-continue { max-width: none; }
+  .home-lens-name small { display: block; margin-left: 0; }
+}
+
 /* Stage D-P36 — the connections view: posture tiles, the five distinctions,
    ConnectionCards (declared vs established, why unavailable, the evidence
    ladder) and the transport/provider boundary. Presentation-only; every rule
