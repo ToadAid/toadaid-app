@@ -3012,6 +3012,62 @@ body.is-modal-open { overflow: hidden; }
   .home-lens-name small { display: block; margin-left: 0; }
 }
 
+/* Shell S2C1B — Immersive Home and collapsible workspace. Presentation only:
+   six existing panels fold independently (hidden + inert, never unmounted),
+   three presets plus Custom, a restore shelf whenever anything is folded, and
+   a fixture-derived posture seal that stays visible in every layout. Folded
+   space reveals the Lore Land scene underneath. No animation is added. */
+.home-layer {
+  grid-template-areas: "bar bar" "shelf shelf" "welcome today" "lenses today" "continue today" ". today";
+  grid-template-rows: auto auto auto auto auto 1fr;
+  inset: 142px 346px auto 30px;
+}
+.pond-shell:has(.context-panel.is-home-folded) .home-layer { right: 30px; }
+.is-home-folded { display: none !important; }
+.home-layout-bar { grid-area: bar; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.home-seal {
+  margin: 0; padding: 5px 12px; border: 1px solid rgba(141, 247, 157, 0.34); border-radius: 20px;
+  background: rgba(2, 16, 20, 0.88); color: var(--text-soft); font-size: 12.5px;
+}
+.home-seal[data-seal-posture="unavailable"] { border-style: dashed; color: var(--text-muted); }
+.home-presets { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: rgba(4, 22, 26, 0.88); }
+.home-presets button {
+  min-height: 32px; padding: 4px 12px; border: 0; border-radius: 9px; background: none;
+  color: var(--text-soft); font: 600 12.5px var(--display); cursor: pointer;
+}
+.home-presets button[aria-pressed="true"] { background: rgba(11, 50, 56, 0.95); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-bright); }
+.home-layout-status { color: var(--gold); font-size: 12.5px; }
+.home-shelf { grid-area: shelf; display: flex; flex-wrap: wrap; gap: 8px; }
+.home-shelf[hidden] { display: none; }
+.home-restore {
+  display: inline-flex; align-items: baseline; gap: 8px; min-height: 32px; padding: 5px 12px;
+  border: 1px solid var(--line-bright); border-radius: 12px; background: rgba(3, 20, 23, 0.94);
+  color: var(--text); font: 600 12.5px var(--display); cursor: pointer;
+}
+.home-restore small { color: var(--text-muted); font-weight: 400; font-size: 12px; }
+.home-restore.is-all { border-style: dashed; color: var(--text-soft); }
+.home-fold {
+  min-height: 28px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: rgba(5, 32, 37, 0.7); color: var(--text-soft); font: 600 12px var(--display); cursor: pointer;
+}
+.home-card-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+.home-card-head .eyebrow { flex-basis: 100%; }
+.home-card-head h2 { flex: 1; }
+.home-welcome > .home-fold { float: right; margin: 2px 0 0 10px; }
+.home-continue > .home-fold { order: 2; }
+.context-panel > .home-fold, .voice-dock > .home-fold { position: absolute; z-index: 3; top: 12px; right: 14px; }
+.voice-dock { position: relative; }
+.home-presets button:focus-visible, .home-restore:focus-visible, .home-fold:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.home-presets button:hover, .home-restore:hover, .home-fold:hover { color: var(--text); }
+.home-fold:hover, .home-restore:hover { border-color: var(--line-bright); }
+@media (max-width: 1180px) {
+  .home-layer { inset: auto; }
+  .pond-shell:has(.context-panel.is-home-folded) .home-layer { right: auto; }
+}
+@media (max-width: 800px) {
+  .home-layer { grid-template-areas: "bar" "shelf" "welcome" "today" "lenses" "continue"; grid-template-rows: none; }
+}
+
 /* Stage D-P36 — the connections view: posture tiles, the five distinctions,
    ConnectionCards (declared vs established, why unavailable, the evidence
    ladder) and the transport/provider boundary. Presentation-only; every rule
