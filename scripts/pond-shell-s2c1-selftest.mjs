@@ -213,7 +213,7 @@ const makeDoc = () => {
   ]);
   assert.match(html, /<h2 class="home-greeting" id="home-greeting">Welcome to the Pond, frog\.<\/h2>/);
   assert.match(html, /A place to think, explore and work alongside intelligence\. Your decisions remain your own\./);
-  assert.equal((html.match(/data-lens-preview-target="(scopes|evidence|footprints)"/g) || []).length, 3);
+  assert.equal((html.match(/<li class="home-lens">[^\n]*data-lens-preview-target="(scopes|evidence|footprints)"/g) || []).length, 3);
   assert.equal((html.match(/data-lens-drawer/g) || []).length, 1, "no second drawer");
   for (const l of LENSES) assert.match(html, new RegExp(`class="home-lens-open" href="#pond-${l}"`));
   assert.match(html, /data-home-starter="[^"]+"/);
@@ -232,9 +232,9 @@ const makeDoc = () => {
   }
   assert.ok(!drawerJs.includes("history.") && !drawerJs.includes("location."));
   assert.match(css, /Shell S2C1 — Daily Intelligence Home/);
-  assert.doesNotMatch(css.slice(css.indexOf("Shell S2C1"), css.indexOf("/* Stage D-P36")), /animation\s*:|transition\s*:/);
+  assert.doesNotMatch(css.slice(css.indexOf("Shell S2C1"), css.indexOf("/* Shell S2C2")), /animation\s*:|transition\s*:/);
   assert.match(pkg, /"test:shell-s2c1": "node scripts\/pond-shell-s2c1-selftest\.mjs"/);
-  assert.equal((pkg.match(/"test:/g) || []).length, 54); /* 53→54 in S2C1B (recorded seam: test:shell-s2c1b) */
+  assert.equal((pkg.match(/"test:/g) || []).length, 55); /* 53→54 in S2C1B, 54→55 in S2C2 (recorded seams: test:shell-s2c1b, test:shell-s2c2) */
   assert.equal((ci.match(/Verify Shell S2C1 daily intelligence Home/g) || []).length, 2);
   assert.match(ci, /Verify Shell S2B governance lens drawer[\s\S]{0,200}Verify Shell S2C1 daily intelligence Home/);
   blocks += 1;

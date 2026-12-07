@@ -3068,6 +3068,109 @@ body.is-modal-open { overflow: hidden; }
   .home-layer { grid-template-areas: "bar" "shelf" "welcome" "today" "lenses" "continue"; grid-template-rows: none; }
 }
 
+/* Shell S2C2 — Agents identity roster and sheet. Presentation only: a crest
+   roster beside the existing Agents sections and one sheet for the selected
+   identity. Native crests belong to reserved identities only; the pond
+   reflection is always a ghost because nothing is verified in this build.
+   The crest reveal is the only motion and is off under reduced motion. */
+.agent-identity {
+  position: relative; z-index: 2; margin: 0 0 22px; padding: 20px 22px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--glass-strong);
+}
+.agent-identity-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; }
+.agent-identity-head h2 { margin: 4px 0 6px; font: 650 22px var(--display); color: var(--text); }
+.agent-identity-head p { margin: 0; max-width: 60ch; color: var(--text-soft); font-size: 14px; }
+.agent-identity-lenses { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.agent-identity-status { min-height: 0; margin: 8px 0 0; color: var(--gold); font-size: 13px; }
+.agent-identity-status:empty { display: none; }
+.agent-identity-body { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 18px; margin-top: 16px; }
+.agent-identity-roster { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.identity-roster-button {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 10px;
+  border: 1px solid transparent; border-radius: 12px; background: rgba(4, 22, 26, 0.6);
+  color: var(--text-soft); font: 13px var(--display); text-align: left; cursor: pointer;
+}
+.identity-roster-button:hover { border-color: var(--line); color: var(--text); }
+.identity-roster-button[aria-pressed="true"] { border-color: var(--line-bright); background: rgba(11, 50, 56, 0.9); color: var(--text); }
+.identity-roster-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.identity-roster-label { display: flex; flex-direction: column; min-width: 0; }
+.identity-roster-label strong { font-weight: 650; }
+.identity-roster-label small { color: var(--text-muted); font-size: 12px; }
+.is-reserved .identity-roster-button { border-style: dashed; border-color: rgba(215, 189, 98, 0.4); }
+.agent-crest {
+  position: relative; display: inline-grid; flex: none; place-items: center; width: 40px; height: 40px;
+  margin-bottom: 12px; color: var(--crest, var(--text));
+  animation: agent-crest-reveal 420ms ease-out both;
+}
+.agent-crest-mark { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--crest, #43e8f2) 22%, transparent), rgba(2, 16, 20, 0.92) 72%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--crest, #43e8f2) 38%, transparent); }
+.crest-art { width: 30px; height: 30px; overflow: visible; }
+.crest-art .crest-line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.crest-art .crest-soft { opacity: 0.55; }
+.crest-art .crest-fill { fill: currentColor; fill-opacity: 0.85; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.crest-art .crest-shade { fill: rgba(2, 16, 20, 0.35); }
+.crest-art .crest-dashed { stroke-dasharray: 4 3; }
+.crest-art .crest-dotted { stroke-dasharray: 0.1 4.2; stroke-width: 2.4; }
+/* Ghost reflection: a faint mirrored copy on the water line. Never a status. */
+.agent-crest-reflection {
+  position: absolute; top: 100%; left: 0; right: 0; height: 12px; overflow: hidden; display: grid; justify-items: center;
+  transform: scaleY(-1); opacity: 0.18; filter: blur(0.7px); pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent);
+}
+.agent-crest-reflection .crest-art { margin-top: -18px; }
+.crest-personal { --crest: #8df79d; }
+.crest-specialist { --crest: #43e8f2; }
+.crest-community { --crest: #ac96ff; }
+.crest-project { --crest: #ffba78; }
+.crest-remote { --crest: #acd2ce; }
+.crest-slot { --crest: #7f9a98; }
+.crest-native-diamond { --crest: #e3c66a; }
+.crest-native-keeper { --crest: #f0c97a; }
+.crest-native-diamond .agent-crest-mark, .crest-native-keeper .agent-crest-mark {
+  border-radius: 12px; background: linear-gradient(150deg, rgba(215, 189, 98, 0.3), rgba(2, 16, 20, 0.94) 70%);
+  box-shadow: inset 0 0 0 1px rgba(215, 189, 98, 0.65), 0 0 14px rgba(215, 189, 98, 0.18);
+}
+.crest-native-keeper .agent-crest-mark { border-radius: 20px 20px 8px 8px; }
+.crest-slot .agent-crest-mark { background: transparent; box-shadow: none; }
+@keyframes agent-crest-reveal { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .agent-crest { animation: none; } }
+.agent-identity-sheet { min-width: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); }
+.identity-sheet-head { display: flex; align-items: center; gap: 14px; }
+.identity-sheet-head h3 { margin: 2px 0 0; font: 650 20px var(--display); color: var(--text); }
+.identity-reserved-line { margin: 12px 0 0; padding: 8px 12px; border: 1px dashed rgba(215, 189, 98, 0.5); border-radius: 10px; color: var(--gold); font-size: 13.5px; }
+.identity-section { margin-top: 16px; }
+.identity-section h4 { margin: 0 0 8px; color: var(--text-soft); font: 650 12.5px var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
+.identity-facts { display: grid; gap: 6px; margin: 0; }
+.identity-facts div { display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: 10px; }
+.identity-facts dt { color: var(--text-muted); font-size: 13px; }
+.identity-facts dd { display: flex; flex-direction: column; margin: 0; min-width: 0; color: var(--text); font-size: 13.5px; overflow-wrap: anywhere; }
+.identity-source { color: var(--text-muted); font: 11.5px var(--mono); }
+.identity-claim-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.identity-claim-table th, .identity-claim-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.identity-claim-table th { color: var(--text-muted); font-weight: 600; }
+.identity-unverified { color: var(--gold); }
+.identity-note { margin: 0; color: var(--text-muted); font-size: 12.5px; }
+.identity-steps { display: grid; gap: 6px; margin: 8px 0 0; padding-left: 22px; }
+.identity-step { display: flex; flex-wrap: wrap; column-gap: 10px; color: var(--text); font-size: 13.5px; }
+.identity-step-plain { color: var(--text-soft); }
+.identity-step-posture { flex-basis: 100%; color: var(--text-muted); font-size: 12px; }
+.identity-personality { padding: 12px 14px; border-left: 3px solid rgba(172, 150, 255, 0.55); border-radius: 0 10px 10px 0; background: rgba(40, 30, 70, 0.28); }
+.identity-personality p { margin: 0 0 4px; color: var(--text-soft); font-style: italic; font-family: Georgia, "Times New Roman", serif; }
+@media (max-width: 800px) {
+  .agent-identity-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .agent-identity { padding: 14px; }
+  .agent-identity-roster { flex-direction: row; gap: 4px; overflow-x: auto; padding-bottom: 6px; }
+  .identity-roster-item { flex: none; }
+  .identity-roster-button { flex-direction: column; justify-content: flex-start; gap: 2px; width: 78px; min-height: 92px; padding: 8px 4px 6px; text-align: center; }
+  .identity-roster-label { align-items: center; width: 100%; }
+  .identity-roster-label strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
+  .identity-roster-label small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .identity-facts div { grid-template-columns: 1fr; gap: 0; }
+}
+
 /* Stage D-P36 — the connections view: posture tiles, the five distinctions,
    ConnectionCards (declared vs established, why unavailable, the evidence
    ladder) and the transport/provider boundary. Presentation-only; every rule

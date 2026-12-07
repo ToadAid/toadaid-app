@@ -238,12 +238,12 @@ const shelfIds = () => q("[data-home-shelf]").children.map((c) => c.dataset.home
   for (const banned of ["localStorage", "sessionStorage", "indexedDB", "history.", "location.", "fetch(", "innerHTML", "remove()", "removeChild", "cloneNode"]) {
     assert.ok(!js.includes(banned), `layout avoids ${banned}`);
   }
-  const block = css.slice(css.indexOf("Shell S2C1B"), css.indexOf("/* Stage D-P36"));
+  const block = css.slice(css.indexOf("Shell S2C1B"), css.indexOf("/* Shell S2C2"));
   assert.ok(css.indexOf("Shell S2C1 —") < css.indexOf("Shell S2C1B") && css.indexOf("Shell S2C1B") < css.indexOf("/* Stage D-P36"));
   assert.match(block, /\.is-home-folded \{ display: none !important; \}/);
   assert.doesNotMatch(block, /animation\s*:|transition\s*:/);
   assert.match(pkg, /"test:shell-s2c1b": "node scripts\/pond-shell-s2c1b-selftest\.mjs"/);
-  assert.equal((pkg.match(/"test:/g) || []).length, 54);
+  assert.equal((pkg.match(/"test:/g) || []).length, 55);
   assert.equal((ci.match(/Verify Shell S2C1B immersive Home/g) || []).length, 2);
   assert.match(ci, /Verify Shell S2C1 daily intelligence Home[\s\S]{0,200}Verify Shell S2C1B immersive Home/);
   blocks += 1;
