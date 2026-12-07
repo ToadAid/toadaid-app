@@ -115,7 +115,7 @@ assert.match(
   ci,
   // The window to the whitespace gate widened again in D-P31 (the additive
   // test:stage-d-p31 step lands after D-P30 in both verify jobs).
-  /Verify Stage D-P24[\s\S]{0,160}Verify Stage D-P25[\s\S]{0,120}Verify Stage D-P26[\s\S]{0,1400}Check committed diff whitespace/ /* window widened 1300→1400 in S2C1B (recorded seam: the additive Shell S2C1B step) */ /* window widened 1200→1300 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 1100→1200 in S2B (recorded seam: the additive Shell S2B step) */ /* window widened 1000→1100 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */, /* window widened 800→1000 in D-P35 (recorded seam: the additive footprints step lands before the gate) */
+  /Verify Stage D-P24[\s\S]{0,160}Verify Stage D-P25[\s\S]{0,120}Verify Stage D-P26[\s\S]{0,1500}Check committed diff whitespace/ /* window widened 1300→1400 in S2C1B (recorded seam: the additive Shell S2C1B step) */ /* window widened 1200→1300 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 1100→1200 in S2B (recorded seam: the additive Shell S2B step) */ /* window widened 1000→1100 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */, /* window widened 800→1000 in D-P35 (recorded seam: the additive footprints step lands before the gate) */
   "the Stage D steps must keep their lane order (the D-P27 steps land after D-P26)",
 );
 

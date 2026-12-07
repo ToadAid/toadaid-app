@@ -179,6 +179,9 @@ jobs:
       - name: Verify Shell S2C1B immersive Home
         run: npm run test:shell-s2c1b
 
+      - name: Verify Shell S2C2 Agents identity roster
+        run: npm run test:shell-s2c2
+
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}
         env:
@@ -356,6 +359,9 @@ jobs:
 
       - name: Verify Shell S2C1B immersive Home
         run: npm run test:shell-s2c1b
+
+      - name: Verify Shell S2C2 Agents identity roster
+        run: npm run test:shell-s2c2
 
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}

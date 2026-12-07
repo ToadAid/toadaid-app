@@ -215,6 +215,6 @@ for (const size of [...block.matchAll(/font-size: (\d+(?:\.\d+)?)px/g)].map((m) 
 assert.match(packageJson, /"test:stage-d-p34": "node scripts\/pond-evidence-view-selftest\.mjs"/);
 assert.match(packageJson, /"stage-d:render-evidence-view": "node scripts\/render-stage-d-evidence-view\.mjs"/);
 assert.equal((ci.match(/Verify Stage D-P34 evidence view/g) || []).length, 2, "D-P34 must run in both verify jobs");
-assert.match(ci, /Verify Stage D-P33 scopes view[\s\S]{0,200}Verify Stage D-P34 evidence view[\s\S]{0,600}Check committed diff whitespace/ /* window widened 500→600 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 400→500 in S2B (recorded seam: the additive Shell S2B step) */ /* window widened 300→400 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */ /* window widened 200→300 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */);
+assert.match(ci, /Verify Stage D-P33 scopes view[\s\S]{0,200}Verify Stage D-P34 evidence view[\s\S]{0,700}Check committed diff whitespace/ /* window widened 500→600 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 400→500 in S2B (recorded seam: the additive Shell S2B step) */ /* window widened 300→400 in S2A (recorded seam: the additive Shell S2A step lands before the whitespace gate) */ /* window widened 200→300 in D-P36 (recorded seam: the additive connections step lands before the whitespace gate) */);
 
 console.log("POND_STAGE_DP34_EVIDENCE_VIEW_SELFTEST_PASS · 6 blocks + adversarial");
