@@ -34,19 +34,32 @@ export const presetOf = (folded) => {
 };
 
 // Pure: the seal text, derived from the context panel's own fixture wording.
-// Unreadable or inconsistent sources fail closed to "unavailable".
-export const deriveSeal = ({ authority, gates, scope }) => {
-  const a = typeof authority === "string" ? authority.trim().toLowerCase() : "";
-  const g = Array.isArray(gates) ? gates.map((s) => String(s).trim().toUpperCase()) : null;
+// S2C1B-R1 hardening: the authority must be in the known vocabulary and the
+// gate list must be exactly the six expected gates, each OFF or ON, with no
+// duplicates. Anything malformed, missing or inconsistent fails closed.
+export const AUTHORITY_VOCABULARY = Object.freeze(["NONE"]);
+export const EXPECTED_GATES = Object.freeze(["Live tools", "Network", "Persistence", "Delivery", "Approval recording", "Execution"]);
+const GATE_STATES = new Set(["OFF", "ON"]);
+const UNAVAILABLE = Object.freeze({ ok: false, text: "Posture unavailable here. Open Context and diagnostics." });
+
+export const deriveSeal = ({ authority, gates, scope } = {}) => {
+  const a = typeof authority === "string" ? authority.trim().toUpperCase() : "";
   const sc = typeof scope === "string" ? scope.trim() : "";
-  if (!a || !g || g.length === 0 || !sc || sc.length > 80) {
-    return Object.freeze({ ok: false, text: "Posture unavailable here. Open Context and diagnostics." });
+  if (!AUTHORITY_VOCABULARY.includes(a) || !sc || sc.length > 80 || !Array.isArray(gates)) return UNAVAILABLE;
+  if (gates.length !== EXPECTED_GATES.length) return UNAVAILABLE;
+  const seen = new Set();
+  for (const gate of gates) {
+    const label = typeof gate?.label === "string" ? gate.label.trim() : "";
+    const state = typeof gate?.state === "string" ? gate.state.trim().toUpperCase() : "";
+    if (!EXPECTED_GATES.includes(label) || seen.has(label) || !GATE_STATES.has(state)) return UNAVAILABLE;
+    seen.add(label);
   }
+  const g = gates.map((gate) => gate.state.trim().toUpperCase());
   const off = g.filter((s) => s === "OFF").length;
   return Object.freeze({
     ok: true,
-    authority: a,
-    text: `Authority ${a} · Gates ${off} of ${g.length} off · Scope ${sc} (fixture)`,
+    authority: a.toLowerCase(),
+    text: `Authority ${a.toLowerCase()} · Gates ${off} of ${g.length} off · Scope ${sc} (fixture)`,
   });
 };
 
@@ -60,7 +73,10 @@ const readSeal = () => {
   const ctx = panelEl("context");
   return deriveSeal({
     authority: ctx?.querySelector(".authority-seal strong")?.textContent,
-    gates: [...(ctx?.querySelectorAll(".gate-panel li strong") ?? [])].map((n) => n.textContent),
+    gates: [...(ctx?.querySelectorAll(".gate-panel li") ?? [])].map((li) => ({
+      label: li.querySelector("span")?.textContent,
+      state: li.querySelector("strong")?.textContent,
+    })),
     scope: [...(ctx?.querySelectorAll(".fixture-context div") ?? [])]
       .find((d) => d.querySelector("dt")?.textContent.trim() === "Scope")?.querySelector("dd")?.textContent,
   });
@@ -162,6 +178,13 @@ export const applyPreset = (name, focusTarget) => {
 };
 
 export const foldedPanels = () => PANELS.filter((p) => folded.has(p));
+
+// S2C1B-R1: unfold a panel without moving focus (callers focus what they need).
+export const ensureOpen = (id) => {
+  if (!doc || !folded.delete(id)) return false;
+  render();
+  return true;
+};
 
 export const initHomeLayout = (documentRef = globalThis.document) => {
   doc = documentRef;

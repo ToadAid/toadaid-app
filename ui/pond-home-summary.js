@@ -9,6 +9,7 @@
 import { heldConversationRecordEntries } from "./pond-conversation.js";
 import { currentReceiptPosture } from "./pond-receipts.js";
 import footprintsRecord from "./generated/pond-stage-d-footprints.js";
+import { ensureOpen } from "./pond-home-layout.js";
 
 export const HOME_SUMMARY_VERSION = "pond-home-summary-s2c1";
 
@@ -202,8 +203,13 @@ export const initHome = (doc = globalThis.document) => {
       focusComposer();
     });
   }
+  // S2C1B-R1: Start a conversation and Continue unfold a folded Conversation
+  // panel first (hide/show only, so the draft and recipient are untouched).
   for (const b of doc.querySelectorAll("[data-home-compose], [data-home-continue-action]")) {
-    b.addEventListener("click", focusComposer);
+    b.addEventListener("click", () => {
+      ensureOpen("dock");
+      focusComposer();
+    });
   }
   doc.addEventListener("click", () => queueMicrotask(() => renderHomeSummary(doc)));
   renderHomeSummary(doc);

@@ -203,6 +203,22 @@ export const openLensDrawer = (doc, lens, from) => {
   return true;
 };
 
+// S2C1B-R1: an opener may have been folded (inert, display:none) while the
+// drawer was open. Focus then returns to a visible fallback: the restore
+// control for the opener's folded Home panel, else Compass Preview.
+const usable = (el) => !!el && el.isConnected !== false &&
+  !el.closest?.("[inert], [hidden], .is-home-folded") &&
+  (typeof el.getClientRects !== "function" || el.getClientRects().length > 0);
+export const focusTargetFor = (doc, el) => {
+  if (usable(el)) return el;
+  const panel = el?.closest?.("[data-home-panel]")?.dataset?.homePanel;
+  const candidates = [
+    panel ? doc.querySelector(`[data-home-restore="${panel}"]`) : null,
+    ...doc.querySelectorAll("[data-lens-preview-open]"),
+  ];
+  return candidates.find(usable) ?? null;
+};
+
 export const closeLensDrawer = (doc, { restoreFocus = true } = {}) => {
   if (!drawer || drawer.hidden) return false;
   drawer.hidden = true;
@@ -210,7 +226,7 @@ export const closeLensDrawer = (doc, { restoreFocus = true } = {}) => {
   for (const b of doc.querySelectorAll("[data-lens-preview-open]")) b.setAttribute("aria-expanded", "false");
   drawer.querySelector("[data-lens-summary]")?.replaceChildren();
   setSwitches(doc, null);
-  const back = opener;
+  const back = focusTargetFor(doc, opener);
   opener = null;
   currentLens = null;
   if (restoreFocus) back?.focus({ preventScroll: true });

@@ -6,7 +6,8 @@
 // from the context panel and failing closed, markup, hygiene and CI wiring.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { PANELS, PRESETS, presetOf, deriveSeal, initHomeLayout, fold, restore, applyPreset, foldedPanels } from "../ui/pond-home-layout.js";
+import { PANELS, PRESETS, presetOf, deriveSeal, initHomeLayout, fold, restore, applyPreset, foldedPanels, ensureOpen, EXPECTED_GATES } from "../ui/pond-home-layout.js";
+import { focusTargetFor } from "../ui/pond-lens-drawer.js";
 
 const readRepo = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 let blocks = 0;
@@ -23,15 +24,26 @@ let blocks = 0;
   blocks += 1;
 }
 
-// 2. Seal derivation: truthful from fixture text, fail closed otherwise.
+// 2. Seal derivation (R1 hardened): known authority vocabulary, exactly the six
+//    expected gates, each OFF/ON, no duplicates; everything else fails closed.
 {
-  const six = Array(6).fill("OFF");
-  assert.equal(deriveSeal({ authority: "NONE", gates: six, scope: "Project X" }).text, "Authority none · Gates 6 of 6 off · Scope Project X (fixture)");
-  assert.equal(deriveSeal({ authority: "NONE", gates: ["OFF", "ON", "OFF"], scope: "Project X" }).text, "Authority none · Gates 2 of 3 off · Scope Project X (fixture)", "never claims all gates off");
-  for (const bad of [{ authority: "", gates: six, scope: "X" }, { authority: "NONE", gates: [], scope: "X" }, { authority: "NONE", gates: null, scope: "X" }, { authority: "NONE", gates: six, scope: "" }, { authority: "NONE", gates: six, scope: "x".repeat(81) }, {}]) {
-    const s = deriveSeal(bad);
-    assert.equal(s.ok, false);
-    assert.match(s.text, /^Posture unavailable here/);
+  const gates = (states = Array(6).fill("OFF")) => EXPECTED_GATES.map((label, i) => ({ label, state: states[i] }));
+  assert.equal(deriveSeal({ authority: "NONE", gates: gates(), scope: "Project X" }).text, "Authority none · Gates 6 of 6 off · Scope Project X (fixture)");
+  assert.equal(deriveSeal({ authority: " none ", gates: gates(["OFF", "ON", "OFF", "OFF", "OFF", "OFF"]), scope: "Project X" }).text, "Authority none · Gates 5 of 6 off · Scope Project X (fixture)", "never claims all gates off");
+  const bad = [
+    {}, { authority: "", gates: gates(), scope: "X" }, { authority: "FULL", gates: gates(), scope: "X" }, { authority: "admin", gates: gates(), scope: "X" },
+    { authority: "NONE", gates: gates().slice(0, 5), scope: "X" }, { authority: "NONE", gates: [...gates(), { label: "Extra", state: "OFF" }], scope: "X" },
+    { authority: "NONE", gates: gates().map((g, i) => (i === 1 ? { ...g, label: "Live tools" } : g)), scope: "X" },
+    { authority: "NONE", gates: gates().map((g, i) => (i === 2 ? { ...g, label: "Teleport" } : g)), scope: "X" },
+    { authority: "NONE", gates: gates(["OFF", "MAYBE", "OFF", "OFF", "OFF", "OFF"]), scope: "X" }, { authority: "NONE", gates: gates(["OFF", undefined, "OFF", "OFF", "OFF", "OFF"]), scope: "X" },
+    { authority: "NONE", gates: null, scope: "X" }, { authority: "NONE", gates: [null, ...gates().slice(1)], scope: "X" },
+    { authority: "NONE", gates: gates(), scope: "" }, { authority: "NONE", gates: gates(), scope: "x".repeat(81) },
+  ];
+  assert.equal(bad.length, 14);
+  for (const b of bad) {
+    const r = deriveSeal(b);
+    assert.equal(r.ok, false);
+    assert.match(r.text, /^Posture unavailable here/);
   }
   blocks += 1;
 }
@@ -80,7 +92,7 @@ const matchChain = (n, parts) => {
   return false;
 };
 let doc;
-const build = ({ gates = ["OFF", "OFF", "OFF", "OFF", "OFF", "OFF"] } = {}) => {
+const build = ({ gates = EXPECTED_GATES.map((label) => [label, "OFF"]) } = {}) => {
   const fb = (id) => make("button", { attrs: { "data-home-fold": id, "aria-expanded": "true" } });
   const panel = (id, ...kids) => make("section", { attrs: { "data-home-panel": id } }, fb(id), ...kids);
   const draft = make("textarea", { attrs: { id: "pond-conversation-message" } });
@@ -98,7 +110,7 @@ const build = ({ gates = ["OFF", "OFF", "OFF", "OFF", "OFF", "OFF"] } = {}) => {
     panel("context", make("h2", { text: "Context" }),
       make("dl", { cls: "fixture-context" }, make("div", {}, make("dt", { text: "Scope" }), make("dd", { text: "Project X" }))),
       make("div", { cls: "authority-seal" }, make("strong", { text: "NONE" })),
-      make("section", { cls: "gate-panel" }, ...gates.map((g) => make("li", {}, make("strong", { text: g }))))),
+      make("section", { cls: "gate-panel" }, ...gates.map(([label, state]) => make("li", {}, make("span", { text: label }), make("strong", { text: state }))))),
     panel("dock", make("label", { text: "Message a specialist agent" }), select, draft, transcript),
   );
   doc = { ...root, querySelector: (s) => root.querySelector(s), querySelectorAll: (s) => root.querySelectorAll(s), createElement: (t) => make(t), addEventListener: root.addEventListener.bind(root), listeners: root.listeners, activeElement: null };
@@ -167,19 +179,48 @@ const shelfIds = () => q("[data-home-shelf]").children.map((c) => c.dataset.home
 
 // 5. Seal reflects the real gate text and fails closed in the DOM.
 {
-  build({ gates: ["OFF", "ON"] });
-  assert.equal(q("[data-home-seal]").textContent, "Authority none · Gates 1 of 2 off · Scope Project X (fixture)");
+  build({ gates: EXPECTED_GATES.map((label, i) => [label, i === 0 ? "ON" : "OFF"]) });
+  assert.equal(q("[data-home-seal]").textContent, "Authority none · Gates 5 of 6 off · Scope Project X (fixture)");
   build({ gates: [] });
   assert.equal(q("[data-home-seal]").dataset.sealPosture, "unavailable");
+  build({ gates: EXPECTED_GATES.slice(0, 5).map((label) => [label, "OFF"]) });
+  assert.equal(q("[data-home-seal]").dataset.sealPosture, "unavailable", "incomplete gate inventory fails closed");
+  blocks += 1;
+}
+
+// 7. R1: Start/Continue unfold Conversation; drawer focus falls back visibly.
+{
+  const { draft, select } = build();
+  draft.value = "keep me";
+  q('[data-home-preset="immersive"]').click();
+  assert.equal(ensureOpen("dock"), true);
+  assert.ok(!q('[data-home-panel="dock"]').classList.contains("is-home-folded") && !q('[data-home-panel="dock"]').hasAttribute("inert"));
+  assert.equal(ensureOpen("dock"), false, "already open: no-op");
+  assert.equal(draft.value, "keep me");
+  assert.equal(select.selectedOptions[0].textContent, "Specialist Agent A");
+  assert.deepEqual(foldedPanels(), ["welcome", "lenses", "continue", "today", "context"]);
+  // Drawer opener inside a folded panel → its restore control; else Compass Preview.
+  const opener = make("button", { attrs: { "data-lens-preview-target": "scopes" } });
+  q('[data-home-panel="lenses"]').append(opener);
+  assert.equal(focusTargetFor(doc, opener), q('[data-home-restore="lenses"]'));
+  q('[data-home-preset="workspace"]').click();
+  assert.equal(focusTargetFor(doc, opener), opener, "visible opener is used directly");
+  const compass = make("button", { attrs: { "data-lens-preview-open": "" } });
+  const root = q('[data-home-panel="lenses"]').parent; root.append(compass);
+  q('[data-home-fold="lenses"]').click();
+  q('[data-home-restore="lenses"]').attrs.inert = "";
+  assert.equal(focusTargetFor(doc, opener), compass, "falls back to Compass Preview");
+  assert.equal(focusTargetFor(doc, null), compass);
   blocks += 1;
 }
 
 // 6. Markup, CSS, hygiene and CI wiring.
 {
-  const [html, js, shell, css, pkg, ci] = await Promise.all([
+  const [html, js, shell, css, pkg, ci, summary] = await Promise.all([
     readRepo("ui/pond-desktop.html"), readRepo("ui/pond-home-layout.js"), readRepo("ui/pond-shell.js"),
-    readRepo("ui/pond-desktop.css"), readRepo("package.json"), readRepo(".github/workflows/ci.yml"),
+    readRepo("ui/pond-desktop.css"), readRepo("package.json"), readRepo(".github/workflows/ci.yml"), readRepo("ui/pond-home-summary.js"),
   ]);
+  assert.match(summary, /ensureOpen\("dock"\);\s*focusComposer\(\);/, "R1: compose/continue unfold Conversation first");
   for (const id of PANELS) {
     assert.equal((html.match(new RegExp(`data-home-panel="${id}"`, "g")) || []).length, 1, `${id} panel once`);
     assert.equal((html.match(new RegExp(`data-home-fold="${id}"`, "g")) || []).length, 1, `${id} fold once`);
@@ -208,5 +249,5 @@ const shelfIds = () => q("[data-home-shelf]").children.map((c) => c.dataset.home
   blocks += 1;
 }
 
-assert.equal(blocks, 6);
-console.log("POND_SHELL_S2C1B_IMMERSIVE_HOME_SELFTEST_PASS · 6 blocks · 6 panels");
+assert.equal(blocks, 7);
+console.log("POND_SHELL_S2C1B_IMMERSIVE_HOME_SELFTEST_PASS · 7 blocks · 6 panels · 14 seal adversarial");
