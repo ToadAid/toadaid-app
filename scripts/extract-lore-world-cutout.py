@@ -10,7 +10,8 @@ from collections import deque
 from PIL import Image, ImageFilter, ImageChops
 
 SRC = 'ui/assets/tobyworld/imagined-lore-world-03.png'
-DST = 'ui/assets/tobyworld/imagined-lore-world-03-cutout.png'
+import sys
+DST = sys.argv[1] if len(sys.argv) > 1 else 'ui/assets/tobyworld/imagined-lore-world-03-cutout.png'
 
 # waterfall protection window (x0, x1, top, image bottom)
 FALL_X0, FALL_X1, FALL_TOP = 535, 760, 890
@@ -83,19 +84,15 @@ def main():
     # fade the waterfall column toward the bottom (dissolve like side lands)
     fade_top, fade_end = 1010, h - 4
     fmp = mask.load()
-    edge = 34  # horizontal softening inside the rect so kept mist has no seam
     for y in range(FALL_TOP, min(fade_end, h)):
-        t = (y - fade_top) / (fade_end - fade_top)
-        fy = max(0.0, 1.0 - t)
+        t = min(1.0, max(0.0, (y - fade_top) / (fade_end - fade_top)))
+        fy = 1.0 - t
         fy = fy * fy * (3 - 2 * fy)  # smoothstep
         for x in range(FALL_X0, FALL_X1 + 1):
             if not fmp[x, y]:
                 continue
             f = fy
-            # soften the protection window's vertical edges
-            hx = min(x - FALL_X0, FALL_X1 - x)
-            if hx < edge:
-                f *= (hx + 1) / (edge + 1)
+            # No vertical-edge attenuation: it striped rock and vines (VISUAL-REPAIR-001).
             fmp[x, y] = int(fmp[x, y] * f)
     for y in range(fade_end, h):
         for x in range(FALL_X0, FALL_X1 + 1):
