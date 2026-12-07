@@ -3171,6 +3171,97 @@ body.is-modal-open { overflow: hidden; }
   .identity-facts div { grid-template-columns: 1fr; gap: 0; }
 }
 
+/* LORE-LAND-AMBIENCE-001 — gentle life on the centered Lore Land. Presentation
+   only. Each effect is masked by a reproducible mask (artwork alpha x effect
+   region x colour selector; scripts/extract-lore-ambience-masks.py), so motion
+   stays on water, gems and lamp light. Only transform and opacity animate; every
+   loop ends exactly where it starts. Never intercepts input. */
+.land-ambience {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  contain: strict;
+}
+.land-ambience.land-just-centered { animation: land-settle 0.45s ease-out; }
+.ambience-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.ambience-layer > span { position: absolute; display: block; }
+/* Water: soft vertical streaks drifting down. A sheet is 200% tall and moves by
+   exactly one tile, so the loop restart is invisible. */
+.ambience-flow {
+  left: 0;
+  right: 0;
+  top: -100%;
+  height: 200%;
+  will-change: transform;
+}
+.ambience-flow-a {
+  opacity: 0.5;
+  background-image: radial-gradient(ellipse 16% 40% at 32% 50%, rgba(236, 255, 255, 0.85), rgba(236, 255, 255, 0) 100%);
+  background-size: 9% 12.5%;
+  animation: ambience-flow-a 3.6s linear infinite;
+}
+.ambience-flow-b {
+  opacity: 0.32;
+  background-image: radial-gradient(ellipse 12% 42% at 66% 50%, rgba(200, 246, 255, 0.9), rgba(200, 246, 255, 0) 100%);
+  background-size: 6.5% 6.25%;
+  animation: ambience-flow-b 2.3s linear infinite;
+}
+@keyframes ambience-flow-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 12.5%, 0); } }
+@keyframes ambience-flow-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 6.25%, 0); } }
+/* Crystals breathe: an alternate opacity pulse never jumps at the turn. */
+.ambience-glint {
+  inset: 0;
+  opacity: 0;
+  background: var(--ambience-glint, rgba(214, 248, 255, 0.9));
+  animation: ambience-breathe 4.8s ease-in-out infinite alternate;
+}
+.land-ambience[data-ambience-art="lore-land-890"] { --ambience-glint: rgba(255, 168, 120, 0.9); }
+.land-ambience[data-ambience-art="lore-land-717"] { --ambience-glint: rgba(220, 255, 170, 0.9); }
+.land-ambience[data-ambience-art="lore-land-715"] { --ambience-glint: rgba(190, 255, 225, 0.9); }
+@keyframes ambience-breathe { from { opacity: 0; } to { opacity: 0.4; } }
+/* Lanterns glow with an irregular flicker; first and last frames match. */
+.ambience-glow {
+  inset: 0;
+  opacity: 0.2;
+  background: rgba(255, 214, 140, 0.95);
+  animation: ambience-flicker 2.9s ease-in-out infinite;
+}
+@keyframes ambience-flicker {
+  0%, 100% { opacity: 0.2; }
+  17% { opacity: 0.34; }
+  29% { opacity: 0.16; }
+  46% { opacity: 0.3; }
+  63% { opacity: 0.22; }
+  81% { opacity: 0.36; }
+}
+.land-ambience[data-ambience-art="lore-world-03-cutout"] .ambience-water { -webkit-mask-image: url("assets/tobyworld/ambience/lore-world-03-cutout.water.png"); mask-image: url("assets/tobyworld/ambience/lore-world-03-cutout.water.png"); }
+.land-ambience[data-ambience-art="lore-world-03-cutout"] .ambience-crystal { -webkit-mask-image: url("assets/tobyworld/ambience/lore-world-03-cutout.crystal.png"); mask-image: url("assets/tobyworld/ambience/lore-world-03-cutout.crystal.png"); }
+.land-ambience[data-ambience-art="lore-world-03-cutout"] .ambience-lantern { -webkit-mask-image: url("assets/tobyworld/ambience/lore-world-03-cutout.lantern.png"); mask-image: url("assets/tobyworld/ambience/lore-world-03-cutout.lantern.png"); }
+.land-ambience[data-ambience-art="lore-land-715"] .ambience-water { -webkit-mask-image: url("assets/tobyworld/ambience/lore-land-715.water.png"); mask-image: url("assets/tobyworld/ambience/lore-land-715.water.png"); }
+.land-ambience[data-ambience-art="lore-land-715"] .ambience-crystal { -webkit-mask-image: url("assets/tobyworld/ambience/lore-land-715.crystal.png"); mask-image: url("assets/tobyworld/ambience/lore-land-715.crystal.png"); }
+.land-ambience[data-ambience-art="lore-land-715"] .ambience-lantern { -webkit-mask-image: url("assets/tobyworld/ambience/lore-land-715.lantern.png"); mask-image: url("assets/tobyworld/ambience/lore-land-715.lantern.png"); }
+.land-ambience[data-ambience-art="lore-land-717"] .ambience-water { -webkit-mask-image: url("assets/tobyworld/ambience/lore-land-717.water.png"); mask-image: url("assets/tobyworld/ambience/lore-land-717.water.png"); }
+.land-ambience[data-ambience-art="lore-land-717"] .ambience-crystal { -webkit-mask-image: url("assets/tobyworld/ambience/lore-land-717.crystal.png"); mask-image: url("assets/tobyworld/ambience/lore-land-717.crystal.png"); }
+.land-ambience[data-ambience-art="lore-land-890"] .ambience-water { -webkit-mask-image: url("assets/tobyworld/ambience/lore-land-890.water.png"); mask-image: url("assets/tobyworld/ambience/lore-land-890.water.png"); }
+.land-ambience[data-ambience-art="lore-land-890"] .ambience-crystal { -webkit-mask-image: url("assets/tobyworld/ambience/lore-land-890.crystal.png"); mask-image: url("assets/tobyworld/ambience/lore-land-890.crystal.png"); }
+.land-ambience[data-ambience-art="lore-land-890"] .ambience-lantern { -webkit-mask-image: url("assets/tobyworld/ambience/lore-land-890.lantern.png"); mask-image: url("assets/tobyworld/ambience/lore-land-890.lantern.png"); }
+/* Pause when Home is not the active view or the window is hidden. */
+.land-ambience[data-paused] *,
+.pond-shell:not([data-active-view="home"]) .land-ambience * { animation-play-state: paused; }
+/* Reduced motion: no ambience at all; the original artwork shows untouched. */
+@media (prefers-reduced-motion: reduce) {
+  .land-ambience { display: none; }
+}
+
 /* Stage D-P36 — the connections view: posture tiles, the five distinctions,
    ConnectionCards (declared vs established, why unavailable, the evidence
    ladder) and the transport/provider boundary. Presentation-only; every rule

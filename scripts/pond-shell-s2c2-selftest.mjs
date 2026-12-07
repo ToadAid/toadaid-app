@@ -224,13 +224,13 @@ const blocksOf = (sheet) => Object.fromEntries(sheet.children.filter((c) => c.at
   }
   const start = css.indexOf("/* Shell S2C2");
   assert.ok(css.indexOf("Shell S2C1B") < start && start < css.indexOf("/* Stage D-P36"));
-  const block = css.slice(start, css.indexOf("/* Stage D-P36"));
+  const block = css.slice(start, css.indexOf("/* LORE-LAND-AMBIENCE-001")); /* slice end moved Stage D-P36 → LORE-LAND-AMBIENCE-001 (recorded seam: the ambience block lands between) */
   assert.match(block, /@media \(prefers-reduced-motion: reduce\) \{ \.agent-crest \{ animation: none; \} \}/);
   assert.equal((block.match(/animation\s*:/g) || []).length, 2, "crest reveal is the only motion");
   assert.doesNotMatch(block, /transition\s*:/);
   assert.match(block, /@media \(max-width: 480px\)[\s\S]*\.agent-identity-roster \{ flex-direction: row;/, "crest strip on narrow screens");
   assert.match(pkg, /"test:shell-s2c2": "node scripts\/pond-shell-s2c2-selftest\.mjs"/);
-  assert.equal((pkg.match(/"test:/g) || []).length, 55);
+  assert.equal((pkg.match(/"test:/g) || []).length, 56); /* 55→56 in LORE-LAND-AMBIENCE-001 (recorded seam: test:lore-ambience) */
   assert.equal((ci.match(/Verify Shell S2C2 Agents identity/g) || []).length, 2);
   assert.match(ci, /Verify Shell S2C1B immersive Home[\s\S]{0,200}Verify Shell S2C2 Agents identity/);
   blocks += 1;
