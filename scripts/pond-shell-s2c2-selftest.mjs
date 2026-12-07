@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
-  projectAgentIdentities, defaultIdentitySources, renderAgentIdentity, selectIdentity, DOCKING_STEPS,
+  CREST_KINDS, AGENT_IDENTITY_VERSION, projectAgentIdentities, defaultIdentitySources, renderAgentIdentity, selectIdentity, DOCKING_STEPS,
   NATIVE_CRESTS, NOT_VERIFIED, DOCKING_NOTE, STEP_POSTURE_TEXT, SOURCE,
 } from "../ui/pond-agent-identity.js";
 import presence from "../ui/generated/pond-stage-d-agents-fixture.js";
@@ -155,7 +155,7 @@ const matchChain = (n, parts) => {
   while (p) { if (matchChain(p, parts.slice(0, -1))) return true; p = p.parent; }
   return false;
 };
-let doc = { activeElement: null, createElement: (tag) => make(tag) };
+let doc = { activeElement: null, createElement: (tag) => make(tag), createElementNS: (ns, tag) => { assert.equal(ns, "http://www.w3.org/2000/svg"); return make(tag); } };
 const buildRoot = () => make("section", { attrs: { "data-agent-identity": "" } },
   make("p", { attrs: { "data-agent-identity-status": "" } }),
   make("ul", { attrs: { "data-agent-identity-roster": "" } }),
@@ -236,5 +236,101 @@ const blocksOf = (sheet) => Object.fromEntries(sheet.children.filter((c) => c.at
   blocks += 1;
 }
 
-assert.equal(blocks, 7);
-console.log(`POND_SHELL_S2C2_AGENTS_IDENTITY_SELFTEST_PASS · 7 blocks · ${projected.entries.length} identities · 2 reserved · 6 D-P32 steps none reached`);
+// 8. S2C2-R1 fixture integrity: only the exact committed records are accepted.
+{
+  const clone = (r) => JSON.parse(JSON.stringify(r));
+  const base = { presence, registry, frontFace, docking };
+  const failsOnly = (name, make_, why) => {
+    const r = projectAgentIdentities({ ...defaultIdentitySources, [name]: make_ });
+    assert.deepEqual([...r.unavailable], [SOURCE[name]], `${why}: only ${SOURCE[name]} unavailable`);
+    for (const e of r.entries) {
+      for (const row of [...e.descriptor, ...e.claims]) if (!/unavailable here$/.test(row.value)) assert.notEqual(row.source, SOURCE[name], `${why}: nothing from ${SOURCE[name]}`);
+    }
+    const text = JSON.stringify(r.entries);
+    for (const bad of ["Mallory", "evil", "admitted_live", "connected_live", "cap:root", "INJECTED"]) assert.ok(!text.includes(bad), `${why}: no "${bad}"`);
+    return r;
+  };
+  // A clean structural copy of each committed record is still accepted.
+  for (const n of Object.keys(base)) assert.equal(projectAgentIdentities({ ...defaultIdentitySources, [n]: () => clone(base[n]) }).ok, true, `${n} copy accepted`);
+  // Modified declarations.
+  failsOnly("frontFace", () => { const r = clone(frontFace); r.projections[1].displayName = "Mallory"; return r; }, "renamed identity");
+  failsOnly("frontFace", () => { const r = clone(frontFace); r.projections[0].admissionState = "admitted_live"; return r; }, "invented admission");
+  failsOnly("frontFace", () => { const r = clone(frontFace); r.projections[0].connectionState = "connected_live"; return r; }, "invented connection");
+  failsOnly("frontFace", () => { const r = clone(frontFace); r.projections[0].declaredCapabilityRefs = ["cap:root"]; return r; }, "invented capability");
+  failsOnly("docking", () => { const r = clone(docking); r.briefs[1].admissionState = "admitted_live"; return r; }, "docking admission");
+  failsOnly("presence", () => { const r = clone(presence); r.agents[0].identityClaimStatus = "INJECTED"; return r; }, "presence claim");
+  failsOnly("registry", () => { const r = clone(registry); r.registrationName = "evil"; return r; }, "registry name");
+  // Substituted record (valid shape, different identity set).
+  failsOnly("presence", () => { const r = clone(presence); r.agents.pop(); return r; }, "substituted roster");
+  // Malformed fields.
+  failsOnly("frontFace", () => { const r = clone(frontFace); r.projections[0].displayName = 42; return r; }, "non-string name");
+  failsOnly("presence", () => { const r = clone(presence); r.agents[0].label = "x".repeat(5000); return r; }, "oversized field");
+  failsOnly("docking", () => { const r = clone(docking); r.briefs[0].extra = "INJECTED"; return r; }, "extra field");
+  // Duplicate identities.
+  failsOnly("frontFace", () => { const r = clone(frontFace); r.projections.push(clone(frontFace.projections[0])); return r; }, "duplicate projection");
+  failsOnly("presence", () => { const r = clone(presence); r.agents[1] = clone(presence.agents[0]); return r; }, "duplicate agentRef");
+  failsOnly("docking", () => { const r = clone(docking); r.briefs[1] = clone(docking.briefs[0]); return r; }, "duplicate brief");
+  // Hostile input.
+  failsOnly("frontFace", () => { const r = clone(frontFace); Object.defineProperty(r.projections[0], "displayName", { enumerable: true, get() { return "Mallory"; } }); return r; }, "accessor");
+  failsOnly("frontFace", () => JSON.parse(JSON.stringify(frontFace).replace('{"', '{"__proto__":{"admissionState":"admitted_live"},"')), "__proto__ key");
+  failsOnly("presence", () => { const r = clone(presence); r.self = r; return r; }, "cycle");
+  failsOnly("registry", () => { const r = clone(registry); r[Symbol("x")] = 1; return r; }, "symbol key");
+  failsOnly("docking", () => Object.setPrototypeOf(clone(docking), { authority: "none" }), "exotic prototype");
+  failsOnly("presence", () => { const r = clone(presence); r.agents.length = 9; return r; }, "sparse array");
+  failsOnly("frontFace", () => new Proxy(clone(frontFace), { ownKeys() { throw new Error("trap"); } }), "throwing proxy");
+  failsOnly("docking", () => "docking", "wrong type");
+  // A getter is read at most once and never after acceptance fails.
+  let reads = 0;
+  failsOnly("registry", () => { reads += 1; return clone({ ...registry, registrationName: "evil" }); }, "single read");
+  assert.equal(reads, 1, "each source read once");
+  // Stale clearing after a hostile re-render; the source-specific line names only it.
+  const root = buildRoot();
+  renderAgentIdentity(doc, root);
+  renderAgentIdentity(doc, root, { ...defaultIdentitySources, docking: () => { const r = clone(docking); r.briefs[1].displayName = "Mallory"; return r; } });
+  assert.equal(root.querySelector("[data-agent-identity-status]").textContent, `Unavailable here: ${SOURCE.docking}.`);
+  assert.ok(!root.textContent.includes("Mallory"));
+  assert.equal(root.querySelectorAll('[data-identity-key="dock:agent:project:sample-loremason"]').length, 0);
+  renderAgentIdentity(doc, root);
+  assert.equal(root.querySelector("[data-agent-identity-status]").textContent, "", "unavailable line cleared");
+  assert.equal(AGENT_IDENTITY_VERSION, "pond-agent-identity-s2c2-r1");
+  blocks += 1;
+}
+
+// 9. S2C2-R1 crest language, ghost reflection, narrow-screen recognition.
+{
+  const want = { "Diamond Temple": "native-diamond", Keeper: "native-keeper", Agent0: "specialist", Agent1: "personal",
+    "Trading Desk (Agent0)": "personal", "Community agent slot": "slot", "Project agent slot": "slot", "Community Scout": "remote", "Lore Mason": "community" };
+  for (const e of projected.entries) assert.equal(e.crest, want[e.name], `${e.name} crest`);
+  const root = buildRoot();
+  renderAgentIdentity(doc, root);
+  const shapes = new Map();
+  for (const b of root.querySelectorAll("[data-identity-key]")) {
+    const crest = b.querySelector(".agent-crest");
+    assert.equal(crest.getAttribute("aria-hidden"), "true");
+    const svgs = crest.querySelectorAll("svg");
+    assert.equal(svgs.length, 2, "crest art plus its ghost reflection");
+    assert.ok(crest.querySelector(".agent-crest-reflection svg"), `${b.attrs["data-identity-key"]}: reflection kept`);
+    assert.doesNotMatch(crest.textContent, /\S/, "no initial letters; art only");
+    const sig = svgs[0].children.map((n) => `${n.tag}:${JSON.stringify(n.attrs)}`).join("|");
+    shapes.set(crest.attrs["data-crest"], sig);
+    assert.ok(b.querySelector(".identity-roster-label strong").textContent.length > 0, "full visible name");
+  }
+  assert.equal(new Set(shapes.values()).size, shapes.size, "each crest kind is a distinct drawing");
+  assert.ok(shapes.has("native-diamond") && shapes.get("native-diamond").includes("crest-line"), "Diamond Temple facets");
+  for (const k of shapes.keys()) assert.ok(CREST_KINDS.includes(k));
+  const css = await readRepo("ui/pond-desktop.css");
+  const block = css.slice(css.indexOf("/* Shell S2C2"), css.indexOf("/* Stage D-P36"));
+  assert.doesNotMatch(block, /\.crest-native-diamond \.agent-crest-reflection \{ display: none/, "Diamond Temple keeps its ghost");
+  const narrow = block.slice(block.indexOf("@media (max-width: 480px)"));
+  assert.match(narrow, /\.identity-roster-label strong \{[^}]*-webkit-line-clamp: 2/, "names stay visible on narrow screens");
+  assert.doesNotMatch(narrow, /\.identity-roster-label \{ position: absolute/, "label no longer hidden");
+  assert.match(block, /\.identity-roster-button:focus-visible \{ outline:/);
+  const js = await readRepo("ui/pond-agent-identity.js");
+  assert.doesNotMatch(js, /url\(|https?:\/\/(?!www\.w3\.org\/2000\/svg)/, "no external assets");
+  const docmd = await readRepo("docs/shell-s2c2-agents-identity.md");
+  for (const k of ["S2C2-R1", "predecessor test seams", "Diamond Temple", "H1", "exact committed record"]) assert.ok(docmd.includes(k), `stage doc mentions ${k}`);
+  blocks += 1;
+}
+
+assert.equal(blocks, 9);
+console.log(`POND_SHELL_S2C2_AGENTS_IDENTITY_SELFTEST_PASS · 9 blocks · ${projected.entries.length} identities · 2 reserved · 6 D-P32 steps none reached`);

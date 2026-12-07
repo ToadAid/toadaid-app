@@ -6,12 +6,19 @@
 // proposed, never established (awaits H1). Nothing here binds, admits, docks,
 // verifies, connects, fetches, persists or claims a capability. Selection is
 // memory-only; textContent only; every render clears before deriving.
+//
+// S2C2-R1 fixture integrity: each supplied source is read ONCE into a bounded
+// null-prototype snapshot (the D-P34-R1 discipline) and accepted only when it
+// equals the committed record exactly. A substituted, modified, malformed,
+// duplicated or hostile record is "not the fixture": its source is listed as
+// unavailable and contributes nothing. Every projected value comes from the
+// snapshot, never from the supplied object.
 import presenceRecord from "./generated/pond-stage-d-agents-fixture.js";
 import registryRecord from "./generated/pond-stage-d-agent-registry.js";
 import frontFaceRecord from "./generated/pond-stage-d-generic-agent-front-face.js";
 import dockingRecord, { assessPondAgentDockingBrief } from "./generated/pond-stage-d-agent-docking-lane.js";
 
-export const AGENT_IDENTITY_VERSION = "pond-agent-identity-s2c2";
+export const AGENT_IDENTITY_VERSION = "pond-agent-identity-s2c2-r1";
 
 export const SOURCE = Object.freeze({
   presence: "D-P1 presence fixture",
@@ -52,6 +59,55 @@ const CREST_OF_PROFILE = Object.freeze({
   remote_external_agent: "remote",
 });
 export const NATIVE_CRESTS = Object.freeze(["native-diamond", "native-keeper"]);
+// Committed presence refs that are unfilled slots: drawn as a dotted ring.
+const SLOT_REFS = new Set(["agent:fixture:stage-d-p0:community-agent-slot", "agent:fixture:stage-d-p0:project-agent-slot"]);
+export const CREST_KINDS = Object.freeze(["native-diamond", "native-keeper", "personal", "specialist", "community", "project", "remote", "slot"]);
+
+// ---- Bounded snapshot and exact-record comparison (D-P34-R1 discipline) ----
+const MAX_DEPTH = 8;
+const MAX_NODES = 800;
+const MAX_STRING = 240;
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+const snapshot = (value) => {
+  let nodes = 0;
+  const walk = (input, depth) => {
+    nodes += 1;
+    if (nodes > MAX_NODES || depth > MAX_DEPTH) throw new Error("bounds");
+    if (input === null) return null;
+    const kind = typeof input;
+    if (kind === "boolean") return input;
+    if (kind === "number") { if (!Number.isFinite(input)) throw new Error("number"); return input; }
+    if (kind === "string") { if (input.length > MAX_STRING) throw new Error("string"); return input; }
+    if (kind !== "object") throw new Error("type");
+    const isArray = Array.isArray(input);
+    const proto = Object.getPrototypeOf(input);
+    if (isArray ? proto !== Array.prototype : proto !== Object.prototype && proto !== null) throw new Error("prototype");
+    if (Object.getOwnPropertySymbols(input).length > 0) throw new Error("symbol");
+    const keys = Object.getOwnPropertyNames(input).filter((key) => !(isArray && key === "length"));
+    const out = isArray ? [] : Object.create(null);
+    for (const key of keys) {
+      if (FORBIDDEN_KEYS.has(key)) throw new Error("prototype-key");
+      const d = Object.getOwnPropertyDescriptor(input, key);
+      if (!d || !("value" in d) || !d.enumerable) throw new Error("accessor");
+      if (isArray && !/^(0|[1-9]\d*)$/.test(key)) throw new Error("array-key");
+      out[key] = walk(d.value, depth + 1);
+    }
+    if (isArray && Object.keys(out).length !== input.length) throw new Error("sparse");
+    return out;
+  };
+  return walk(value, 0);
+};
+
+const sameData = (a, b) => {
+  if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return a === b;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a).sort();
+  const kb = Object.keys(b).sort();
+  return ka.length === kb.length && ka.every((k, i) => k === kb[i] && sameData(a[k], b[k]));
+};
+
+const noDuplicates = (ids) => ids.every(str) && new Set(ids).size === ids.length;
 
 // Pond's own descriptive lines. Never a claim; rendered in a separate block.
 const DESCRIPTION = Object.freeze({
@@ -68,13 +124,13 @@ const readSafe = (fn) => { try { return fn(); } catch { return null; } };
 const isNone = (r) => r && r.authority === "none";
 
 const fromPresence = (rec) => {
-  if (!isNone(rec) || !Array.isArray(rec.agents)) return null;
+  if (!isNone(rec) || !Array.isArray(rec.agents) || !noDuplicates(rec.agents.map((a) => a?.agentRef))) return null;
   const out = [];
   for (const [i, a] of rec.agents.entries()) {
     if (!a || !str(a.agentRef) || !str(a.label) || !PROFILE_TEXT[a.profileClass]) return null;
     const f = (name) => `agents[${i}].${name}`;
     out.push({
-      key: `presence:${a.agentRef}`, name: a.label, kind: "fixture", crest: CREST_OF_PROFILE[a.profileClass],
+      key: `presence:${a.agentRef}`, name: a.label, kind: "fixture", crest: SLOT_REFS.has(a.agentRef) ? "slot" : CREST_OF_PROFILE[a.profileClass],
       subtitle: PROFILE_TEXT[a.profileClass], dockingBrief: null,
       descriptor: [
         row("Fixture id", a.agentRef, SOURCE.presence, f("agentRef")),
@@ -98,7 +154,7 @@ const fromRegistry = (rec) => {
 };
 
 const fromFrontFace = (rec) => {
-  if (!isNone(rec) || !Array.isArray(rec.projections)) return null;
+  if (!isNone(rec) || !Array.isArray(rec.projections) || !noDuplicates(rec.projections.map((p) => p?.agentId))) return null;
   const out = [];
   for (const [i, p] of rec.projections.entries()) {
     if (!p || p.authority !== "none" || !str(p.agentId) || !str(p.displayName) || !PROFILE_TEXT[p.profile]) return null;
@@ -133,7 +189,7 @@ const dockingSequence = (brief) => {
 };
 
 const fromDocking = (rec) => {
-  if (!isNone(rec) || !Array.isArray(rec.briefs)) return null;
+  if (!isNone(rec) || !Array.isArray(rec.briefs) || !noDuplicates(rec.briefs.map((b) => b?.agentId))) return null;
   const out = [];
   for (const [i, b] of rec.briefs.entries()) {
     if (!b || b.authority !== "none" || !str(b.agentId) || !str(b.displayName) || !PROFILE_TEXT[b.profile]) return null;
@@ -166,6 +222,10 @@ const finish = (e) => Object.freeze({
   docking: e.dockingBrief ? Object.freeze({ applies: true, steps: Object.freeze(e.dockingBrief) }) : Object.freeze({ applies: false, note: DOCKING_NOTE }),
 });
 
+const COMMITTED = Object.freeze({
+  presence: presenceRecord, registry: registryRecord, frontFace: frontFaceRecord, docking: dockingRecord,
+});
+
 export const defaultIdentitySources = Object.freeze({
   presence: () => presenceRecord,
   registry: () => registryRecord,
@@ -173,12 +233,18 @@ export const defaultIdentitySources = Object.freeze({
   docking: () => dockingRecord,
 });
 
-// Returns { ok, entries, unavailable }. A malformed or throwing source drops
-// all of its entries and is listed as unavailable; nothing is invented.
+// Returns { ok, entries, unavailable }. A source that is not exactly the
+// committed record (malformed, modified, substituted, duplicated, hostile or
+// throwing) drops all of its entries and is listed as unavailable; nothing is
+// invented. Duplicate keys across sources also fail closed.
 export const projectAgentIdentities = (sources = defaultIdentitySources) => {
   const unavailable = [];
   const take = (name, project) => {
-    const r = readSafe(() => project(sources[name]()));
+    const r = readSafe(() => {
+      const candidate = snapshot(sources[name]());
+      if (!sameData(candidate, snapshot(COMMITTED[name]))) return null;
+      return project(candidate);
+    });
     if (!r) unavailable.push(SOURCE[name]);
     return r;
   };
@@ -213,7 +279,11 @@ export const projectAgentIdentities = (sources = defaultIdentitySources) => {
       claims: [],
     },
   ];
-  const entries = Object.freeze([...reserved, ...fixtures].map(finish));
+  const all = [...reserved, ...fixtures];
+  if (new Set(all.map((e) => e.key)).size !== all.length) {
+    return Object.freeze({ ok: false, entries: Object.freeze(reserved.map(finish)), unavailable: Object.freeze(Object.values(SOURCE)) });
+  }
+  const entries = Object.freeze(all.map(finish));
   return Object.freeze({ ok: unavailable.length === 0, entries, unavailable: Object.freeze(unavailable) });
 };
 
@@ -227,12 +297,83 @@ const el = (doc, tag, cls, text) => {
   return n;
 };
 
+// Crest artwork: tiny local SVG on a 40×40 grid. Pure presentation; the
+// shape names a kind of identity, never a status. [tag, attributes, class].
+const CREST_ART = Object.freeze({
+  // Faceted gold prism.
+  "native-diamond": [
+    ["path", { d: "M20 5 L32 15 L20 35 L8 15 Z" }, "fill"],
+    ["path", { d: "M8 15 H32 M14 15 L20 5 L26 15 M14 15 L20 35 L26 15" }, "line"],
+    ["path", { d: "M20 5 L26 15 L20 35 Z" }, "shade"],
+  ],
+  // Lantern arch: a gate with a small flame held inside.
+  "native-keeper": [
+    ["path", { d: "M10 34 V19 A10 10 0 0 1 30 19 V34" }, "line"],
+    ["path", { d: "M15 34 V21 A5 5 0 0 1 25 21 V34" }, "line soft"],
+    ["path", { d: "M20 22 C23 25 22.5 29 20 30 C17.5 29 17 25 20 22 Z" }, "fill"],
+    ["path", { d: "M7 34 H33" }, "line"],
+  ],
+  // Lotus.
+  personal: [
+    ["path", { d: "M20 9 C25 15 25 23 20 29 C15 23 15 15 20 9 Z" }, "fill"],
+    ["path", { d: "M20 29 C14 28 9 23 8 16 C14 17 18 22 20 29 Z" }, "line"],
+    ["path", { d: "M20 29 C26 28 31 23 32 16 C26 17 22 22 20 29 Z" }, "line"],
+    ["path", { d: "M10 32 C16 30 24 30 30 32" }, "line soft"],
+  ],
+  // Four-point compass star.
+  specialist: [
+    ["path", { d: "M20 6 L23 17 L34 20 L23 23 L20 34 L17 23 L6 20 L17 17 Z" }, "fill"],
+    ["circle", { cx: "20", cy: "20", r: "13" }, "line soft"],
+  ],
+  // Ripples.
+  community: [
+    ["circle", { cx: "20", cy: "20", r: "3" }, "fill"],
+    ["circle", { cx: "20", cy: "20", r: "8" }, "line"],
+    ["circle", { cx: "20", cy: "20", r: "13" }, "line soft"],
+  ],
+  // Hex lattice.
+  project: [
+    ["path", { d: "M20 7 L31 13.5 V26.5 L20 33 L9 26.5 V13.5 Z" }, "line"],
+    ["path", { d: "M20 14 L25.5 17 V23 L20 26 L14.5 23 V17 Z" }, "fill"],
+  ],
+  // Dashed portal.
+  remote: [
+    ["ellipse", { cx: "20", cy: "20", rx: "10", ry: "14" }, "line dashed"],
+    ["path", { d: "M14 26 C17 21 23 21 26 26" }, "line soft"],
+    ["circle", { cx: "20", cy: "16", r: "2.5" }, "fill"],
+  ],
+  // Dotted ring: a place held, nothing in it.
+  slot: [
+    ["circle", { cx: "20", cy: "20", r: "12" }, "line dotted"],
+  ],
+});
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const crestArt = (doc, crest) => {
+  const svg = doc.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 40 40");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "crest-art");
+  for (const [tag, attrs, cls] of CREST_ART[crest] ?? CREST_ART.slot) {
+    const n = doc.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    n.setAttribute("class", `crest-${cls.split(" ").join(" crest-")}`);
+    svg.append(n);
+  }
+  return svg;
+};
+
+// The reflection is a ghost copy of the same crest: presentation only, never
+// verification, for every identity including Diamond Temple.
 const crestNode = (doc, entry) => {
   const c = el(doc, "span", `agent-crest crest-${entry.crest}`);
   c.setAttribute("aria-hidden", "true");
   c.dataset.crest = entry.crest;
-  c.append(el(doc, "span", "agent-crest-mark", entry.name.slice(0, 1)));
-  c.append(el(doc, "span", "agent-crest-reflection", entry.name.slice(0, 1)));
+  const mark = el(doc, "span", "agent-crest-mark");
+  mark.append(crestArt(doc, entry.crest));
+  const ghost = el(doc, "span", "agent-crest-reflection");
+  ghost.append(crestArt(doc, entry.crest));
+  c.append(mark, ghost);
   return c;
 };
 
