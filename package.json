@@ -92,7 +92,7 @@
   "devDependencies": {
     "@tauri-apps/cli": "2.11.4",
     "@walletconnect/ethereum-provider": "2.25.0",
-    "esbuild": "^0.28.2",
+    "esbuild": "0.28.2",
     "three": "0.185.1",
     "typescript": "5.8.3"
   }

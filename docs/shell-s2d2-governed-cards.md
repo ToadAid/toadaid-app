@@ -5,6 +5,7 @@ Presentation only. Starting checkpoint: main `86af9baf64991cf72b8bb9a61c11b724e6
 ## What changes
 
 - The Work Room (`#pond-work`) gains one section after the four intentions: a five-rung distinction ladder and three static, reserved cards (Proposal, Project, Mission).
+- The five rungs of the distinction ladder name independent governance concepts. They are not a mandatory execution sequence, and no rung implies a step before or after it.
 - Decide and Build keep their place and status. Decide's S2D1 concept list is replaced by a pointer to the reserved Proposal Card; Build points to the Project and Mission Cards.
 - No route, navigation, script, module, fixture, contract or runtime change.
 
