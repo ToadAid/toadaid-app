@@ -96,7 +96,9 @@ let blocks = 0;
     assert.doesNotMatch(text, /\d/, `${name}: no counts in visible text`);
   }
   assert.match(intent("decide"), /No proposal source is available to this workspace, so pending proposal state is not available here\. Nothing can be approved here\./);
-  assert.deepEqual([...intent("decide").matchAll(/<dt>(\w+)<\/dt>/g)].map((m) => m[1]), ["Intent", "Evidence", "Consequence", "Authority"]);
+  /* S2D2 (recorded seam): the Decide concept list moved into the reserved Proposal Card; Decide keeps no anatomy of its own. */
+  assert.doesNotMatch(intent("decide"), /<dl\b/);
+  assert.match(intent("decide"), /It is shown below in its reserved state\./);
   assert.match(intent("build"), /No projects or missions exist in this build\. Nothing runs from here; execution requires separately qualified identity, authority and runtime boundaries\./);
   const statuses = [...work.matchAll(/data-work-status="(\w+)"/g)].map((m) => m[1]);
   assert.deepEqual(statuses, ["exists", "reserved", "reserved", "exists"]);

@@ -286,7 +286,7 @@ const steps = (ci.match(/Verify Stage D-P32 agent docking lane/g) || []).length;
 assert.equal(steps, 2, "the D-P32 step must run in both verify jobs");
 assert.match(
   ci,
-  /Verify Stage D-P31 chat surface room[\s\S]{0,600}Verify Stage D-P32 agent docking lane[\s\S]{0,1100}Check committed diff whitespace/ /* window widened 1000→1100 in S2D1 (recorded seam: the additive Shell S2D1 step) */ /* window widened 900→1000 in LORE-LAND-AMBIENCE-001 (recorded seam: the additive Lore Land ambience step) */ /* window widened 700→800 in S2C1B (recorded seam: the additive Shell S2C1B step) */ /* window widened 600→700 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 500→600 in S2B (recorded seam: the additive Shell S2B step) */, /* window widened 300→500 in D-P35 (recorded seam: the additive footprints step lands before the gate) */
+  /Verify Stage D-P31 chat surface room[\s\S]{0,600}Verify Stage D-P32 agent docking lane[\s\S]{0,1200}Check committed diff whitespace/ /* window widened 1100→1200 in S2D2 (recorded seam: the additive Shell S2D2 step) */ /* window widened 1000→1100 in S2D1 (recorded seam: the additive Shell S2D1 step) */ /* window widened 900→1000 in LORE-LAND-AMBIENCE-001 (recorded seam: the additive Lore Land ambience step) */ /* window widened 700→800 in S2C1B (recorded seam: the additive Shell S2C1B step) */ /* window widened 600→700 in S2C1 (recorded seam: the additive Shell S2C1 step) */ /* window widened 500→600 in S2B (recorded seam: the additive Shell S2B step) */, /* window widened 300→500 in D-P35 (recorded seam: the additive footprints step lands before the gate) */
   "the D-P32 step must land after D-P31 in lane order",
 );
 
