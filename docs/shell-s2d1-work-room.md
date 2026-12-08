@@ -14,9 +14,18 @@ Presentation only. Starting checkpoint: main `644155b6e83558312c6d31f7e5da48e46b
 | Intention | Status | Source |
 |---|---|---|
 | Understand | Exists | Links to the single existing Knowledge Forge page (catalogue, Inspector, workflow previews). No Forge DOM, module or state is copied; Forge selection survives leaving and returning. |
-| Decide | Reserved | Proposal Card concept only (intent, evidence, consequence, authority). No controls, no counts, nothing pending. |
-| Build | Reserved | Projects and missions direction only. No controls, no counts; execution awaits H1. |
+| Decide | Reserved | Proposal Card concept only (intent, evidence, consequence, authority: who may decide, under which separately established grant and constraints). No controls, no counts. No proposal source is available, so pending state is unknown here, not zero. |
+| Build | Reserved | Projects and missions direction only. No controls, no counts. Execution requires separately qualified identity, authority and runtime boundaries; H1 covers native identity reconciliation only and is not execution authorization. |
 | Review | Exists | The existing `#pond-scopes`, `#pond-evidence` and `#pond-footprints` routes, plus Preview buttons on the one shared Lens Drawer. Engineering history is reserved. |
+
+## Canonical architecture (S2D1-R1)
+
+Wording is reconciled with `ToadAid/toadaid-architecture` main `e5120b2e0c982a527abcdc33b1c4f7db16f066d8`:
+
+- `contracts/capability-authority-boundary.md` — Capability / Authority Boundary Contract.
+- `contracts/delegated-authority-and-capability-grant-contract.md` — Delegated Authority and Capability Grant Contract.
+
+Distinctions preserved: Proposal ≠ Approval. Approval ≠ Grant. Grant ≠ Effective authority. Effective authority ≠ Proof of execution. Missing information never implies zero pending proposals.
 
 ## Boundaries
 

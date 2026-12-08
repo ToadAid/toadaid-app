@@ -95,9 +95,9 @@ let blocks = 0;
     const text = s.replace(/<span aria-hidden="true">0[1-4]<\/span>/g, "").replace(/<[^>]*>/g, " ").replace(/\bH1\b/g, "");
     assert.doesNotMatch(text, /\d/, `${name}: no counts in visible text`);
   }
-  assert.match(intent("decide"), /No proposal source exists in this build\. Nothing is pending and nothing can be approved here\./);
+  assert.match(intent("decide"), /No proposal source is available to this workspace, so pending proposal state is not available here\. Nothing can be approved here\./);
   assert.deepEqual([...intent("decide").matchAll(/<dt>(\w+)<\/dt>/g)].map((m) => m[1]), ["Intent", "Evidence", "Consequence", "Authority"]);
-  assert.match(intent("build"), /No projects or missions exist in this build\. Nothing runs from here; execution awaits H1\./);
+  assert.match(intent("build"), /No projects or missions exist in this build\. Nothing runs from here; execution requires separately qualified identity, authority and runtime boundaries\./);
   const statuses = [...work.matchAll(/data-work-status="(\w+)"/g)].map((m) => m[1]);
   assert.deepEqual(statuses, ["exists", "reserved", "reserved", "exists"]);
   for (const bad of [/\bapproved\b(?! here)/i, /\bactive\b/i, /\brunning\b/i, /\bconnected\b/i, /\blive\b/i, /\bverified\b/i]) {
