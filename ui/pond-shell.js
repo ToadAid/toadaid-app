@@ -17,6 +17,9 @@ const heroArt = document.querySelector(".imagined-world-art");
 const loreIslands = [...document.querySelectorAll(".lore-island")];
 
 const supportedViews = new Set(["home", "world", "knowledge", "agents", "scopes", "evidence", "footprints", "connections"]);
+// Shell S2D1 — the Work overview joins the eight production routes, which stay
+// listed above unchanged; #pond-knowledge remains the Knowledge Forge page.
+supportedViews.add("work");
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
@@ -25,6 +28,7 @@ if ("scrollRestoration" in window.history) {
 const viewByHash = Object.freeze({
   "#pond-home": "home",
   "#pond-world": "world",
+  "#pond-work": "work",
   "#pond-knowledge": "knowledge",
   "#pond-agents": "agents",
   "#pond-scopes": "scopes",
@@ -43,6 +47,7 @@ const spaceByView = Object.freeze({
   home: "home",
   world: "home",
   agents: "agents",
+  work: "work",
   knowledge: "work",
   connections: "connections",
 });
@@ -104,7 +109,9 @@ const setView = (view, { moveFocus = false } = {}) => {
   if (topbarTitle) {
     topbarTitle.textContent = view === "world"
       ? "Lore Land World"
-      : view === "knowledge"
+      : view === "work"
+        ? "Work Room"
+        : view === "knowledge"
         ? "Knowledge Forge"
         : view === "agents"
           ? "Agents"
@@ -122,7 +129,9 @@ const setView = (view, { moveFocus = false } = {}) => {
   if (topbarContext) {
     topbarContext.innerHTML = view === "world"
       ? "<span>Public observation</span><small>Fixture · network inactive</small>"
-      : view === "knowledge"
+      : view === "work"
+        ? "<span>Work by intention</span><small>Presentation only · execution none</small>"
+        : view === "knowledge"
         ? "<span>Governed knowledge</span><small>Fixture projection · no runtime connection</small>"
         : view === "agents"
           ? "<span>Governed agents</span><small>Fixture projection · authority none</small>"
@@ -148,7 +157,9 @@ for (const link of viewLinks) {
     const view = link.dataset.pondViewLink;
     const hash = view === "world"
       ? "#pond-world"
-      : view === "knowledge"
+      : view === "work"
+        ? "#pond-work"
+        : view === "knowledge"
         ? "#pond-knowledge"
         : view === "agents"
           ? "#pond-agents"

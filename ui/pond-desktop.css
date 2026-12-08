@@ -3262,6 +3262,65 @@ body.is-modal-open { overflow: hidden; }
   .land-ambience { display: none; }
 }
 
+/* Shell S2D1 — Work Room foundation. Presentation only: Work is the overview
+   of four human intentions. Understand links to the one existing Knowledge
+   Forge page (no second Forge DOM, module or state); Review reuses the existing
+   lens routes and the shared Lens Drawer; Decide and Build are reserved and
+   carry no controls. Navigation context is never evidence scope. No motion is
+   added beyond colour transitions, which reduced motion removes. */
+.work-stage { --work-understand: var(--cyan); --work-decide: var(--gold); --work-build: var(--green); --work-review: #b9a6ff; }
+.work-intents {
+  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+  margin: 26px 0 0; padding: 0; list-style: none;
+}
+.work-intent {
+  --work-accent: var(--work-understand);
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px 24px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--glass-strong);
+  border-top: 2px solid color-mix(in srgb, var(--work-accent) 70%, transparent);
+}
+.work-intent[data-work-intent="decide"] { --work-accent: var(--work-decide); }
+.work-intent[data-work-intent="build"] { --work-accent: var(--work-build); }
+.work-intent[data-work-intent="review"] { --work-accent: var(--work-review); }
+.work-intent.is-reserved { border-style: dashed; border-top-style: dashed; background: rgba(3, 17, 20, 0.86); }
+.work-intent-key {
+  display: flex; align-items: center; gap: 10px; margin: 0; color: var(--work-accent);
+  font: 600 12px var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.work-status {
+  margin-left: auto; padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--work-accent) 45%, transparent);
+  border-radius: 999px; font-size: 11px; letter-spacing: 0.08em;
+}
+.is-reserved .work-status { border-color: var(--line); color: var(--text-muted); }
+.work-intent h2 { margin: 0; color: var(--text); font: 600 19px/1.3 var(--display); }
+.work-intent p { margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.work-intent .work-note { margin-top: auto; padding-top: 6px; color: var(--text-muted); font-size: 12.5px; }
+.work-go, .work-lenses a {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px;
+  border: 1px solid var(--line-bright); border-radius: 11px; background: rgba(11, 50, 56, 0.72);
+  color: var(--text); font: 600 13px var(--display); text-decoration: none; transition: border-color 0.15s, background 0.15s;
+}
+.work-go:hover, .work-lenses a:hover { border-color: var(--work-accent); background: rgba(14, 62, 68, 0.9); }
+.work-go:focus-visible, .work-lenses a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.work-anatomy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.work-anatomy div { padding: 9px 12px; border: 1px dashed var(--line); border-radius: 11px; }
+.work-anatomy dt { color: var(--work-accent); font: 600 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.work-anatomy dd { margin: 2px 0 0; color: var(--text-soft); font-size: 13px; }
+.work-lenses { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.work-lenses li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.work-lens-name { flex: 1; min-width: 120px; color: var(--text); font-size: 14px; }
+.work-lenses a { min-height: 32px; padding: 4px 12px; font-size: 12.5px; }
+@media (max-width: 1180px) {
+  .work-intents { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .work-intent { padding: 18px 16px; }
+  .work-anatomy { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-go, .work-lenses a { transition: none; }
+}
+
 /* Stage D-P36 — the connections view: posture tiles, the five distinctions,
    ConnectionCards (declared vs established, why unavailable, the evidence
    ladder) and the transport/provider boundary. Presentation-only; every rule

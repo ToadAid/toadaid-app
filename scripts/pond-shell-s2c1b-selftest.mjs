@@ -243,7 +243,7 @@ const shelfIds = () => q("[data-home-shelf]").children.map((c) => c.dataset.home
   assert.match(block, /\.is-home-folded \{ display: none !important; \}/);
   assert.doesNotMatch(block, /animation\s*:|transition\s*:/);
   assert.match(pkg, /"test:shell-s2c1b": "node scripts\/pond-shell-s2c1b-selftest\.mjs"/);
-  assert.equal((pkg.match(/"test:/g) || []).length, 56); /* 55→56 in LORE-LAND-AMBIENCE-001 (recorded seam: test:lore-ambience) */
+  assert.equal((pkg.match(/"test:/g) || []).length, 57); /* 56→57 in S2D1 (recorded seam: test:shell-s2d1) */ /* 55→56 in LORE-LAND-AMBIENCE-001 (recorded seam: test:lore-ambience) */
   assert.equal((ci.match(/Verify Shell S2C1B immersive Home/g) || []).length, 2);
   assert.match(ci, /Verify Shell S2C1 daily intelligence Home[\s\S]{0,200}Verify Shell S2C1B immersive Home/);
   blocks += 1;

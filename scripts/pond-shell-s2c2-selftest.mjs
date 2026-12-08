@@ -230,7 +230,7 @@ const blocksOf = (sheet) => Object.fromEntries(sheet.children.filter((c) => c.at
   assert.doesNotMatch(block, /transition\s*:/);
   assert.match(block, /@media \(max-width: 480px\)[\s\S]*\.agent-identity-roster \{ flex-direction: row;/, "crest strip on narrow screens");
   assert.match(pkg, /"test:shell-s2c2": "node scripts\/pond-shell-s2c2-selftest\.mjs"/);
-  assert.equal((pkg.match(/"test:/g) || []).length, 56); /* 55→56 in LORE-LAND-AMBIENCE-001 (recorded seam: test:lore-ambience) */
+  assert.equal((pkg.match(/"test:/g) || []).length, 57); /* 56→57 in S2D1 (recorded seam: test:shell-s2d1) */ /* 55→56 in LORE-LAND-AMBIENCE-001 (recorded seam: test:lore-ambience) */
   assert.equal((ci.match(/Verify Shell S2C2 Agents identity/g) || []).length, 2);
   assert.match(ci, /Verify Shell S2C1B immersive Home[\s\S]{0,200}Verify Shell S2C2 Agents identity/);
   blocks += 1;

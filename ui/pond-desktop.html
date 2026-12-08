@@ -35,7 +35,7 @@
         <ul class="compass-spaces" aria-label="Spaces">
           <li><a class="compass-space is-space-current" href="#pond-home" aria-current="true" data-pond-space-link="home"><span class="compass-space-symbol" aria-hidden="true">⌂</span><span>Home</span></a></li>
           <li><a class="compass-space" href="#pond-agents" data-pond-space-link="agents"><span class="compass-space-symbol" aria-hidden="true">♙</span><span>Agents</span></a></li>
-          <li><a class="compass-space" href="#pond-knowledge" data-pond-space-link="work"><span class="compass-space-symbol" aria-hidden="true">◇</span><span>Work</span></a></li>
+          <li><a class="compass-space" href="#pond-work" data-pond-space-link="work"><span class="compass-space-symbol" aria-hidden="true">◇</span><span>Work</span></a></li>
           <li><a class="compass-space" href="#pond-connections" data-pond-space-link="connections"><span class="compass-space-symbol" aria-hidden="true">⇄</span><span>Connections</span></a></li>
         </ul>
         <div class="compass-pages">
@@ -48,6 +48,7 @@
           <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">◌</span><span>Voice</span><small>Later</small></span></li>
         </ul>
         <ul class="nav-list compass-page-group" data-pond-space-pages="work" aria-label="Work pages" hidden>
+          <li><a class="nav-item" href="#pond-work" data-pond-view-link="work" data-resting-label="Overview"><span class="nav-symbol" aria-hidden="true">▣</span><span>Work Room</span><small>Overview</small></a></li>
           <li><a class="nav-item" href="#pond-knowledge" data-pond-view-link="knowledge" data-resting-label="Projection"><span class="nav-symbol" aria-hidden="true">◇</span><span>Knowledge</span><small>Projection</small></a></li>
           <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">▤</span><span>Projects</span><small>Later</small></span></li>
           <li><span class="nav-item is-later"><span class="nav-symbol" aria-hidden="true">✉</span><span>Inbox</span><small>Later</small></span></li>
@@ -354,6 +355,70 @@
         </div>
       </main>
 
+
+      <main
+        class="world-stage work-stage"
+        id="pond-work"
+        tabindex="-1"
+        data-pond-view="work"
+        data-authority="none"
+        data-runtime-connection="not_included"
+        data-mutation="none"
+        data-activation="not_included"
+        hidden
+      >
+        <div class="world-stage-glow" aria-hidden="true"></div>
+        <header class="world-hero work-hero">
+          <div>
+            <span class="eyebrow">Work · four ways to work</span>
+            <h1 id="work-title">The Work Room</h1>
+            <p>Four things a person does with work: understand it, decide on it, build it and review what it caused. Today only Understand and Review lead somewhere real. Decide and Build are reserved and say so.</p>
+          </div>
+          <div class="read-only-seal" aria-label="Work authority posture">
+            <span>Work</span>
+            <strong>PRESENTATION</strong>
+            <small>Execution <span>NONE</span></small>
+          </div>
+        </header>
+        <ol class="work-intents" aria-labelledby="work-title">
+          <li class="work-intent" data-work-intent="understand" data-work-status="exists" aria-labelledby="work-understand-title">
+            <p class="work-intent-key"><span aria-hidden="true">01</span> Understand <span class="work-status">Exists</span></p>
+            <h2 id="work-understand-title">What do we know, and how do we know it?</h2>
+            <p>The Knowledge Forge: its catalogue, Inspector and workflow previews. It opens in its own page, unchanged, and keeps whatever you selected there.</p>
+            <a class="work-go" href="#pond-knowledge">Open the Knowledge Forge <span aria-hidden="true">→</span></a>
+            <p class="work-note">Fixture projection · no runtime connection</p>
+          </li>
+          <li class="work-intent is-reserved" data-work-intent="decide" data-work-status="reserved" aria-labelledby="work-decide-title">
+            <p class="work-intent-key"><span aria-hidden="true">02</span> Decide <span class="work-status">Reserved</span></p>
+            <h2 id="work-decide-title">What needs a human judgement?</h2>
+            <p>Reserved. A future Proposal Card would set out four things before anyone judges it:</p>
+            <dl class="work-anatomy" aria-label="Future Proposal Card, concept only">
+              <div><dt>Intent</dt><dd>the change, in one sentence</dd></div>
+              <div><dt>Evidence</dt><dd>what it rests on</dd></div>
+              <div><dt>Consequence</dt><dd>what it touches, and whether it can be undone</dd></div>
+              <div><dt>Authority</dt><dd>who may decide</dd></div>
+            </dl>
+            <p class="work-note">No proposal source exists in this build. Nothing is pending and nothing can be approved here.</p>
+          </li>
+          <li class="work-intent is-reserved" data-work-intent="build" data-work-status="reserved" aria-labelledby="work-build-title">
+            <p class="work-intent-key"><span aria-hidden="true">03</span> Build <span class="work-status">Reserved</span></p>
+            <h2 id="work-build-title">What are we making, and with whom?</h2>
+            <p>Reserved. Projects would hold a purpose and its knowledge; missions would be bounded pieces of a project with clear acceptance. Agents would appear as identities only.</p>
+            <p class="work-note">No projects or missions exist in this build. Nothing runs from here; execution awaits H1.</p>
+          </li>
+          <li class="work-intent" data-work-intent="review" data-work-status="exists" aria-labelledby="work-review-title">
+            <p class="work-intent-key"><span aria-hidden="true">04</span> Review <span class="work-status">Exists</span></p>
+            <h2 id="work-review-title">What happened, and what did it cause?</h2>
+            <p>The existing governance lenses. Each one shows its whole record; being in Work narrows nothing.</p>
+            <ul class="work-lenses">
+              <li><span class="work-lens-name"><span aria-hidden="true">◉</span> Scopes</span><a href="#pond-scopes">Open<span class="visually-hidden"> the full Scopes page</span></a><button class="home-lens-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" data-lens-preview-target="scopes">Preview<span class="visually-hidden"> Scopes</span></button></li>
+              <li><span class="work-lens-name"><span aria-hidden="true">◈</span> Evidence</span><a href="#pond-evidence">Open<span class="visually-hidden"> the full Evidence page</span></a><button class="home-lens-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" data-lens-preview-target="evidence">Preview<span class="visually-hidden"> Evidence</span></button></li>
+              <li><span class="work-lens-name"><span aria-hidden="true">⌁</span> Footprints</span><a href="#pond-footprints">Open<span class="visually-hidden"> the full Footprints page</span></a><button class="home-lens-preview" type="button" aria-controls="pond-lens-drawer" aria-expanded="false" data-lens-preview-target="footprints">Preview<span class="visually-hidden"> Footprints</span></button></li>
+            </ul>
+            <p class="work-note">Engineering history is reserved: no governed source in this build.</p>
+          </li>
+        </ol>
+      </main>
 
       <main
         class="world-stage knowledge-stage"
