@@ -2,6 +2,7 @@ import { initLensDrawer, closeLensDrawer } from "./pond-lens-drawer.js";
 import { initHome } from "./pond-home-summary.js";
 import { initHomeLayout } from "./pond-home-layout.js";
 import { initAgentIdentity } from "./pond-agent-identity.js";
+import { initLandAmbience } from "./pond-land-ambience.js";
 
 const shell = document.querySelector(".pond-shell");
 const viewLinks = [...document.querySelectorAll("[data-pond-view-link]")];
@@ -189,7 +190,11 @@ const centerLand = (land) => {
   heroArt.classList.remove("land-just-centered");
   void heroArt.offsetWidth;
   heroArt.classList.add("land-just-centered");
+  syncAmbience();
 };
+
+// Ambience follows the hero artwork file; built once, rebuilt after each swap.
+const syncAmbience = initLandAmbience({ heroArt });
 
 for (const land of loreIslands) {
   land.addEventListener("click", () => centerLand(land));

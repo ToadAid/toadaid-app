@@ -1,0 +1,23 @@
+{
+  "artwork": {
+    "imagined-lore-land-715.png": "467bde40b31129baa46e9a02e12028be6c3c78f57ce39a53511774ae5021b299",
+    "imagined-lore-land-717.png": "50a7eef7f08520c986c52b072787760c50af26784beb0b5f21dd26c2174193f7",
+    "imagined-lore-land-890.png": "de9f6d38154033997b77c8c503ddfe291a103216ceae4a479fc34b27af029f9f",
+    "imagined-lore-world-03-cutout.png": "0bc3e519374adb40af83e90a93bdbbb3117b8cecd50e59d1a58fd6d9e0aecc1b"
+  },
+  "maskSize": 627,
+  "masks": {
+    "lore-land-715.crystal.png": "28be5afd6f116efaa7e99d7e8dabf80e136d95947d47ffddd1fcf18567df0629",
+    "lore-land-715.lantern.png": "5ccd55403ec4668e79829f89cd628f8e2d94dfd4952f75720aa137c71dce32b9",
+    "lore-land-715.water.png": "ebe458733f079f85c9a82735dc9ff051eb39f5f56b43b19dcaa768f8fdc553c3",
+    "lore-land-717.crystal.png": "fe136e1f3b4ac3197db219ba37113812e6abb205bae94e45848c31bc89ef58b6",
+    "lore-land-717.water.png": "e59e269880295cb0a853e700ea8fa95574d93b5f7572b97f71e80d2178dd7b94",
+    "lore-land-890.crystal.png": "8ed27e605dd91af028f5b9b5b5079386e3da51a0dea7756d76b5381ce9defa1a",
+    "lore-land-890.lantern.png": "48a44553d5aa5b69bb7fd2a2be23e3565fcfca49a8f0759945cb1418a80b76bb",
+    "lore-land-890.water.png": "112d91decaac1f1101982c437e14efe97a32cc65548acf9f96fa923c835f123b",
+    "lore-world-03-cutout.crystal.png": "64fafd48ac3b1a5ab3a98422af3e5c968d12db2353a2f04c4f9b795bf69474b6",
+    "lore-world-03-cutout.lantern.png": "c67c3b796f76981ec7b3e59598021159dbe6c11eafda4cf9976cf093f24c8093",
+    "lore-world-03-cutout.water.png": "fde74baeccdc0c25fa605620c49f05dd1ebbb5dfa31d598bd21ca7462961d867"
+  },
+  "version": 1
+}
