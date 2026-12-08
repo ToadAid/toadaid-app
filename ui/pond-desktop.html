@@ -391,19 +391,13 @@
           <li class="work-intent is-reserved" data-work-intent="decide" data-work-status="reserved" aria-labelledby="work-decide-title">
             <p class="work-intent-key"><span aria-hidden="true">02</span> Decide <span class="work-status">Reserved</span></p>
             <h2 id="work-decide-title">What needs a human judgement?</h2>
-            <p>Reserved. A future Proposal Card would set out four things before anyone judges it:</p>
-            <dl class="work-anatomy" aria-label="Future Proposal Card, concept only">
-              <div><dt>Intent</dt><dd>the change, in one sentence</dd></div>
-              <div><dt>Evidence</dt><dd>what it rests on</dd></div>
-              <div><dt>Consequence</dt><dd>what it touches, and whether it can be undone</dd></div>
-              <div><dt>Authority</dt><dd>who may decide, and under which separately established grant and constraints</dd></div>
-            </dl>
+            <p>Reserved. A Proposal Card sets out what a human judgement would rest on. It is shown below in its reserved state.</p>
             <p class="work-note">No proposal source is available to this workspace, so pending proposal state is not available here. Nothing can be approved here.</p>
           </li>
           <li class="work-intent is-reserved" data-work-intent="build" data-work-status="reserved" aria-labelledby="work-build-title">
             <p class="work-intent-key"><span aria-hidden="true">03</span> Build <span class="work-status">Reserved</span></p>
             <h2 id="work-build-title">What are we making, and with whom?</h2>
-            <p>Reserved. Projects would hold a purpose and its knowledge; missions would be bounded pieces of a project with clear acceptance. Agents would appear as identities only.</p>
+            <p>Reserved. A Project Card holds a purpose and its boundary; a Mission Card is one bounded piece of a project with clear acceptance. Both are shown below in their reserved state. Agents would appear as identities only.</p>
             <p class="work-note">No projects or missions exist in this build. Nothing runs from here; execution requires separately qualified identity, authority and runtime boundaries.</p>
           </li>
           <li class="work-intent" data-work-intent="review" data-work-status="exists" aria-labelledby="work-review-title">
@@ -418,6 +412,75 @@
             <p class="work-note">Engineering history is reserved: no governed source in this build.</p>
           </li>
         </ol>
+        <section class="work-cards" aria-labelledby="work-cards-title" data-work-cards data-authority="none" data-runtime-connection="not_included">
+          <h2 id="work-cards-title">Governed cards</h2>
+          <p class="work-cards-intro">Each card shows the state it is given and invents nothing. Nothing here is a source, so every field says what is missing.</p>
+          <ol class="work-ladder" aria-label="Canonical distinctions">
+            <li><strong>Proposal</strong><span>Not available — no source</span></li>
+            <li><strong>Approval</strong><span>Not established</span></li>
+            <li><strong>Grant</strong><span>Not established</span></li>
+            <li><strong>Effective authority</strong><span>Not evaluated</span></li>
+            <li><strong>Observed consequence</strong><span>Not available — no source</span></li>
+          </ol>
+          <div class="work-card-grid">
+          <article class="work-card" data-work-card="proposal" data-card-state="reserved" data-authority="none" data-runtime-connection="not_included" aria-labelledby="work-card-proposal-title">
+            <p class="work-card-key">Proposal <span class="work-status">Reserved</span></p>
+            <h3 id="work-card-proposal-title">Proposal Card</h3>
+            <p class="work-card-sub">A request for a human judgement</p>
+            <dl class="work-card-fields">
+              <div><dt>Intent and purpose</dt><dd>No source in this build</dd></div>
+              <div><dt>Supporting evidence</dt><dd>No source in this build</dd></div>
+              <div class="work-card-wide"><dt>Anticipated consequences and uncertainty</dt><dd>No source in this build</dd></div>
+              <div class="work-card-wide"><dt>Scope and authority requirements</dt><dd>No source in this build</dd></div>
+              <div class="work-card-wide"><dt>Decision posture</dt><dd>Not available — no source</dd></div>
+            </dl>
+            <ul class="work-card-posture" aria-label="Proposal Card posture">
+              <li>Proposal · <strong>Not available — no source</strong></li>
+              <li>Approval · <strong>Not established</strong></li>
+              <li>Grant · <strong>Not established</strong></li>
+              <li>Effective authority · <strong>Not evaluated</strong></li>
+              <li>Observed consequence · <strong>Not available — no source</strong></li>
+            </ul>
+          </article>
+          <article class="work-card" data-work-card="project" data-card-state="reserved" data-authority="none" data-runtime-connection="not_included" aria-labelledby="work-card-project-title">
+            <p class="work-card-key">Project <span class="work-status">Reserved</span></p>
+            <h3 id="work-card-project-title">Project Card</h3>
+            <p class="work-card-sub">Bounded collaborative purpose</p>
+            <dl class="work-card-fields">
+              <div><dt>Purpose and desired outcome</dt><dd>No source in this build</dd></div>
+              <div><dt>Scope boundary</dt><dd>No source in this build</dd></div>
+              <div class="work-card-wide"><dt>Participants and knowledge references</dt><dd>No source in this build</dd></div>
+              <div class="work-card-wide"><dt>Mission relationships</dt><dd>No source in this build</dd></div>
+              <div class="work-card-wide"><dt>Project posture</dt><dd>Not available — no source</dd></div>
+            </dl>
+            <ul class="work-card-posture" aria-label="Project Card posture">
+              <li>Project scope · <strong>Not established</strong></li>
+              <li>Membership · <strong>Not established</strong></li>
+              <li>Missions · <strong>Not available — no source</strong></li>
+              <li>Activation · <strong>Not included</strong></li>
+            </ul>
+          </article>
+          <article class="work-card" data-work-card="mission" data-card-state="reserved" data-authority="none" data-runtime-connection="not_included" aria-labelledby="work-card-mission-title">
+            <p class="work-card-key">Mission <span class="work-status">Reserved</span></p>
+            <h3 id="work-card-mission-title">Mission Card</h3>
+            <p class="work-card-sub">A bounded piece of work</p>
+            <dl class="work-card-fields">
+              <div><dt>Bounded objective</dt><dd>No source in this build</dd></div>
+              <div><dt>Preconditions and constraints</dt><dd>No source in this build</dd></div>
+              <div class="work-card-wide"><dt>Acceptance criteria</dt><dd>No source in this build</dd></div>
+              <div class="work-card-wide"><dt>Responsible actor</dt><dd>Not established</dd></div>
+              <div class="work-card-wide"><dt>Qualification and consequence evidence</dt><dd>No source in this build</dd></div>
+            </dl>
+            <ul class="work-card-posture" aria-label="Mission Card posture">
+              <li>Verification · <strong>Not available — no source</strong></li>
+              <li>Responsible actor · <strong>Not established</strong></li>
+              <li>Grant · <strong>Not established</strong></li>
+              <li>Execution · <strong>Not included</strong></li>
+            </ul>
+          </article>
+          </div>
+          <p class="work-note">Presentation only. A proposal is not an approval, an approval is not a grant, a grant is not effective authority, and effective authority is not proof of execution.</p>
+        </section>
       </main>
 
       <main

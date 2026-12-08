@@ -56,6 +56,7 @@
     "test:shell-s2c1b": "node scripts/pond-shell-s2c1b-selftest.mjs",
     "test:shell-s2c2": "node scripts/pond-shell-s2c2-selftest.mjs",
     "test:shell-s2d1": "node scripts/pond-shell-s2d1-selftest.mjs",
+    "test:shell-s2d2": "node scripts/pond-shell-s2d2-selftest.mjs",
     "test:lore-ambience": "node scripts/pond-lore-ambience-selftest.mjs",
     "test:p5b-knowledge-forge": "node scripts/pond-knowledge-forge-surface-selftest.mjs",
     "test:p5c-knowledge-forge-library": "node scripts/pond-knowledge-forge-library-selftest.mjs",

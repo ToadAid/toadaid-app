@@ -138,7 +138,7 @@ const css = await readText("ui/pond-desktop.css");
   assert.ok(!html.includes("land-ambience"), "overlay is created by the module, markup unchanged");
   const pkg = JSON.parse(await readText("package.json"));
   assert.equal(pkg.scripts["test:lore-ambience"], "node scripts/pond-lore-ambience-selftest.mjs");
-  assert.equal(Object.keys(pkg.scripts).filter((k) => k.startsWith("test:")).length, 57); /* 56→57 in S2D1 (recorded seam: test:shell-s2d1) */
+  assert.equal(Object.keys(pkg.scripts).filter((k) => k.startsWith("test:")).length, 58); /* 57→58 in S2D2 (recorded seam: test:shell-s2d2) */ /* 56→57 in S2D1 (recorded seam: test:shell-s2d1) */
   const ci = await readText(".github/workflows/ci.yml");
   assert.equal((ci.match(/run: npm run test:lore-ambience\n/g) || []).length, 2, "both verify jobs");
   blocks += 1;

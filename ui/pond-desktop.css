@@ -3302,10 +3302,6 @@ body.is-modal-open { overflow: hidden; }
 }
 .work-go:hover, .work-lenses a:hover { border-color: var(--work-accent); background: rgba(14, 62, 68, 0.9); }
 .work-go:focus-visible, .work-lenses a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.work-anatomy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
-.work-anatomy div { padding: 9px 12px; border: 1px dashed var(--line); border-radius: 11px; }
-.work-anatomy dt { color: var(--work-accent); font: 600 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
-.work-anatomy dd { margin: 2px 0 0; color: var(--text-soft); font-size: 13px; }
 .work-lenses { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .work-lenses li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: 12px; }
 .work-lens-name { flex: 1; min-width: 120px; color: var(--text); font-size: 14px; }
@@ -3315,10 +3311,62 @@ body.is-modal-open { overflow: hidden; }
 }
 @media (max-width: 640px) {
   .work-intent { padding: 18px 16px; }
-  .work-anatomy { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .work-go, .work-lenses a { transition: none; }
+}
+
+/* Shell S2D2 — Governed cards (reserved). Presentation only: static Proposal,
+   Project and Mission cards and the five-rung distinction ladder. Every field
+   says what is missing; no source, renderer, interaction or control is added.
+   Proposal, approval, grant, effective authority and observed consequence stay
+   separate rungs. */
+.work-cards { position: relative; z-index: 1; display: grid; gap: 16px; margin: 26px 0 0; }
+.work-cards h2 { margin: 0; color: var(--text); font: 600 19px/1.3 var(--display); }
+.work-cards .work-cards-intro { margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.work-cards .work-note { margin: 0; color: var(--text-muted); font-size: 12.5px; }
+.work-ladder {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--glass-strong); overflow: hidden;
+}
+.work-ladder li { display: grid; gap: 4px; padding: 12px 14px; }
+.work-ladder li + li { border-left: 1px dashed var(--line); }
+.work-ladder strong { color: var(--text); font: 600 14px/1.3 var(--display); }
+.work-ladder span { color: var(--text-muted); font: 11px/1.45 var(--mono); letter-spacing: 0.04em; }
+.work-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.work-card {
+  --work-accent: var(--work-decide);
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px 20px 16px;
+  border: 1px dashed var(--line); border-top: 2px dashed color-mix(in srgb, var(--work-accent) 70%, transparent);
+  border-radius: 18px; background: rgba(3, 17, 20, 0.86);
+}
+.work-card[data-work-card="project"] { --work-accent: var(--work-understand); }
+.work-card[data-work-card="mission"] { --work-accent: var(--work-build); }
+.work-card-key {
+  display: flex; align-items: center; gap: 10px; margin: 0; color: var(--work-accent);
+  font: 600 12px var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.work-card .work-status { border-color: var(--line); color: var(--text-muted); }
+.work-card h3 { margin: 0; color: var(--text); font: 600 17px/1.3 var(--display); }
+.work-card .work-card-sub { margin: 0; color: var(--text-muted); font: 12px/1.5 var(--mono); }
+.work-card-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.work-card-fields div { min-width: 0; padding: 9px 11px; border: 1px solid rgba(76, 218, 220, 0.16); border-radius: 11px; background: rgba(2, 9, 12, 0.55); }
+.work-card-fields .work-card-wide { grid-column: 1 / -1; }
+.work-card-fields dt { color: var(--text-muted); font: 600 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.work-card-fields dd { margin: 3px 0 0; color: var(--text-soft); font-size: 13px; font-style: italic; }
+.work-card-posture { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 11px 0 0; list-style: none; border-top: 1px dashed var(--line); }
+.work-card-posture li { padding: 2px 8px; border: 1px solid rgba(76, 218, 220, 0.18); border-radius: 7px; color: var(--text-muted); font: 11px/1.6 var(--mono); }
+.work-card-posture strong { color: var(--text-soft); font-weight: 500; }
+@media (max-width: 1180px) {
+  .work-card-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .work-ladder { grid-template-columns: minmax(0, 1fr); }
+  .work-ladder li + li { border-left: 0; border-top: 1px dashed var(--line); }
+}
+@media (max-width: 640px) {
+  .work-card { padding: 18px 16px 14px; }
+  .work-card-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Stage D-P36 — the connections view: posture tiles, the five distinctions,
