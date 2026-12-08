@@ -25,7 +25,7 @@ assert.match(shellJs, /supportedViews = new Set\(\["home", "world", "knowledge",
 
 // 2. Four spaces, real production destinations only (no prototype hashes).
 const spaces = [...nav.matchAll(/<a class="compass-space[^"]*" href="(#[\w-]+)"[^>]*data-pond-space-link="(\w+)"/g)].map((m) => [m[2], m[1]]);
-assert.deepEqual(spaces, [["home", "#pond-home"], ["agents", "#pond-agents"], ["work", "#pond-knowledge"], ["connections", "#pond-connections"]]);
+assert.deepEqual(spaces, [["home", "#pond-home"], ["agents", "#pond-agents"], ["work", "#pond-work"], ["connections", "#pond-connections"]]);
 assert.equal((html.match(/data-pond-space-link=/g) || []).length, 4, "space controls exist once — the same elements serve desktop and the narrow bottom bar");
 assert.doesNotMatch(html, /href="#(home|agents|work|connections)"/, "no prototype hashes");
 
@@ -34,7 +34,7 @@ const groups = [...nav.matchAll(/<ul class="nav-list compass-page-group" data-po
 assert.deepEqual(groups.map((g) => g[1]), ["home", "agents", "work", "connections"]);
 assert.deepEqual(groups.map((g) => Boolean(g[2])), [false, true, true, true]);
 const pagesOf = (g) => [...g[3].matchAll(/data-pond-view-link="(\w+)"/g)].map((m) => m[1]);
-assert.deepEqual(groups.map(pagesOf), [["home", "world"], ["agents"], ["knowledge"], ["connections"]]);
+assert.deepEqual(groups.map(pagesOf), [["home", "world"], ["agents"], ["work", "knowledge"], ["connections"]]);
 assert.match(groups[1][3], /<span>Voice<\/span><small>Later<\/small>/);
 assert.match(groups[2][3], /<span>Projects<\/span><small>Later<\/small>/);
 assert.match(groups[2][3], /<span>Inbox<\/span><small>Later<\/small>/);
@@ -46,13 +46,15 @@ assert.deepEqual([...lenses.matchAll(/data-pond-view-link="(\w+)"/g)].map((m) =>
 for (const surface of ['id="pond-home"', 'id="pond-world"', 'id="pond-knowledge"', 'id="pond-agents"', 'id="pond-scopes"', 'id="pond-evidence"', 'id="pond-footprints"', 'id="pond-connections"', 'class="context-panel"', 'class="voice-dock"']) {
   assert.ok(html.includes(surface), surface);
 }
-assert.equal((html.match(/data-pond-view="/g) || []).length, 8, "no new placeholder views");
+// S2D1 seam: the authorised #pond-work overview is the only added view.
+assert.equal((html.match(/data-pond-view="/g) || []).length, 9, "only the authorised Work overview is added");
+assert.ok(html.includes('id="pond-work"'), "S2D1 Work overview");
 
 // 5. One mapping; lenses never change the current space; not evidence scope.
 const map = shellJs.match(/const spaceByView = Object\.freeze\(\{([\s\S]*?)\}\);/);
 assert.ok(map, "one frozen view→space mapping");
 assert.deepEqual([...map[1].matchAll(/(\w+): "(\w+)"/g)].map((m) => [m[1], m[2]]),
-  [["home", "home"], ["world", "home"], ["agents", "agents"], ["knowledge", "work"], ["connections", "connections"]]);
+  [["home", "home"], ["world", "home"], ["agents", "agents"], ["work", "work"], ["knowledge", "work"], ["connections", "connections"]]);
 for (const lens of ["scopes", "evidence", "footprints"]) assert.doesNotMatch(map[1], new RegExp(`\\b${lens}:`), `lens ${lens} has no space`);
 assert.match(shellJs, /if \(Object\.hasOwn\(spaceByView, view\)\) currentSpace = spaceByView\[view\];/);
 assert.match(shellJs, /not evidence scope/);
