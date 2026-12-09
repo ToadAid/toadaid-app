@@ -13,13 +13,13 @@ is a pure projection over four committed fixtures:
 
 ## What it shows
 
-- Nine roster entries: two reserved identities, Diamond Temple and Keeper, then
-  Agent0, Agent1, Trading Desk (Agent0), Community agent slot, Project agent
-  slot, Community Scout and Lore Mason.
-- Diamond Temple: "Reserved identity, proposed binding to Agent0 not
-  established (awaits H1)". It references the Agent0 descriptor and has no claims.
-- Keeper: reserved, "No descriptor in this build", no claims.
-- Each sheet has four blocks: Descriptor (sourced rows), Declared / Verified
+- Nine roster entries: Diamond Temple (environment concept) and Keeper
+  (session identity), then Agent0, Agent1, Trading Desk (Agent0), Community
+  agent slot, Project agent slot, Community Scout and Lore Mason.
+- Diamond Temple and Keeper were reserved identities in S2C2-R1. H2-K1
+  reclassified them after H1 (see "H2-K1" below and
+  `docs/h2-k1-agents-semantic-reconciliation.md`).
+- Each fixture sheet has four blocks: Descriptor (sourced rows), Declared / Verified
   here (every row "Not verified here", with its source file and field),
   the remote and community docking reference, and Pond's description.
 - The canonical D-P32 six steps appear only for Lore Mason and Community Scout,
@@ -84,3 +84,10 @@ Browser qualification (Playwright, outside the repository) at 1440, 1180, 1024,
 - the existing `.agents-view-panel` sections and both lens previews (Scopes, Evidence) are still present
 
 Result: 0 failures in 18 runs.
+
+## H2-K1 — Agents semantic reconciliation
+
+H2-K1 applies the Director-approved vocabulary. Full record:
+`docs/h2-k1-agents-semantic-reconciliation.md`. The roster order and its nine
+entries are unchanged. Every generated fixture and source contract is
+unchanged byte-for-byte.
