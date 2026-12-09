@@ -68,6 +68,8 @@ export const DIAMOND_COMPONENTS = Object.freeze([
   component("Agent Zero", "Inherited upstream framework", "Exact committed source", "ToadAid/Agent0 @ b8aa456 · docs/toadaid/UPSTREAM_PROVENANCE.md"),
   component("Sentinel", "Separately governed protection and evidence system", "Director summary", "ToadAid/toadaid-sentinel @ 98314df · SEN-DT-001-DIAMOND-SHIELD-BLUEPRINT.md"),
 ]);
+export const CONCEPT_SOURCE = "H1-SUPPLEMENTAL-RECONCILIATION-001 (accepted) · Director decision H2-K1-DESIGN-001";
+export const CONCEPT_NOTE = "Written by Pond. Not a claim about this environment concept.";
 export const KEEPER_SOURCE = "ToadAid/toadaid-pond-agent @ 1b90f8b · server/lib/keeper_session/owner_control.js L1–15";
 // Presentation context by accepted fixture key only (Director D1). The D-P25
 // Agent0 fixture keeps its own label; no Diamond context is attached to it.
@@ -299,7 +301,7 @@ export const projectAgentIdentities = (sources = defaultIdentitySources) => {
     {
       key: "reserved:diamond-temple", name: "Diamond Temple", kind: "concept", crest: "native-diamond",
       subtitle: CONCEPT_SUBTITLE, dockingBrief: null, reservedLine: CONCEPT_LINE,
-      components: DIAMOND_COMPONENTS, axes: axes("Director-approved concept"), sourceLine: null,
+      components: DIAMOND_COMPONENTS, axes: axes("Director-approved concept"), sourceLine: CONCEPT_SOURCE,
       descriptor: [], claims: [],
     },
     {
@@ -517,7 +519,7 @@ export const renderSheet = (doc, sheet, entry) => {
 
   const persona = el(doc, "aside", "identity-section identity-personality");
   persona.dataset.identityBlock = "personality";
-  persona.append(el(doc, "h4", null, "Pond's description"), el(doc, "p", null, entry.description), el(doc, "small", "identity-note", "Written by Pond. Not a claim about this agent."));
+  persona.append(el(doc, "h4", null, "Pond's description"), el(doc, "p", null, entry.description), el(doc, "small", "identity-note", entry.kind === "concept" ? CONCEPT_NOTE : "Written by Pond. Not a claim about this agent."));
   sheet.append(persona);
 };
 

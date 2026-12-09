@@ -49,3 +49,9 @@ does not mean nonexistent. The ADR-0005 numbered hierarchy is not used.
 ## Qualification
 
 `npm run test:shell-s2c2` carries the exact H2-K1 assertions. Visual qualification ran over local HTTP at 1440, 1180, 1024, 900, 860, 801, 800, 700 and 390, with and without reduced motion.
+
+## Closeout refinements (Director source acceptance)
+
+- Diamond Temple's Pond description footer reads "Written by Pond. Not a claim about this environment concept." It no longer says "this agent". Agent and session entries keep the original footer.
+- The Diamond Temple sheet now cites its provenance: H1-SUPPLEMENTAL-RECONCILIATION-001 (accepted) and Director decision H2-K1-DESIGN-001.
+- No fixture, runtime, binding or activation change.

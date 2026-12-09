@@ -11,7 +11,7 @@ import {
   CREST_KINDS, AGENT_IDENTITY_VERSION, projectAgentIdentities, defaultIdentitySources, renderAgentIdentity, selectIdentity, DOCKING_STEPS,
   NATIVE_CRESTS, NOT_VERIFIED, DOCKING_NOTE, STEP_POSTURE_TEXT, SOURCE,
   CONCEPT_LINE, CONCEPT_SUBTITLE, KEEPER_SUBTITLE, KEEPER_SHORT, KEEPER_LINE, NOT_ESTABLISHED, AUTHORITY_NONE,
-  COMPONENTS_HEADING, TOPOLOGY_NOTE, AXIS_LABELS, DIAMOND_COMPONENTS, KEEPER_SOURCE,
+  COMPONENTS_HEADING, TOPOLOGY_NOTE, AXIS_LABELS, DIAMOND_COMPONENTS, KEEPER_SOURCE, CONCEPT_SOURCE, CONCEPT_NOTE,
 } from "../ui/pond-agent-identity.js";
 import presence from "../ui/generated/pond-stage-d-agents-fixture.js";
 import registry from "../ui/generated/pond-stage-d-agent-registry.js";
@@ -68,7 +68,7 @@ const projected = projectAgentIdentities();
 // identity; neither is bound, and neither references a fixture.
 {
   const [dt, keeper] = RESERVED.map((k) => projected.entries.find((e) => e.key === k));
-  assert.equal(dt.kind, "concept"); assert.equal(dt.subtitle, CONCEPT_SUBTITLE); assert.equal(dt.reservedLine, CONCEPT_LINE);
+  assert.equal(dt.kind, "concept"); assert.equal(dt.subtitle, CONCEPT_SUBTITLE); assert.equal(dt.reservedLine, CONCEPT_LINE); assert.equal(dt.sourceLine, CONCEPT_SOURCE); assert.match(CONCEPT_SOURCE, /H1-SUPPLEMENTAL-RECONCILIATION-001/);
   assert.equal(CONCEPT_LINE, "An environment concept. Not an agent, not a canonical identity, and not a verified deployed environment.");
   assert.deepEqual(dt.descriptor, [], "no descriptor row: the Agent0 reference is removed");
   assert.ok(!JSON.stringify(dt).includes("toadaid.agent0") && !JSON.stringify(dt).includes("D-P25"), "no fixture reference");
@@ -225,7 +225,8 @@ const blocksOf = (sheet) => Object.fromEntries(sheet.children.filter((c) => c.at
     if (!parts.descriptor) parts.descriptor = { querySelectorAll: () => [] };
     const persona = parts.personality.textContent;
     assert.match(persona, /^Pond's description/);
-    assert.match(persona, /Not a claim about this agent\.$/);
+    if (key === "reserved:diamond-temple") { assert.ok(persona.endsWith(CONCEPT_NOTE)); assert.ok(!/this agent/.test(persona), "concept footer never says this agent"); }
+    else assert.match(persona, /Not a claim about this agent\.$/);
     for (const c of [...parts.descriptor.querySelectorAll("dd"), ...parts.claims.querySelectorAll("td")]) {
       assert.ok(!persona.includes(c.textContent) || c.textContent.length < 4, "personality never repeats a claim");
     }
