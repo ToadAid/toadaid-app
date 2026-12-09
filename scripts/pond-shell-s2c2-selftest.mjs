@@ -10,6 +10,8 @@ import { readFile } from "node:fs/promises";
 import {
   CREST_KINDS, AGENT_IDENTITY_VERSION, projectAgentIdentities, defaultIdentitySources, renderAgentIdentity, selectIdentity, DOCKING_STEPS,
   NATIVE_CRESTS, NOT_VERIFIED, DOCKING_NOTE, STEP_POSTURE_TEXT, SOURCE,
+  CONCEPT_LINE, CONCEPT_SUBTITLE, KEEPER_SUBTITLE, KEEPER_SHORT, KEEPER_LINE, NOT_ESTABLISHED, AUTHORITY_NONE,
+  COMPONENTS_HEADING, TOPOLOGY_NOTE, AXIS_LABELS, DIAMOND_COMPONENTS, KEEPER_SOURCE,
 } from "../ui/pond-agent-identity.js";
 import presence from "../ui/generated/pond-stage-d-agents-fixture.js";
 import registry from "../ui/generated/pond-stage-d-agent-registry.js";
@@ -34,7 +36,7 @@ const projected = projectAgentIdentities();
   }
   assert.equal(new Set(projected.entries.map((e) => e.key)).size, projected.entries.length);
   for (const e of projected.entries) {
-    if (e.kind === "reserved") assert.ok(NATIVE_CRESTS.includes(e.crest));
+    if (e.kind === "concept" || e.kind === "session") assert.ok(NATIVE_CRESTS.includes(e.crest));
     else assert.ok(!NATIVE_CRESTS.includes(e.crest), `${e.name}: native crest never on a fixture`);
   }
   blocks += 1;
@@ -52,7 +54,7 @@ const projected = projectAgentIdentities();
       const raw = at(rec, r.field);
       assert.notEqual(raw, undefined, `${e.name}/${r.label}: field ${r.field} exists`);
       const ok = raw === value || (Array.isArray(raw) && (raw.includes(value) || raw.some((x) => x?.presentedRef === value)))
-        || (r.label === "Profile" && typeof raw === "string") || (r.label === "References descriptor" && value.includes(raw));
+        || (r.label === "Profile" && typeof raw === "string");
       assert.ok(ok, `${e.name}/${r.label}: "${value}" traces to ${r.source} · ${r.field}`);
       traced += 1;
     }
@@ -62,19 +64,47 @@ const projected = projectAgentIdentities();
   blocks += 1;
 }
 
-// 3. Reserved identities are never bound; Keeper has no invented descriptor.
+// 3. H2-K1: Diamond Temple is an environment concept, Keeper a session
+// identity; neither is bound, and neither references a fixture.
 {
   const [dt, keeper] = RESERVED.map((k) => projected.entries.find((e) => e.key === k));
-  assert.equal(dt.reservedLine, "Reserved identity, proposed binding to Agent0 not established (awaits H1)");
-  assert.match(keeper.reservedLine, /^Reserved identity, proposed binding to .+ not established \(awaits H1\)$/);
+  assert.equal(dt.kind, "concept"); assert.equal(dt.subtitle, CONCEPT_SUBTITLE); assert.equal(dt.reservedLine, CONCEPT_LINE);
+  assert.equal(CONCEPT_LINE, "An environment concept. Not an agent, not a canonical identity, and not a verified deployed environment.");
+  assert.deepEqual(dt.descriptor, [], "no descriptor row: the Agent0 reference is removed");
+  assert.ok(!JSON.stringify(dt).includes("toadaid.agent0") && !JSON.stringify(dt).includes("D-P25"), "no fixture reference");
+  assert.equal(keeper.kind, "session"); assert.equal(keeper.subtitle, KEEPER_SUBTITLE); assert.equal(keeper.shortSubtitle, KEEPER_SHORT);
+  assert.equal(KEEPER_SUBTITLE, "Owner-controlled Pond Agent session identity"); assert.equal(KEEPER_SHORT, "Owner-controlled session");
+  assert.equal(keeper.reservedLine, KEEPER_LINE); assert.equal(keeper.sourceLine, KEEPER_SOURCE);
+  assert.deepEqual(keeper.descriptor.map((r) => [r.label, r.value]), [["Session", NOT_ESTABLISHED]]);
+  assert.equal(NOT_ESTABLISHED, "Not established here");
   assert.deepEqual(dt.claims, []); assert.deepEqual(keeper.claims, []);
-  assert.equal(dt.descriptor.length, 1); assert.equal(dt.descriptor[0].label, "References descriptor");
-  assert.equal(keeper.descriptor.length, 1); assert.equal(keeper.descriptor[0].value, "No descriptor in this build");
-  for (const e of [dt, keeper]) {
-    const all = JSON.stringify(e).toLowerCase();
-    for (const bad of ["established binding", "bound to", "binding established", "admitted", "verified", "live"]) assert.ok(!all.includes(bad), `${e.name}: no "${bad}"`);
-    assert.equal(e.docking.applies, false);
+  // Six components, Director order and meanings, each with its own source and disposition.
+  assert.equal(COMPONENTS_HEADING, "Related ecosystem components");
+  assert.deepEqual(dt.components.map((c) => [c.name, c.meaning]), [
+    ["Diamond Home", "Persistent guest environment"], ["Diamond Temple Desktop", "Demonstration and readiness machinery"],
+    ["Diamond Agent0", "Intelligence display designation"], ["Diamond OS", "Engine designation"],
+    ["Agent Zero", "Inherited upstream framework"], ["Sentinel", "Separately governed protection and evidence system"]]);
+  for (const c of DIAMOND_COMPONENTS) {
+    assert.match(c.source, /^ToadAid\/[\w-]+ @ [0-9a-f]{7} · \S/, `${c.name}: own source`);
+    assert.ok(["Exact committed source", "Reviewed redacted excerpt", "Director summary"].includes(c.disposition), `${c.name}: disposition`);
   }
+  assert.equal(new Set(DIAMOND_COMPONENTS.map((c) => c.source)).size >= 5, true);
+  assert.equal(keeper.components, null);
+  // Four independent axes; the umbrella is not labelled an implementation-source fact.
+  assert.deepEqual([...AXIS_LABELS], ["Evidence", "Runtime", "Identity binding", "Authority"]);
+  assert.deepEqual(dt.axes.map((a) => a.value), ["Director-approved concept", NOT_ESTABLISHED, NOT_ESTABLISHED, AUTHORITY_NONE]);
+  assert.deepEqual(keeper.axes.map((a) => a.value), ["Documented in source", NOT_ESTABLISHED, NOT_ESTABLISHED, AUTHORITY_NONE]);
+  assert.equal(AUTHORITY_NONE, "None — presentation only");
+  for (const e of [dt, keeper]) {
+    const all = JSON.stringify({ ...e, reservedLine: "" }).toLowerCase();
+    for (const bad of ["established binding", "bound to", "binding established", "admitted", "verified", "live", "active", "running", "online", "connected", "deployed", "level 1", "level 5"]) assert.ok(!all.includes(bad), `${e.name}: no "${bad}"`);
+    assert.equal(e.docking.applies, false); assert.equal(e.context, null);
+  }
+  assert.match(TOPOLOGY_NOTE, /does not describe runtime topology or activation/);
+  // Context chips: exactly the two approved fixtures; names, ids and refs unchanged.
+  const ctx = projected.entries.filter((e) => e.context).map((e) => [e.key, e.name, e.context.text]);
+  assert.deepEqual(ctx, [["front:toadaid.agent0", "Agent0", "D-P25 fixture"], ["presence:agent:fixture:stage-d-p0:trading-desk-agent0", "Trading Desk (Agent0)", "Trading Desk context"]]);
+  assert.ok(!JSON.stringify(projected.entries.filter((e) => e.kind === "fixture")).includes("Diamond"), "no Diamond context on any fixture");
   const agent0 = projected.entries.find((e) => e.name === "Agent0");
   assert.equal(agent0.kind, "fixture"); assert.ok(!agent0.reservedLine, "Agent0 is not replaced by Diamond Temple");
   blocks += 1;
@@ -103,11 +133,16 @@ const projected = projectAgentIdentities();
   assert.ok(!r1.entries.some((e) => e.docking.applies));
   const r2 = projectAgentIdentities({ ...defaultIdentitySources, frontFace: () => { throw new Error("x"); } });
   assert.deepEqual([...r2.unavailable], [SOURCE.frontFace]);
-  assert.equal(r2.entries.find((e) => e.key === "reserved:diamond-temple").descriptor[0].value, "Agent0 descriptor unavailable here");
+  const dt2 = r2.entries.find((e) => e.key === "reserved:diamond-temple");
+  assert.deepEqual(dt2, projected.entries.find((e) => e.key === "reserved:diamond-temple"), "concept copy independent of fixtures");
+  assert.ok(!r2.entries.some((e) => e.context?.text === "D-P25 fixture"), "rejected source: no context label");
+  const r2b = projectAgentIdentities({ ...defaultIdentitySources, presence: () => ({ ...presence, authority: "full" }) });
+  assert.ok(!r2b.entries.some((e) => e.context?.text === "Trading Desk context"), "rejected presence: no Trading Desk context");
   const r3 = projectAgentIdentities({ ...defaultIdentitySources, docking: () => ({ ...docking, briefs: [{ ...docking.briefs[0], presentedEvidence: "x" }] }) });
   assert.ok(r3.unavailable.includes(SOURCE.docking), "an unassessable brief never shows steps");
   const r4 = projectAgentIdentities({ presence: () => null, registry: () => null, frontFace: () => null, docking: () => null });
-  assert.equal(r4.entries.length, 2, "only the reserved entries remain");
+  assert.equal(r4.entries.length, 2, "only the concept and session entries remain");
+  assert.deepEqual(r4.entries.map((e) => e.reservedLine), [CONCEPT_LINE, KEEPER_LINE]);
   blocks += 1;
 }
 
@@ -170,12 +205,24 @@ const blocksOf = (sheet) => Object.fromEntries(sheet.children.filter((c) => c.at
   const buttons = root.querySelectorAll("[data-identity-key]");
   assert.equal(buttons.length, projected.entries.length);
   assert.equal(buttons[0].getAttribute("aria-pressed"), "true", "first entry selected");
-  const ALLOWED = ["Declared / Verified here", NOT_VERIFIED, "No step is performed"];
+  const ALLOWED = ["Declared / Verified here", NOT_VERIFIED, "No step is performed", CONCEPT_LINE];
   for (const b of buttons) {
     b.click();
     assert.equal(root.querySelectorAll('[aria-pressed="true"]').length, 1);
     const parts = blocksOf(sheet);
-    assert.deepEqual(Object.keys(parts).sort(), ["claims", "descriptor", "docking", "personality"]);
+    const key = b.attrs["data-identity-key"];
+    const want = key === "reserved:diamond-temple" ? ["axes", "claims", "components", "docking", "personality"]
+      : key === "reserved:keeper" ? ["axes", "claims", "descriptor", "docking", "personality"] : ["claims", "descriptor", "docking", "personality"];
+    assert.deepEqual(Object.keys(parts).sort(), want);
+    if (parts.components) {
+      const items = parts.components.querySelectorAll("li");
+      assert.equal(items.length, 6);
+      for (const li of items) assert.equal(li.querySelectorAll(".identity-source").length, 1, "each component cites its source");
+      assert.match(parts.components.textContent, /^Related ecosystem components/);
+      assert.match(parts.docking.textContent, /docking does not apply to an environment concept/);
+    }
+    if (parts.axes) assert.equal(parts.axes.querySelectorAll("dt").length, 4);
+    if (!parts.descriptor) parts.descriptor = { querySelectorAll: () => [] };
     const persona = parts.personality.textContent;
     assert.match(persona, /^Pond's description/);
     assert.match(persona, /Not a claim about this agent\.$/);
@@ -193,8 +240,8 @@ const blocksOf = (sheet) => Object.fromEntries(sheet.children.filter((c) => c.at
     for (const li of steps) assert.equal(li.attrs["data-step-reached"], "false");
   }
   selectIdentity("reserved:keeper");
-  assert.match(sheet.textContent, /No descriptor in this build/);
-  assert.equal(sheet.attrs["data-identity-kind"], "reserved");
+  assert.match(sheet.textContent, /Session.*Not established here/);
+  assert.equal(sheet.attrs["data-identity-kind"], "session");
   // Stale clearing: a failing re-render leaves no old roster or sheet rows.
   renderAgentIdentity(doc, root, { presence: () => { throw new Error("x"); }, registry: () => null, frontFace: () => null, docking: () => null });
   assert.equal(root.querySelectorAll("[data-identity-key]").length, 2);
@@ -292,7 +339,7 @@ const blocksOf = (sheet) => Object.fromEntries(sheet.children.filter((c) => c.at
   assert.equal(root.querySelectorAll('[data-identity-key="dock:agent:project:sample-loremason"]').length, 0);
   renderAgentIdentity(doc, root);
   assert.equal(root.querySelector("[data-agent-identity-status]").textContent, "", "unavailable line cleared");
-  assert.equal(AGENT_IDENTITY_VERSION, "pond-agent-identity-s2c2-r1");
+  assert.equal(AGENT_IDENTITY_VERSION, "pond-agent-identity-h2-k1");
   blocks += 1;
 }
 
@@ -328,9 +375,11 @@ const blocksOf = (sheet) => Object.fromEntries(sheet.children.filter((c) => c.at
   const js = await readRepo("ui/pond-agent-identity.js");
   assert.doesNotMatch(js, /url\(|https?:\/\/(?!www\.w3\.org\/2000\/svg)/, "no external assets");
   const docmd = await readRepo("docs/shell-s2c2-agents-identity.md");
-  for (const k of ["S2C2-R1", "predecessor test seams", "Diamond Temple", "H1", "exact committed record"]) assert.ok(docmd.includes(k), `stage doc mentions ${k}`);
+  for (const k of ["S2C2-R1", "predecessor test seams", "Diamond Temple", "H1", "exact committed record", "H2-K1"]) assert.ok(docmd.includes(k), `stage doc mentions ${k}`);
+  assert.match(block, /\.identity-roster-short \{ display: none; \}/, "short Keeper subtitle hidden by default");
+  assert.match(narrow, /\.identity-roster-label \.identity-roster-short \{ position: static; display: block;/, "short Keeper subtitle in the narrow roster");
   blocks += 1;
 }
 
 assert.equal(blocks, 9);
-console.log(`POND_SHELL_S2C2_AGENTS_IDENTITY_SELFTEST_PASS · 9 blocks · ${projected.entries.length} identities · 2 reserved · 6 D-P32 steps none reached`);
+console.log(`POND_SHELL_S2C2_AGENTS_IDENTITY_SELFTEST_PASS · H2-K1 · 9 blocks · ${projected.entries.length} identities · 1 concept · 1 session · 6 components · 2 context chips · 6 D-P32 steps none reached`);

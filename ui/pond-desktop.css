@@ -3096,7 +3096,28 @@ body.is-modal-open { overflow: hidden; }
 .identity-roster-label { display: flex; flex-direction: column; min-width: 0; }
 .identity-roster-label strong { font-weight: 650; }
 .identity-roster-label small { color: var(--text-muted); font-size: 12px; }
-.is-reserved .identity-roster-button { border-style: dashed; border-color: rgba(215, 189, 98, 0.4); }
+.is-reserved .identity-roster-button, .is-concept .identity-roster-button, .is-session .identity-roster-button { border-style: dashed; border-color: rgba(215, 189, 98, 0.4); }
+/* H2-K1 — context chips, related components and the four independent axes. */
+.identity-roster-short { display: none; }
+.identity-context-chip {
+  align-self: flex-start; display: inline-block; margin-top: 3px; padding: 1px 7px; border: 1px solid var(--line);
+  border-radius: 999px; color: var(--text-soft); font: 600 10.5px/1.5 var(--mono); letter-spacing: 0.04em; white-space: nowrap;
+}
+.identity-context-chip.is-desk { border-color: rgba(215, 189, 98, 0.5); color: var(--gold); }
+.identity-context-chip.is-fixture { border-style: dashed; color: var(--text-muted); }
+.agent-identity-sheet > .identity-context-chip { margin-top: 10px; }
+.identity-component-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.identity-component { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; background: rgba(2, 9, 12, 0.55); }
+.identity-component strong { color: var(--text); font-size: 13.5px; }
+.identity-component-meaning { color: var(--text-soft); font-size: 12.5px; }
+.identity-component-disposition { align-self: flex-start; margin-top: 3px; padding: 0 6px; border: 1px solid rgba(141, 247, 157, 0.35); border-radius: 5px; color: var(--green); font: 600 10.5px/1.6 var(--mono); }
+.identity-component .identity-source { overflow-wrap: anywhere; }
+.identity-components .identity-note { margin-top: 8px; }
+.identity-axes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
+.identity-axes div { min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.identity-axes dt { color: var(--text-muted); font: 600 10.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.identity-axes dd { margin: 2px 0 0; color: var(--text); font-size: 13px; overflow-wrap: anywhere; }
+.identity-source-line { display: block; margin-top: 8px; overflow-wrap: anywhere; }
 .agent-crest {
   position: relative; display: inline-grid; flex: none; place-items: center; width: 40px; height: 40px;
   margin-bottom: 12px; color: var(--crest, var(--text));
@@ -3157,6 +3178,9 @@ body.is-modal-open { overflow: hidden; }
 .identity-step-posture { flex-basis: 100%; color: var(--text-muted); font-size: 12px; }
 .identity-personality { padding: 12px 14px; border-left: 3px solid rgba(172, 150, 255, 0.55); border-radius: 0 10px 10px 0; background: rgba(40, 30, 70, 0.28); }
 .identity-personality p { margin: 0 0 4px; color: var(--text-soft); font-style: italic; font-family: Georgia, "Times New Roman", serif; }
+@media (max-width: 1180px) {
+  .identity-axes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 800px) {
   .agent-identity-body { grid-template-columns: 1fr; }
 }
@@ -3169,6 +3193,9 @@ body.is-modal-open { overflow: hidden; }
   .identity-roster-label strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 11px; line-height: 1.25; overflow-wrap: anywhere; }
   .identity-roster-label small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .identity-facts div { grid-template-columns: 1fr; gap: 0; }
+  .identity-roster-label .identity-roster-short { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; color: var(--text-muted); font-size: 10px; line-height: 1.2; }
+  .identity-roster-button .identity-context-chip { align-self: center; max-width: 100%; padding: 0 5px; font-size: 10px; line-height: 1.25; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+  .identity-component-list { grid-template-columns: 1fr; }
 }
 
 /* LORE-LAND-AMBIENCE-001 — gentle life on the centered Lore Land. Presentation

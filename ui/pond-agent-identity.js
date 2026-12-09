@@ -2,8 +2,11 @@
 // A pure projection over four committed fixtures (D-P1 presence, D-P24
 // registry evidence, D-P25 front face, D-P32 docking lane) into roster
 // entries, crest keys and sheet rows. Every fact row names its source file
-// and field. Diamond Temple and Keeper are reserved identities: a binding is
-// proposed, never established (awaits H1). Nothing here binds, admits, docks,
+// and field. H2-K1: Diamond Temple is a Director-approved environment concept
+// (not an agent, identity or deployment) shown with its related ecosystem
+// components, each citing its own source; Keeper is an owner-controlled Pond
+// Agent session identity with no current session evidence. Their copy is
+// static and never derived from fixtures. Nothing here binds, admits, docks,
 // verifies, connects, fetches, persists or claims a capability. Selection is
 // memory-only; textContent only; every render clears before deriving.
 //
@@ -18,7 +21,7 @@ import registryRecord from "./generated/pond-stage-d-agent-registry.js";
 import frontFaceRecord from "./generated/pond-stage-d-generic-agent-front-face.js";
 import dockingRecord, { assessPondAgentDockingBrief } from "./generated/pond-stage-d-agent-docking-lane.js";
 
-export const AGENT_IDENTITY_VERSION = "pond-agent-identity-s2c2-r1";
+export const AGENT_IDENTITY_VERSION = "pond-agent-identity-h2-k1";
 
 export const SOURCE = Object.freeze({
   presence: "D-P1 presence fixture",
@@ -41,7 +44,37 @@ export const DOCKING_STEPS = Object.freeze([
 export const STEP_POSTURE_TEXT = "declared, not performed";
 export const NOT_VERIFIED = "Not verified here";
 export const DOCKING_NOTE = "The docking reference applies to remote and community agents.";
-export const RESERVED_LINE = (target) => `Reserved identity, proposed binding to ${target} not established (awaits H1)`;
+
+// ---- H2-K1 static vocabulary (Director-approved; never fixture-derived) ----
+export const CONCEPT_LINE = "An environment concept. Not an agent, not a canonical identity, and not a verified deployed environment.";
+export const CONCEPT_SUBTITLE = "Environment concept";
+export const KEEPER_SUBTITLE = "Owner-controlled Pond Agent session identity";
+export const KEEPER_SHORT = "Owner-controlled session";
+export const KEEPER_LINE = "An owner-controlled Pond Agent session identity. No current session is shown or implied.";
+export const NOT_ESTABLISHED = "Not established here";
+export const AUTHORITY_NONE = "None — presentation only";
+export const COMPONENTS_HEADING = "Related ecosystem components";
+export const TOPOLOGY_NOTE = "This vocabulary does not describe runtime topology or activation.";
+export const AXIS_LABELS = Object.freeze(["Evidence", "Runtime", "Identity binding", "Authority"]);
+const axes = (evidence) => Object.freeze([evidence, NOT_ESTABLISHED, NOT_ESTABLISHED, AUTHORITY_NONE]
+  .map((value, i) => Object.freeze({ label: AXIS_LABELS[i], value })));
+const component = (name, meaning, disposition, source) => Object.freeze({ name, meaning, disposition, source });
+// Six components in Director order; each cites its own source and disposition.
+export const DIAMOND_COMPONENTS = Object.freeze([
+  component("Diamond Home", "Persistent guest environment", "Reviewed redacted excerpt", "ToadAid/Agent0 @ b8aa456 · diamond_home/README.md L1–5, L31–33"),
+  component("Diamond Temple Desktop", "Demonstration and readiness machinery", "Reviewed redacted excerpt", "ToadAid/Agent0 @ b8aa456 · diamond_temple_desktop/README.md L3–6, L41"),
+  component("Diamond Agent0", "Intelligence display designation", "Exact committed source", "ToadAid/Agent0 @ b8aa456 · docs/toadaid/IDENTITY_DOCTRINE.md §1"),
+  component("Diamond OS", "Engine designation", "Exact committed source", "ToadAid/Agent0 @ b8aa456 · docs/toadaid/IDENTITY_DOCTRINE.md §1"),
+  component("Agent Zero", "Inherited upstream framework", "Exact committed source", "ToadAid/Agent0 @ b8aa456 · docs/toadaid/UPSTREAM_PROVENANCE.md"),
+  component("Sentinel", "Separately governed protection and evidence system", "Director summary", "ToadAid/toadaid-sentinel @ 98314df · SEN-DT-001-DIAMOND-SHIELD-BLUEPRINT.md"),
+]);
+export const KEEPER_SOURCE = "ToadAid/toadaid-pond-agent @ 1b90f8b · server/lib/keeper_session/owner_control.js L1–15";
+// Presentation context by accepted fixture key only (Director D1). The D-P25
+// Agent0 fixture keeps its own label; no Diamond context is attached to it.
+const CONTEXT_OF_KEY = Object.freeze({
+  "presence:agent:fixture:stage-d-p0:trading-desk-agent0": Object.freeze({ text: "Trading Desk context", tone: "desk" }),
+  "front:toadaid.agent0": Object.freeze({ text: "D-P25 fixture", tone: "fixture" }),
+});
 
 const PROFILE_TEXT = Object.freeze({
   personal_agent: "Personal agent",
@@ -112,7 +145,7 @@ const noDuplicates = (ids) => ids.every(str) && new Set(ids).size === ids.length
 // Pond's own descriptive lines. Never a claim; rendered in a separate block.
 const DESCRIPTION = Object.freeze({
   "reserved:diamond-temple": "A quiet hall of facets, held open for the day its name can be earned.",
-  "reserved:keeper": "A lantern by the gate, waiting for a keeper to be named.",
+  "reserved:keeper": "A lantern by the gate, kept by its owner.",
   default: "Pond keeps a place for this agent and describes nothing beyond what the fixture says.",
 });
 
@@ -217,6 +250,7 @@ const fromDocking = (rec) => {
 const finish = (e) => Object.freeze({
   ...e,
   description: DESCRIPTION[e.key] ?? DESCRIPTION.default,
+  context: CONTEXT_OF_KEY[e.key] ?? null,
   descriptor: Object.freeze(e.descriptor),
   claims: Object.freeze(e.claims),
   docking: e.dockingBrief ? Object.freeze({ applies: true, steps: Object.freeze(e.dockingBrief) }) : Object.freeze({ applies: false, note: DOCKING_NOTE }),
@@ -259,24 +293,20 @@ export const projectAgentIdentities = (sources = defaultIdentitySources) => {
     const desk = presence.find((p) => p.key === "presence:agent:fixture:stage-d-p0:trading-desk-agent0");
     if (desk) desk.descriptor.push(...registry);
   }
-  const agent0 = front.find((p) => p.agentId === "toadaid.agent0");
 
+  // Static concept and session entries: independent of fixture availability.
   const reserved = [
     {
-      key: "reserved:diamond-temple", name: "Diamond Temple", kind: "reserved", crest: "native-diamond",
-      subtitle: "Reserved identity", dockingBrief: null,
-      reservedLine: RESERVED_LINE("Agent0"),
-      descriptor: agent0
-        ? [row("References descriptor", `${agent0.name} (${agent0.agentId})`, SOURCE.frontFace, agent0.descriptor[0].field)]
-        : [row("References descriptor", "Agent0 descriptor unavailable here", SOURCE.frontFace, "projections")],
-      claims: [],
+      key: "reserved:diamond-temple", name: "Diamond Temple", kind: "concept", crest: "native-diamond",
+      subtitle: CONCEPT_SUBTITLE, dockingBrief: null, reservedLine: CONCEPT_LINE,
+      components: DIAMOND_COMPONENTS, axes: axes("Director-approved concept"), sourceLine: null,
+      descriptor: [], claims: [],
     },
     {
-      key: "reserved:keeper", name: "Keeper", kind: "reserved", crest: "native-keeper",
-      subtitle: "Reserved identity", dockingBrief: null,
-      reservedLine: RESERVED_LINE("a Pond agent"),
-      descriptor: [row("Descriptor", "No descriptor in this build", "This build", "none")],
-      claims: [],
+      key: "reserved:keeper", name: "Keeper", kind: "session", crest: "native-keeper",
+      subtitle: KEEPER_SUBTITLE, shortSubtitle: KEEPER_SHORT, dockingBrief: null, reservedLine: KEEPER_LINE,
+      components: null, axes: axes("Documented in source"), sourceLine: KEEPER_SOURCE,
+      descriptor: [row("Session", NOT_ESTABLISHED, "This build", "none")], claims: [],
     },
   ];
   const all = [...reserved, ...fixtures];
@@ -377,6 +407,12 @@ const crestNode = (doc, entry) => {
   return c;
 };
 
+const contextChip = (doc, ctx) => {
+  const c = el(doc, "span", `identity-context-chip is-${ctx.tone}`, ctx.text);
+  c.dataset.identityContext = ctx.tone;
+  return c;
+};
+
 const factList = (doc, rows) => {
   const dl = el(doc, "dl", "identity-facts");
   for (const r of rows) {
@@ -401,17 +437,47 @@ export const renderSheet = (doc, sheet, entry) => {
   titles.append(el(doc, "span", "eyebrow", entry.subtitle), el(doc, "h3", null, entry.name));
   head.append(crestNode(doc, entry), titles);
   sheet.append(head);
+  if (entry.context) sheet.append(contextChip(doc, entry.context));
   if (entry.reservedLine) sheet.append(el(doc, "p", "identity-reserved-line", entry.reservedLine));
 
-  const desc = el(doc, "section", "identity-section identity-descriptor");
-  desc.dataset.identityBlock = "descriptor";
-  desc.append(el(doc, "h4", null, "Descriptor"), factList(doc, entry.descriptor));
-  sheet.append(desc);
+  if (entry.components) {
+    const comp = el(doc, "section", "identity-section identity-components");
+    comp.dataset.identityBlock = "components";
+    const ul = el(doc, "ul", "identity-component-list");
+    for (const c of entry.components) {
+      const li = el(doc, "li", "identity-component");
+      li.append(el(doc, "strong", null, c.name), el(doc, "span", "identity-component-meaning", c.meaning),
+        el(doc, "span", "identity-component-disposition", c.disposition), el(doc, "small", "identity-source", c.source));
+      ul.append(li);
+    }
+    comp.append(el(doc, "h4", null, COMPONENTS_HEADING), ul, el(doc, "p", "identity-note", TOPOLOGY_NOTE));
+    sheet.append(comp);
+  }
+  if (entry.axes) {
+    const ax = el(doc, "dl", "identity-axes");
+    ax.dataset.identityBlock = "axes";
+    for (const a of entry.axes) {
+      const d = el(doc, "div");
+      d.append(el(doc, "dt", null, a.label), el(doc, "dd", null, a.value));
+      ax.append(d);
+    }
+    sheet.append(ax);
+    if (entry.sourceLine) sheet.append(el(doc, "small", "identity-source identity-source-line", entry.sourceLine));
+  }
+
+  if (entry.descriptor.length) {
+    const desc = el(doc, "section", "identity-section identity-descriptor");
+    desc.dataset.identityBlock = "descriptor";
+    desc.append(el(doc, "h4", null, "Descriptor"), factList(doc, entry.descriptor));
+    sheet.append(desc);
+  }
 
   const claims = el(doc, "section", "identity-section identity-claims");
   claims.dataset.identityBlock = "claims";
   claims.append(el(doc, "h4", null, "Declared / Verified here"));
-  if (entry.claims.length === 0) {
+  if (entry.kind === "concept") {
+    claims.append(el(doc, "p", "identity-note", "Not an agent: no agent claims apply to an environment concept."));
+  } else if (entry.claims.length === 0) {
     claims.append(el(doc, "p", "identity-note", "No claims in this build."));
   } else {
     const table = el(doc, "table", "identity-claim-table");
@@ -445,7 +511,7 @@ export const renderSheet = (doc, sheet, entry) => {
     }
     dock.append(ol);
   } else {
-    dock.append(el(doc, "p", "identity-note", entry.docking.note));
+    dock.append(el(doc, "p", "identity-note", entry.kind === "concept" ? "Not an agent: docking does not apply to an environment concept." : entry.docking.note));
   }
   sheet.append(dock);
 
@@ -490,7 +556,13 @@ export const renderAgentIdentity = (doc, root, sources = defaultIdentitySources)
     b.dataset.identityKey = e.key;
     b.setAttribute("aria-pressed", "false");
     const label = el(doc, "span", "identity-roster-label");
-    label.append(el(doc, "strong", null, e.name), el(doc, "small", null, e.subtitle));
+    label.append(el(doc, "strong", null, e.name), el(doc, "small", "identity-roster-subtitle", e.subtitle));
+    if (e.shortSubtitle) {
+      const short = el(doc, "small", "identity-roster-short", e.shortSubtitle);
+      short.setAttribute("aria-hidden", "true");
+      label.append(short);
+    }
+    if (e.context) label.append(contextChip(doc, e.context));
     b.append(crestNode(doc, e), label);
     b.addEventListener("click", () => selectIdentity(e.key));
     li.append(b);
