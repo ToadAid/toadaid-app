@@ -16,7 +16,8 @@ const pondStageDConnectionsRecord = deepFreeze({
     "contractVersions": [
       "pond-generic-agent-front-face-d-p25",
       "pond-agent-docking-lane-d-p32",
-      "pond-transport-policy-decision-d-p20"
+      "pond-transport-policy-decision-d-p20",
+      "pond-bridge-stage55a-intake-framing-source-binding-h2-c1"
     ]
   },
   "postures": [
@@ -254,18 +255,190 @@ const pondStageDConnectionsRecord = deepFreeze({
     "posture": "no_projection_available_to_this_workspace",
     "plainWords": "No conforming connection-provider projection is available to this workspace — not a claim that no provider exists elsewhere. The boundary is assigned outside this app (ADR-0001); ToadAid App stays provider-neutral.",
     "outstanding": [
-      "Publish a trusted-channel map with precedence (its first deliverable)",
+      "Verify channel precedence at runtime — a channel ordering is declared, precedence is not verified",
       "Hold an admission-first intake boundary for admitted senders only",
       "Own the delivery-state runtime",
       "Feed host-identified projections through the existing exact-shape seams (L3-P1)"
     ]
+  },
+  "intakeFraming": {
+    "contractVersion": "pond-connections-intake-framing-h2-c1",
+    "statusLine": "Intake framing: declared · no intake runtime · no delivery state · activation NOT_INCLUDED",
+    "sourceBinding": {
+      "commit": "a7e3e4d7ded84c8766203103a49af9331ba0c919",
+      "framingBlob": "4b81e398d8923a11cbe84d6de7f98a85efe48a0a",
+      "reconciliationBlob": "9bc818b40cca06bd2281e650fe7fd52502de88bf",
+      "framingSchema": "stage55a.governed_agent_intake_framing_channel.v1",
+      "reconciliationSchema": "stage55a_r1.canon_reconciliation.v1",
+      "posture": "source_binding_not_runtime_identity_proof"
+    },
+    "lawBasis": {
+      "historicalCommit": "53de8698a6da1c14da752b637b825ca80ebd9d0f",
+      "historicalPosture": "preserved_not_rewritten",
+      "reconciledCommit": "e5120b2e0c982a527abcdc33b1c4f7db16f066d8",
+      "reconciledAdr": "adr/0001-trusted-connection-provider-assignment.md"
+    },
+    "ordering": {
+      "declared": [
+        "trusted_runtime_configuration",
+        "operator_task_input",
+        "conversation_context",
+        "retrieved_evidence",
+        "canonical_memory",
+        "provider_output",
+        "authority_decisions"
+      ],
+      "posture": "declared_channel_ordering_only",
+      "verifiedRuntimePrecedence": "not_verified",
+      "plainWords": "A channel ordering is declared by the producer. Runtime precedence has not been verified by any receiver."
+    },
+    "channels": [
+      {
+        "id": "trusted_runtime_configuration",
+        "writers": [
+          "bridge_trusted_local_runtime_configuration_path"
+        ],
+        "readers": [
+          "bridge_runtime",
+          "pond_front_face"
+        ],
+        "precedence": "requires_verified_precedence_not_verified",
+        "whenUnknown": "unknown_channel_precedence",
+        "channelAuthority": "not_established_by_producer"
+      },
+      {
+        "id": "operator_task_input",
+        "writers": [
+          "human_operator_via_human_facing_client"
+        ],
+        "readers": [
+          "bridge_request_edge",
+          "reasoning_client"
+        ],
+        "precedence": "not_applicable",
+        "whenUnknown": "unknown_channel_precedence",
+        "channelAuthority": "not_established_by_producer"
+      },
+      {
+        "id": "conversation_context",
+        "writers": [
+          "admitted_participants_via_governed_conversation_runtime"
+        ],
+        "readers": [
+          "conversation_runtime",
+          "operator_display",
+          "receiver_evaluation"
+        ],
+        "precedence": "requires_verified_precedence_not_verified",
+        "whenUnknown": "unknown_channel_precedence",
+        "channelAuthority": "not_established_by_producer"
+      },
+      {
+        "id": "retrieved_evidence",
+        "writers": [
+          "bridge_bounded_evidence_adapters",
+          "remote_peers"
+        ],
+        "readers": [
+          "specialists",
+          "verifiers",
+          "request_edge"
+        ],
+        "precedence": "requires_verified_precedence_not_verified",
+        "whenUnknown": "unknown_channel_precedence",
+        "channelAuthority": "not_established_by_producer"
+      },
+      {
+        "id": "canonical_memory",
+        "writers": [
+          "scope_governed_continuity_mechanisms"
+        ],
+        "readers": [
+          "living_agent_continuity_subject",
+          "admitted_readers"
+        ],
+        "precedence": "requires_verified_precedence_not_verified",
+        "whenUnknown": "unknown_channel_precedence",
+        "channelAuthority": "not_established_by_producer"
+      },
+      {
+        "id": "provider_output",
+        "writers": [
+          "reasoning_providers",
+          "admitted_specialists"
+        ],
+        "readers": [
+          "request_edge",
+          "humans",
+          "other_admitted_agents"
+        ],
+        "precedence": "requires_verified_precedence_not_verified",
+        "whenUnknown": "provider_incompatible",
+        "channelAuthority": "not_established_by_producer"
+      },
+      {
+        "id": "authority_decisions",
+        "writers": [
+          "canonical_governance_path",
+          "authorized_governance_surface"
+        ],
+        "readers": [
+          "mirror_core",
+          "bridge_enforcement_projection",
+          "bounded_consequence_host"
+        ],
+        "precedence": "requires_verified_precedence_not_verified",
+        "whenUnknown": "unknown_channel_precedence",
+        "channelAuthority": "not_established_by_producer"
+      }
+    ],
+    "failClosedOutcomes": [
+      "unsupported_trusted_framing",
+      "unknown_channel_precedence",
+      "provider_incompatible",
+      "insufficient_evidence"
+    ],
+    "responsibilities": [
+      {
+        "decisionId": "D1",
+        "assigned": "admission_record_checker_not_issuer",
+        "implementedCapability": "not_implemented"
+      },
+      {
+        "decisionId": "D2",
+        "assigned": "delivery_state_runtime_responsibility_assigned_not_implemented",
+        "implementedCapability": "not_implemented"
+      },
+      {
+        "decisionId": "D3",
+        "assigned": "existing_stage_52b_p1_stdio_only_transport_law_preserved_no_new_transport_class",
+        "implementedCapability": "not_implemented"
+      },
+      {
+        "decisionId": "D4",
+        "assigned": "stage_55a_channel_map_is_the_bridge_authored_trusted_channel_map_reconciled_to_adr_0001",
+        "implementedCapability": "not_implemented"
+      }
+    ],
+    "deliveryState": {
+      "assignedRuntimeResponsibility": "assigned_not_implemented",
+      "semanticOwner": "canonical_messaging_contract",
+      "runtimeImplemented": false
+    },
+    "producerRule": "producer_declarations_are_not_established_authority_receiver_must_independently_prove",
+    "intakeRuntime": "no_intake_runtime_in_this_projection",
+    "identityBinding": "not_established",
+    "activation": "NOT_INCLUDED",
+    "authority": "none"
   },
   "distinctions": [
     "Descriptor ≠ identity proof",
     "Reachability ≠ admission",
     "Admission ≠ Grant",
     "Transport ≠ authority",
-    "Receipt ≠ proof of delivery"
+    "Receipt ≠ proof of delivery",
+    "Declared ordering ≠ verified precedence",
+    "Assigned responsibility ≠ implemented capability"
   ],
   "law": {
     "connectionIsEstablished": false,

@@ -3454,3 +3454,12 @@ body.is-modal-open { overflow: hidden; }
 .connections-stage .connections-boundary-count { font-family: var(--mono); }
 .connections-stage .connections-truth-line { position: relative; font-size: 12px; color: var(--text-soft); }
 @media (max-width: 720px) { .connections-stage .connection-split { grid-template-columns: 1fr; } .connections-stage .connections-cards { grid-template-columns: 1fr; } }
+/* H2-C1 intake-framing boundary card (declared ordering, assigned-not-implemented; connections-stage scoped) */
+.connections-stage .connections-boundary-card[data-connection-boundary="intake_framing"] { grid-column: 1 / -1; }
+.connections-stage .connections-framing-order { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: cx-frame; }
+.connections-stage .connections-framing-order li { position: relative; display: grid; align-content: start; gap: 3px; padding: 8px 10px 8px 34px; border-left: 2px dashed rgba(var(--cx), 0.5); counter-increment: cx-frame; }
+.connections-stage .connections-framing-order li::before { content: counter(cx-frame); position: absolute; left: 8px; top: 9px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-family: var(--mono); border: 1px solid rgba(var(--cx), 0.6); color: rgb(var(--cx)); }
+.connections-stage .connections-framing-order strong { font-size: 12px; }
+.connections-stage .connections-framing-order small { font-size: 11px; line-height: 1.4; color: var(--text-muted); }
+.connections-stage .connections-framing-duties li { display: grid; gap: 2px; }
+.connections-stage .connections-framing-duties small { font-size: 11px; line-height: 1.4; color: var(--text-muted); }
