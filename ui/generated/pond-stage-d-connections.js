@@ -290,7 +290,7 @@ const pondStageDConnectionsRecord = deepFreeze({
       ],
       "posture": "declared_channel_ordering_only",
       "verifiedRuntimePrecedence": "not_verified",
-      "plainWords": "A channel ordering is declared by the producer. Runtime precedence has not been verified by any receiver."
+      "plainWords": "A channel ordering is declared by the producer. Runtime precedence is not verified by this projection."
     },
     "channels": [
       {
@@ -402,28 +402,37 @@ const pondStageDConnectionsRecord = deepFreeze({
       {
         "decisionId": "D1",
         "assigned": "admission_record_checker_not_issuer",
-        "implementedCapability": "not_implemented"
+        "implementedByThisReconciliation": false,
+        "runtimeImplementation": "not_established_here",
+        "groundwork": null
       },
       {
         "decisionId": "D2",
         "assigned": "delivery_state_runtime_responsibility_assigned_not_implemented",
-        "implementedCapability": "not_implemented"
+        "implementedByThisReconciliation": false,
+        "runtimeImplementation": "not_established_here",
+        "groundwork": null
       },
       {
         "decisionId": "D3",
         "assigned": "existing_stage_52b_p1_stdio_only_transport_law_preserved_no_new_transport_class",
-        "implementedCapability": "not_implemented"
+        "implementedByThisReconciliation": false,
+        "runtimeImplementation": "not_established_here",
+        "groundwork": null
       },
       {
         "decisionId": "D4",
         "assigned": "stage_55a_channel_map_is_the_bridge_authored_trusted_channel_map_reconciled_to_adr_0001",
-        "implementedCapability": "not_implemented"
+        "implementedByThisReconciliation": false,
+        "runtimeImplementation": "not_established_here",
+        "groundwork": "stage_55a_declared_channel_map"
       }
     ],
     "deliveryState": {
-      "assignedRuntimeResponsibility": "assigned_not_implemented",
+      "assignedRuntimeResponsibility": "assigned_runtime_not_established_here",
       "semanticOwner": "canonical_messaging_contract",
-      "runtimeImplemented": false
+      "runtimeImplementation": "not_established_here",
+      "implementedPerR1Record": false
     },
     "producerRule": "producer_declarations_are_not_established_authority_receiver_must_independently_prove",
     "intakeRuntime": "no_intake_runtime_in_this_projection",
@@ -438,7 +447,7 @@ const pondStageDConnectionsRecord = deepFreeze({
     "Transport ≠ authority",
     "Receipt ≠ proof of delivery",
     "Declared ordering ≠ verified precedence",
-    "Assigned responsibility ≠ implemented capability"
+    "Assigned responsibility ≠ established runtime implementation"
   ],
   "law": {
     "connectionIsEstablished": false,

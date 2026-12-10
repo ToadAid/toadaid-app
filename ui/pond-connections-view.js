@@ -8,8 +8,9 @@
 //
 // H2-C1 adds the intake-framing boundary card: the declared Stage 55A channel
 // ordering and its R1 reconciliation, shown strictly as declarations — ordering
-// is not verified precedence, an assigned responsibility is not an implemented
-// capability, and no producer establishes authority.
+// is not verified by this projection, an assigned responsibility is shown apart
+// from runtime implementation (not established here), and no producer
+// establishes authority.
 //
 // Hostile-input discipline (D-P34-R1): the supplied source is read ONCE into a
 // bounded plain-data snapshot built from null-prototype objects, refusing
@@ -111,8 +112,11 @@ const validIntakeFraming = (f) =>
   Array.isArray(f.failClosedOutcomes) && f.failClosedOutcomes.length === 4 &&
   f.failClosedOutcomes.every((o, i) => o === FAIL_CLOSED[i]) &&
   Array.isArray(f.responsibilities) && f.responsibilities.length === 4 &&
-  f.responsibilities.every((d, i) => d?.decisionId === `D${i + 1}` && d.implementedCapability === "not_implemented") &&
-  f.deliveryState?.runtimeImplemented === false;
+  f.responsibilities.every((d, i) => d?.decisionId === `D${i + 1}` &&
+    d.implementedByThisReconciliation === false && d.runtimeImplementation === "not_established_here" &&
+    (d.groundwork === null || d.groundwork === "stage_55a_declared_channel_map")) &&
+  f.deliveryState?.runtimeImplementation === "not_established_here" &&
+  f.deliveryState.implementedPerR1Record === false;
 
 const validShape = (s) =>
   s.contractVersion === "pond-connections-view-d-p36" &&
@@ -304,7 +308,11 @@ export const renderPondConnectionsView = (
   duties.append(...f.responsibilities.map((d) => {
     const item = doc.createElement("li");
     item.dataset.framingDecision = d.decisionId;
-    item.append(text(doc, "strong", null, `${d.decisionId} · assigned`), text(doc, "small", null, `${plain(d.assigned)} — implemented capability: ${plain(d.implementedCapability)}`));
+    item.append(
+      text(doc, "strong", null, `${d.decisionId} · assigned`),
+      text(doc, "small", null, plain(d.assigned)),
+      text(doc, "small", null, `implemented by this reconciliation: no · runtime implementation: not established here${d.groundwork ? ` · existing groundwork: ${plain(d.groundwork)}` : ""}`),
+    );
     return item;
   }));
   const outcomes = doc.createElement("ul");
@@ -313,7 +321,7 @@ export const renderPondConnectionsView = (
   const details = doc.createElement("details");
   details.className = "connection-satisfy";
   details.append(
-    text(doc, "summary", null, `Declared channel ordering · ${f.channels.length} classes · precedence not verified`),
+    text(doc, "summary", null, `Declared channel ordering · ${f.channels.length} classes · precedence not verified here`),
     text(doc, "p", "connection-satisfy-note", f.ordering.plainWords),
     order,
   );
@@ -323,7 +331,7 @@ export const renderPondConnectionsView = (
     details,
     text(doc, "h5", null, `Fails closed · ${f.failClosedOutcomes.length} outcomes`),
     outcomes,
-    text(doc, "h5", null, "Responsibilities · assigned, not implemented"),
+    text(doc, "h5", null, "Responsibilities · assigned · runtime not established here"),
     duties,
     text(doc, "p", "connection-sources", `source binding (not runtime identity proof) · commit ${f.sourceBinding.commit.slice(0, 12)} · framing blob ${f.sourceBinding.framingBlob.slice(0, 12)} · reconciliation blob ${f.sourceBinding.reconciliationBlob.slice(0, 12)} · historical law ${f.lawBasis.historicalCommit.slice(0, 8)} preserved · reconciled to ${f.lawBasis.reconciledAdr} @ ${f.lawBasis.reconciledCommit.slice(0, 8)}`),
   );

@@ -36,7 +36,12 @@ export interface PondH2C1Responsibility {
   readonly decisionId: "D1" | "D2" | "D3" | "D4";
   readonly assignedResponsibility: string;
   readonly bridgePosture: string;
-  readonly implementedCapability: "not_implemented";
+  // Exact source meaning: the R1 record says implemented_by_this_reconciliation
+  // is false. That is not an ecosystem-wide absence claim; runtime
+  // implementation is simply not established by this projection.
+  readonly implementedByThisReconciliation: false;
+  readonly runtimeImplementation: "not_established_here";
+  readonly existingGroundwork: "stage_55a_declared_channel_map" | null;
 }
 
 export interface PondBridgeStage55AIntakeFramingSourceBindingFixture {
@@ -105,8 +110,11 @@ export type PondH2C1Invariant_NotRuntimeIdentity = Assert<
 export type PondH2C1Invariant_PrecedenceNotVerified = Assert<
   Equal<F["verifiedRuntimePrecedence"], "not_verified">
 >;
-export type PondH2C1Invariant_NothingImplemented = Assert<
-  Equal<PondH2C1Responsibility["implementedCapability"], "not_implemented">
+export type PondH2C1Invariant_ReconciliationImplementsNothing = Assert<
+  Equal<PondH2C1Responsibility["implementedByThisReconciliation"], false>
+>;
+export type PondH2C1Invariant_RuntimeNotEstablishedHere = Assert<
+  Equal<PondH2C1Responsibility["runtimeImplementation"], "not_established_here">
 >;
 export type PondH2C1Invariant_NoProducerAuthority = Assert<
   Equal<PondH2C1ChannelRow["channelAuthority"], "not_established_by_producer">

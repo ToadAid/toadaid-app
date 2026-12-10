@@ -116,7 +116,8 @@ export const pondStageDConnectionsRecord = Object.freeze({
   // commit-pinned source binding (C1 fixture). Repository identity stays in
   // provenance only; the view remains provider-neutral. Declared ordering is
   // never presented as verified precedence, and an assigned responsibility is
-  // never presented as an implemented capability.
+  // presented separately from runtime implementation, which is not established
+  // here (exact source meaning: implemented_by_this_reconciliation false).
   intakeFraming: Object.freeze({
     contractVersion: "pond-connections-intake-framing-h2-c1" as const,
     statusLine: "Intake framing: declared · no intake runtime · no delivery state · activation NOT_INCLUDED",
@@ -138,7 +139,7 @@ export const pondStageDConnectionsRecord = Object.freeze({
       declared: Object.freeze(c1.channelClasses.map(String)),
       posture: c1.orderingPosture,
       verifiedRuntimePrecedence: c1.verifiedRuntimePrecedence,
-      plainWords: "A channel ordering is declared by the producer. Runtime precedence has not been verified by any receiver.",
+      plainWords: "A channel ordering is declared by the producer. Runtime precedence is not verified by this projection.",
     }),
     channels: Object.freeze(c1.channelMap.map((row) => Object.freeze({
       id: row.channelId,
@@ -152,12 +153,15 @@ export const pondStageDConnectionsRecord = Object.freeze({
     responsibilities: Object.freeze(c1.responsibilities.map((d) => Object.freeze({
       decisionId: d.decisionId,
       assigned: d.bridgePosture,
-      implementedCapability: d.implementedCapability,
+      implementedByThisReconciliation: d.implementedByThisReconciliation,
+      runtimeImplementation: d.runtimeImplementation,
+      groundwork: d.existingGroundwork,
     }))),
     deliveryState: Object.freeze({
-      assignedRuntimeResponsibility: "assigned_not_implemented" as const,
+      assignedRuntimeResponsibility: "assigned_runtime_not_established_here" as const,
       semanticOwner: c1.deliveryState.semanticOwner,
-      runtimeImplemented: c1.deliveryState.deliveryRuntimeImplemented,
+      runtimeImplementation: "not_established_here" as const,
+      implementedPerR1Record: c1.deliveryState.deliveryRuntimeImplemented,
     }),
     producerRule: c1.producerDeclarationRule,
     intakeRuntime: c1.intakeRuntime,
@@ -172,7 +176,7 @@ export const pondStageDConnectionsRecord = Object.freeze({
     "Transport ≠ authority",
     "Receipt ≠ proof of delivery",
     "Declared ordering ≠ verified precedence",
-    "Assigned responsibility ≠ implemented capability",
+    "Assigned responsibility ≠ established runtime implementation",
   ]),
   law: Object.freeze({
     connectionIsEstablished: false,

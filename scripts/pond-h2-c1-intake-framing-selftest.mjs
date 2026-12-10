@@ -57,7 +57,9 @@ for (const row of c1.channelMap) {
   assert.ok(OUTCOMES.includes(row.whenPrecedenceUnknownOrContradictory), row.channelId);
 }
 assert.deepEqual(c1.responsibilities.map((d) => d.decisionId), ["D1", "D2", "D3", "D4"]);
-assert.ok(c1.responsibilities.every((d) => d.implementedCapability === "not_implemented"));
+assert.ok(c1.responsibilities.every((d) => d.implementedByThisReconciliation === false), "exact source meaning");
+assert.ok(c1.responsibilities.every((d) => d.runtimeImplementation === "not_established_here"), "evidence-bounded, not an ecosystem-wide absence claim");
+assert.deepEqual(c1.responsibilities.map((d) => d.existingGroundwork), [null, null, null, "stage_55a_declared_channel_map"], "D4 groundwork preserved");
 assert.equal(c1.orderingPosture, "declared_channel_ordering_only");
 assert.equal(c1.verifiedRuntimePrecedence, "not_verified");
 assert.equal(c1.deliveryState.deliveryRuntimeImplemented, false);
@@ -84,15 +86,18 @@ for (const [i, row] of c1.channelMap.entries()) {
   assert.notEqual(f.channels[i].precedence, "verified", "precedence is never presented as verified");
 }
 assert.deepEqual(f.failClosedOutcomes, OUTCOMES);
-assert.deepEqual(f.responsibilities.map((d) => [d.decisionId, d.assigned, d.implementedCapability]),
-  c1.responsibilities.map((d) => [d.decisionId, d.bridgePosture, "not_implemented"]));
-assert.equal(f.deliveryState.runtimeImplemented, false);
+assert.deepEqual(f.responsibilities.map((d) => [d.decisionId, d.assigned, d.implementedByThisReconciliation, d.runtimeImplementation, d.groundwork]),
+  c1.responsibilities.map((d) => [d.decisionId, d.bridgePosture, false, "not_established_here", d.existingGroundwork]));
+assert.equal(f.ordering.plainWords, "A channel ordering is declared by the producer. Runtime precedence is not verified by this projection.");
+assert.doesNotMatch(JSON.stringify(f), /by any receiver|implementedCapability|"runtimeImplemented"/, "no ecosystem-wide absence claims");
+assert.equal(f.deliveryState.runtimeImplementation, "not_established_here");
+assert.equal(f.deliveryState.implementedPerR1Record, false, "exact R1 source meaning");
 assert.equal(f.identityBinding, "not_established");
 assert.equal(f.activation, "NOT_INCLUDED");
 assert.equal(f.authority, "none");
 assert.equal(r.authority, "none");
 assert.ok(r.distinctions.includes("Declared ordering ≠ verified precedence"));
-assert.ok(r.distinctions.includes("Assigned responsibility ≠ implemented capability"));
+assert.ok(r.distinctions.includes("Assigned responsibility ≠ established runtime implementation"));
 
 // Provider-neutral: repository identity stays in provenance, never in the view record.
 const recordText = JSON.stringify(r);
@@ -135,8 +140,9 @@ const makeDom = () => {
   const shown = JSON.stringify(card);
   for (const must of [
     /Intake framing: declared · no intake runtime · no delivery state · activation NOT_INCLUDED/,
-    /precedence not verified/, /Runtime precedence has not been verified/,
-    /assigned, not implemented/, /implemented capability: not implemented/,
+    /precedence not verified here/, /Runtime precedence is not verified by this projection/,
+    /runtime not established here/, /implemented by this reconciliation: no · runtime implementation: not established here/,
+    /existing groundwork: stage 55a declared channel map/,
     /authority not established by producer/, /source binding \(not runtime identity proof\)/,
     /historical law 53de8698 preserved/, /e5120b2e/, /Fails closed · 4 outcomes/,
   ]) assert.match(shown, must);
@@ -154,13 +160,13 @@ const adversarial = {
   "framing blob one-hex flip": mutate((x) => { x.intakeFraming.sourceBinding.framingBlob = flip(x.intakeFraming.sourceBinding.framingBlob); }),
   "reconciliation blob flip": mutate((x) => { x.intakeFraming.sourceBinding.reconciliationBlob = flip(x.intakeFraming.sourceBinding.reconciliationBlob); }),
   "precedence claimed verified": mutate((x) => { x.intakeFraming.ordering.verifiedRuntimePrecedence = "verified"; }),
-  "capability claimed implemented": mutate((x) => { x.intakeFraming.responsibilities[1].implementedCapability = "implemented"; }),
+  "runtime claimed established": mutate((x) => { x.intakeFraming.responsibilities[1].runtimeImplementation = "established"; }),
   "producer authority widened": mutate((x) => { x.intakeFraming.channels[6].channelAuthority = "established"; }),
   "channel reordered": mutate((x) => { x.intakeFraming.channels.reverse(); }),
   "class dropped": mutate((x) => { x.intakeFraming.ordering.declared.pop(); }),
   "outcome dropped": mutate((x) => { x.intakeFraming.failClosedOutcomes.pop(); }),
   "decision dropped": mutate((x) => { x.intakeFraming.responsibilities.pop(); }),
-  "delivery runtime claimed": mutate((x) => { x.intakeFraming.deliveryState.runtimeImplemented = true; }),
+  "delivery runtime claimed": mutate((x) => { x.intakeFraming.deliveryState.runtimeImplementation = "established"; }),
   "identity bound": mutate((x) => { x.intakeFraming.identityBinding = "established"; }),
   "activation included": mutate((x) => { x.intakeFraming.activation = "INCLUDED"; }),
   "authority granted": mutate((x) => { x.intakeFraming.authority = "some"; }),

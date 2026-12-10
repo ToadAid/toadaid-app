@@ -41,7 +41,7 @@ assert.deepEqual(r.steps.map((s) => s.id), [...POND_STAGE_DP32_SEQUENCE_STEPS]);
 assert.equal(r.transport.policies, p20.length);
 assert.equal(r.transport.recorded + r.transport.refused, p20.length);
 assert.deepEqual([r.transport.recorded, r.transport.refused], [2, 17]);
-assert.deepEqual(r.distinctions, ["Descriptor ≠ identity proof", "Reachability ≠ admission", "Admission ≠ Grant", "Transport ≠ authority", "Receipt ≠ proof of delivery", "Declared ordering ≠ verified precedence", "Assigned responsibility ≠ implemented capability"]);
+assert.deepEqual(r.distinctions, ["Descriptor ≠ identity proof", "Reachability ≠ admission", "Admission ≠ Grant", "Transport ≠ authority", "Receipt ≠ proof of delivery", "Declared ordering ≠ verified precedence", "Assigned responsibility ≠ established runtime implementation"]);
 assert.equal(r.provider.posture, "no_projection_available_to_this_workspace");
 // R1 semantic regressions: fixture-bounded admission wording, unknown stays
 // unknown, the ladder is a docking reference, capability authorization is

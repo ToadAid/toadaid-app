@@ -63,10 +63,10 @@ export const h2C1BridgeStage55AIntakeFraming = {
     "insufficient_evidence",
   ],
   responsibilities: [
-    { decisionId: "D1", assignedResponsibility: "bridge_hosts_the_assigned_provider_boundary_and_checks_admission_records_it_does_not_issue_them", bridgePosture: "admission_record_checker_not_issuer", implementedCapability: "not_implemented" },
-    { decisionId: "D2", assignedResponsibility: "delivery_state_runtime_responsibility_belongs_to_bridge_semantic_ownership_remains_with_the_messaging_contract_assignment_does_not_establish_implementation", bridgePosture: "delivery_state_runtime_responsibility_assigned_not_implemented", implementedCapability: "not_implemented" },
-    { decisionId: "D3", assignedResponsibility: "local_stdio_mcp_is_the_assigned_first_slice_transport_a2a_remains_deferred", bridgePosture: "existing_stage_52b_p1_stdio_only_transport_law_preserved_no_new_transport_class", implementedCapability: "not_implemented" },
-    { decisionId: "D4", assignedResponsibility: "bridge_authors_the_conforming_trusted_channel_map", bridgePosture: "stage_55a_channel_map_is_the_bridge_authored_trusted_channel_map_reconciled_to_adr_0001", implementedCapability: "not_implemented" },
+    { decisionId: "D1", assignedResponsibility: "bridge_hosts_the_assigned_provider_boundary_and_checks_admission_records_it_does_not_issue_them", bridgePosture: "admission_record_checker_not_issuer", implementedByThisReconciliation: false, runtimeImplementation: "not_established_here", existingGroundwork: null },
+    { decisionId: "D2", assignedResponsibility: "delivery_state_runtime_responsibility_belongs_to_bridge_semantic_ownership_remains_with_the_messaging_contract_assignment_does_not_establish_implementation", bridgePosture: "delivery_state_runtime_responsibility_assigned_not_implemented", implementedByThisReconciliation: false, runtimeImplementation: "not_established_here", existingGroundwork: null },
+    { decisionId: "D3", assignedResponsibility: "local_stdio_mcp_is_the_assigned_first_slice_transport_a2a_remains_deferred", bridgePosture: "existing_stage_52b_p1_stdio_only_transport_law_preserved_no_new_transport_class", implementedByThisReconciliation: false, runtimeImplementation: "not_established_here", existingGroundwork: null },
+    { decisionId: "D4", assignedResponsibility: "bridge_authors_the_conforming_trusted_channel_map", bridgePosture: "stage_55a_channel_map_is_the_bridge_authored_trusted_channel_map_reconciled_to_adr_0001", implementedByThisReconciliation: false, runtimeImplementation: "not_established_here", existingGroundwork: "stage_55a_declared_channel_map" },
   ],
   deliveryState: {
     historicalPosture: "unassigned_by_canonical_messaging_contract",
