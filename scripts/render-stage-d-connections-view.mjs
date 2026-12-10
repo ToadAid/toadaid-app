@@ -63,16 +63,28 @@ const provenance = {
     "src/fixtures/stage-d-p25-generic-agent-front-face.ts",
     "src/fixtures/stage-d-p32-agent-docking-lane.ts",
     "src/fixtures/stage-d-p20-pond-transport.ts",
+    "src/fixtures/h2-c1-bridge-stage55a-intake-framing.ts",
   ],
-  renderedStages: ["D-P36"],
-  contractVersions: ["pond-connections-view-d-p36"],
+  renderedStages: ["D-P36", "H2-C1"],
+  contractVersions: ["pond-connections-view-d-p36", "pond-connections-intake-framing-h2-c1"],
+  intakeFramingSource: {
+    repository: "ToadAid/mirror-desktop-bridge",
+    commit: "a7e3e4d7ded84c8766203103a49af9331ba0c919",
+    tree: "e9a7d73e05ed84ea96dc52f300e6065a4f35a618",
+    framing: { path: "src/stage55AGovernedAgentIntakeFramingChannelContract.ts", blob: "4b81e398d8923a11cbe84d6de7f98a85efe48a0a" },
+    reconciliation: { path: "src/stage55ACanonReconciliation.ts", blob: "9bc818b40cca06bd2281e650fe7fd52502de88bf" },
+    posture: "exact_commit_source_binding_not_runtime_identity_proof",
+  },
   bundler: { name: "esbuild", version: esbuildPackage.version },
   authority: "none",
   runtimeActivationPosture: "not_included",
   note:
     "One bounded presentation-only composition of committed D-P25, D-P32 and " +
     "D-P20 fixtures; no connection, discovery, transport, intake, admission or " +
-    "Grant exists, and the provider boundary stays neutral.",
+    "Grant exists, and the provider boundary stays neutral. H2-C1 adds the " +
+    "declared Stage 55A intake-framing posture and its R1 reconciliation from " +
+    "one exact Bridge commit: declared ordering, not verified precedence; " +
+    "assigned responsibility, not implemented capability; authority none.",
 };
 const provenanceText = `${JSON.stringify(provenance, null, 2)}\n`;
 const provenanceUrl = fromRoot("ui/generated/pond-stage-d-connections-provenance.json");

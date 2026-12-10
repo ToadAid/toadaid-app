@@ -41,7 +41,7 @@ assert.deepEqual(r.steps.map((s) => s.id), [...POND_STAGE_DP32_SEQUENCE_STEPS]);
 assert.equal(r.transport.policies, p20.length);
 assert.equal(r.transport.recorded + r.transport.refused, p20.length);
 assert.deepEqual([r.transport.recorded, r.transport.refused], [2, 17]);
-assert.deepEqual(r.distinctions, ["Descriptor ≠ identity proof", "Reachability ≠ admission", "Admission ≠ Grant", "Transport ≠ authority", "Receipt ≠ proof of delivery"]);
+assert.deepEqual(r.distinctions, ["Descriptor ≠ identity proof", "Reachability ≠ admission", "Admission ≠ Grant", "Transport ≠ authority", "Receipt ≠ proof of delivery", "Declared ordering ≠ verified precedence", "Assigned responsibility ≠ established runtime implementation"]);
 assert.equal(r.provider.posture, "no_projection_available_to_this_workspace");
 // R1 semantic regressions: fixture-bounded admission wording, unknown stays
 // unknown, the ladder is a docking reference, capability authorization is
@@ -102,9 +102,9 @@ const makeDom = () => {
   assert.equal(root.dataset.authority, "none");
   assert.deepEqual(parts.summary.children.map((t) => t.dataset.connectionPosture), [...POSTURES, "established"]);
   assert.deepEqual(parts.summary.children.map((t) => t.children[0].textContent), ["2", "2", "0", "0"]);
-  assert.equal(parts.distinctions.children.length, 5);
+  assert.equal(parts.distinctions.children.length, 7);
   assert.equal(parts.cards.children.length, 4);
-  assert.deepEqual(parts.boundary.children.map((b) => b.dataset.connectionBoundary), ["transport", "provider"]);
+  assert.deepEqual(parts.boundary.children.map((b) => b.dataset.connectionBoundary), ["transport", "provider", "intake_framing"]);
   const shown = JSON.stringify(parts);
   for (const must of [/not established/, /declared, not verified/, /descriptor only — not identity proof/, /declared, not granted/, /Admission is not a Grant/, /no projection available here/, /docking reference/, /not to establish a connection/, /no external transport exists/, /2 recorded · 17 refused/]) {
     assert.match(shown, must);

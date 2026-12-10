@@ -8,6 +8,7 @@ import { stageDP25GenericAgentProjections } from "../fixtures/stage-d-p25-generi
 import { stageDP32AgentDockingBriefs } from "../fixtures/stage-d-p32-agent-docking-lane.js";
 import { stageDP20TransportPolicyMatrix } from "../fixtures/stage-d-p20-pond-transport.js";
 import { POND_STAGE_DP32_SEQUENCE_STEPS } from "../contracts/pond-agent-docking-lane.js";
+import { h2C1BridgeStage55AIntakeFraming as c1 } from "../fixtures/h2-c1-bridge-stage55a-intake-framing.js";
 
 // Plain words for the frozen D-P32 six-step canonical sequence (vocabulary
 // reused, not widened): what evidence would legitimately satisfy each step. It is
@@ -83,6 +84,7 @@ export const pondStageDConnectionsRecord = Object.freeze({
       "pond-generic-agent-front-face-d-p25",
       "pond-agent-docking-lane-d-p32",
       "pond-transport-policy-decision-d-p20",
+      "pond-bridge-stage55a-intake-framing-source-binding-h2-c1",
     ]),
   }),
   postures: Object.freeze([
@@ -104,11 +106,68 @@ export const pondStageDConnectionsRecord = Object.freeze({
     posture: "no_projection_available_to_this_workspace" as const,
     plainWords: "No conforming connection-provider projection is available to this workspace — not a claim that no provider exists elsewhere. The boundary is assigned outside this app (ADR-0001); ToadAid App stays provider-neutral.",
     outstanding: Object.freeze([
-      "Publish a trusted-channel map with precedence (its first deliverable)",
+      "Verify channel precedence at runtime — a channel ordering is declared, precedence is not verified",
       "Hold an admission-first intake boundary for admitted senders only",
       "Own the delivery-state runtime",
       "Feed host-identified projections through the existing exact-shape seams (L3-P1)",
     ]),
+  }),
+  // H2-C1: the declared intake-framing posture, transcribed from one exact,
+  // commit-pinned source binding (C1 fixture). Repository identity stays in
+  // provenance only; the view remains provider-neutral. Declared ordering is
+  // never presented as verified precedence, and an assigned responsibility is
+  // presented separately from runtime implementation, which is not established
+  // here (exact source meaning: implemented_by_this_reconciliation false).
+  intakeFraming: Object.freeze({
+    contractVersion: "pond-connections-intake-framing-h2-c1" as const,
+    statusLine: "Intake framing: declared · no intake runtime · no delivery state · activation NOT_INCLUDED",
+    sourceBinding: Object.freeze({
+      commit: c1.sourceIdentity.commit,
+      framingBlob: c1.framingSource.blob,
+      reconciliationBlob: c1.reconciliationSource.blob,
+      framingSchema: c1.framingSource.schemaVersion,
+      reconciliationSchema: c1.reconciliationSource.schemaVersion,
+      posture: "source_binding_not_runtime_identity_proof" as const,
+    }),
+    lawBasis: Object.freeze({
+      historicalCommit: c1.lawBasis.historicalCommit,
+      historicalPosture: c1.lawBasis.historicalPosture,
+      reconciledCommit: c1.lawBasis.reconciledCommit,
+      reconciledAdr: c1.lawBasis.reconciledAdr,
+    }),
+    ordering: Object.freeze({
+      declared: Object.freeze(c1.channelClasses.map(String)),
+      posture: c1.orderingPosture,
+      verifiedRuntimePrecedence: c1.verifiedRuntimePrecedence,
+      plainWords: "A channel ordering is declared by the producer. Runtime precedence is not verified by this projection.",
+    }),
+    channels: Object.freeze(c1.channelMap.map((row) => Object.freeze({
+      id: row.channelId,
+      writers: Object.freeze(row.writers.map(String)),
+      readers: Object.freeze(row.readers.map(String)),
+      precedence: row.precedenceVerification === "not_applicable" ? "not_applicable" : "requires_verified_precedence_not_verified",
+      whenUnknown: row.whenPrecedenceUnknownOrContradictory,
+      channelAuthority: row.channelAuthority,
+    }))),
+    failClosedOutcomes: Object.freeze(c1.failClosedOutcomes.map(String)),
+    responsibilities: Object.freeze(c1.responsibilities.map((d) => Object.freeze({
+      decisionId: d.decisionId,
+      assigned: d.bridgePosture,
+      implementedByThisReconciliation: d.implementedByThisReconciliation,
+      runtimeImplementation: d.runtimeImplementation,
+      groundwork: d.existingGroundwork,
+    }))),
+    deliveryState: Object.freeze({
+      assignedRuntimeResponsibility: "assigned_runtime_not_established_here" as const,
+      semanticOwner: c1.deliveryState.semanticOwner,
+      runtimeImplementation: "not_established_here" as const,
+      implementedPerR1Record: c1.deliveryState.deliveryRuntimeImplemented,
+    }),
+    producerRule: c1.producerDeclarationRule,
+    intakeRuntime: c1.intakeRuntime,
+    identityBinding: c1.identityBinding,
+    activation: c1.activation,
+    authority: c1.authority,
   }),
   distinctions: Object.freeze([
     "Descriptor ≠ identity proof",
@@ -116,6 +175,8 @@ export const pondStageDConnectionsRecord = Object.freeze({
     "Admission ≠ Grant",
     "Transport ≠ authority",
     "Receipt ≠ proof of delivery",
+    "Declared ordering ≠ verified precedence",
+    "Assigned responsibility ≠ established runtime implementation",
   ]),
   law: Object.freeze({
     connectionIsEstablished: false,

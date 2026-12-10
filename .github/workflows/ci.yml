@@ -191,6 +191,9 @@ jobs:
       - name: Verify Shell S2D2 Governed cards
         run: npm run test:shell-s2d2
 
+      - name: Verify H2-C1 Connections intake framing
+        run: npm run test:h2-c1
+
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}
         env:
@@ -380,6 +383,9 @@ jobs:
 
       - name: Verify Shell S2D2 Governed cards
         run: npm run test:shell-s2d2
+
+      - name: Verify H2-C1 Connections intake framing
+        run: npm run test:h2-c1
 
       - name: Check committed diff whitespace
         shell: bash --noprofile --norc {0}

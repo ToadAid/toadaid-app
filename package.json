@@ -50,6 +50,7 @@
     "test:stage-d-p34": "node scripts/pond-evidence-view-selftest.mjs",
     "test:stage-d-p35": "node scripts/pond-footprints-view-selftest.mjs",
     "test:stage-d-p36": "node scripts/pond-connections-view-selftest.mjs",
+    "test:h2-c1": "node scripts/pond-h2-c1-intake-framing-selftest.mjs",
     "test:shell-s2a": "node scripts/pond-shell-s2a-selftest.mjs",
     "test:shell-s2b": "node scripts/pond-shell-s2b-selftest.mjs",
     "test:shell-s2c1": "node scripts/pond-shell-s2c1-selftest.mjs",

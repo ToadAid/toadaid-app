@@ -234,7 +234,7 @@ const makeDoc = () => {
   assert.match(css, /Shell S2C1 — Daily Intelligence Home/);
   assert.doesNotMatch(css.slice(css.indexOf("Shell S2C1"), css.indexOf("/* Shell S2C2")), /animation\s*:|transition\s*:/);
   assert.match(pkg, /"test:shell-s2c1": "node scripts\/pond-shell-s2c1-selftest\.mjs"/);
-  assert.equal((pkg.match(/"test:/g) || []).length, 58); /* 57→58 in S2D2 (recorded seam: test:shell-s2d2) */ /* 56→57 in S2D1 (recorded seam: test:shell-s2d1) */ /* 55→56 in LORE-LAND-AMBIENCE-001 (recorded seam: test:lore-ambience) */ /* 53→54 in S2C1B, 54→55 in S2C2 (recorded seams: test:shell-s2c1b, test:shell-s2c2) */
+  assert.equal((pkg.match(/"test:/g) || []).length, 59); /* 58→59 in H2-C1 (recorded seam: test:h2-c1) */ /* 57→58 in S2D2 (recorded seam: test:shell-s2d2) */ /* 56→57 in S2D1 (recorded seam: test:shell-s2d1) */ /* 55→56 in LORE-LAND-AMBIENCE-001 (recorded seam: test:lore-ambience) */ /* 53→54 in S2C1B, 54→55 in S2C2 (recorded seams: test:shell-s2c1b, test:shell-s2c2) */
   assert.equal((ci.match(/Verify Shell S2C1 daily intelligence Home/g) || []).length, 2);
   assert.match(ci, /Verify Shell S2B governance lens drawer[\s\S]{0,200}Verify Shell S2C1 daily intelligence Home/);
   blocks += 1;

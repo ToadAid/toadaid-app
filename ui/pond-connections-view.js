@@ -6,6 +6,12 @@
 // D-P20 fixtures only. textContent-only; no selector, no listener, no network,
 // no storage, no connection.
 //
+// H2-C1 adds the intake-framing boundary card: the declared Stage 55A channel
+// ordering and its R1 reconciliation, shown strictly as declarations — ordering
+// is not verified by this projection, an assigned responsibility is shown apart
+// from runtime implementation (not established here), and no producer
+// establishes authority.
+//
 // Hostile-input discipline (D-P34-R1): the supplied source is read ONCE into a
 // bounded plain-data snapshot built from null-prototype objects, refusing
 // __proto__, constructor and prototype keys, accessors, symbols, exotic
@@ -20,7 +26,7 @@ const TYPE_LABEL = {
   front_face_and_docking_request: "Front face + docking request",
 };
 const MAX_DEPTH = 6;
-const MAX_NODES = 800;
+const MAX_NODES = 1200;
 const MAX_STRING = 240;
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
@@ -85,6 +91,33 @@ const text = (doc, tag, className, value) => {
 
 const plain = (value) => String(value).replaceAll("_", " ");
 
+const FRAMING_CLASSES = ["trusted_runtime_configuration", "operator_task_input", "conversation_context", "retrieved_evidence", "canonical_memory", "provider_output", "authority_decisions"];
+const FAIL_CLOSED = ["unsupported_trusted_framing", "unknown_channel_precedence", "provider_incompatible", "insufficient_evidence"];
+const HEX40 = /^[0-9a-f]{40}$/;
+
+const validIntakeFraming = (f) =>
+  f?.contractVersion === "pond-connections-intake-framing-h2-c1" &&
+  f.activation === "NOT_INCLUDED" && f.authority === "none" &&
+  f.intakeRuntime === "no_intake_runtime_in_this_projection" && f.identityBinding === "not_established" &&
+  f.sourceBinding?.posture === "source_binding_not_runtime_identity_proof" &&
+  HEX40.test(f.sourceBinding.commit) && HEX40.test(f.sourceBinding.framingBlob) && HEX40.test(f.sourceBinding.reconciliationBlob) &&
+  f.ordering?.verifiedRuntimePrecedence === "not_verified" &&
+  f.ordering.posture === "declared_channel_ordering_only" &&
+  Array.isArray(f.ordering.declared) && f.ordering.declared.length === 7 &&
+  f.ordering.declared.every((id, i) => id === FRAMING_CLASSES[i]) &&
+  Array.isArray(f.channels) && f.channels.length === 7 &&
+  f.channels.every((c, i) => c?.id === FRAMING_CLASSES[i] &&
+    c.channelAuthority === "not_established_by_producer" && FAIL_CLOSED.includes(c.whenUnknown) &&
+    Array.isArray(c.writers) && Array.isArray(c.readers)) &&
+  Array.isArray(f.failClosedOutcomes) && f.failClosedOutcomes.length === 4 &&
+  f.failClosedOutcomes.every((o, i) => o === FAIL_CLOSED[i]) &&
+  Array.isArray(f.responsibilities) && f.responsibilities.length === 4 &&
+  f.responsibilities.every((d, i) => d?.decisionId === `D${i + 1}` &&
+    d.implementedByThisReconciliation === false && d.runtimeImplementation === "not_established_here" &&
+    (d.groundwork === null || d.groundwork === "stage_55a_declared_channel_map")) &&
+  f.deliveryState?.runtimeImplementation === "not_established_here" &&
+  f.deliveryState.implementedPerR1Record === false;
+
 const validShape = (s) =>
   s.contractVersion === "pond-connections-view-d-p36" &&
   s.runtimeActivationPosture === "not_included" &&
@@ -99,7 +132,8 @@ const validShape = (s) =>
   Array.isArray(s.postures) && s.postures.length === 3 &&
   s.postures.every((p, i) => p?.id === POSTURES[i]) &&
   Array.isArray(s.steps) && s.steps.length === 6 &&
-  Array.isArray(s.distinctions) && s.distinctions.length === 5 &&
+  Array.isArray(s.distinctions) && s.distinctions.length === 7 &&
+  validIntakeFraming(s.intakeFraming) &&
   Array.isArray(s.connections) && s.connections.length > 0 &&
   s.connections.every((c) =>
     c?.established === false && c.identity?.verified === false &&
@@ -253,7 +287,55 @@ export const renderPondConnectionsView = (
     text(doc, "h5", null, "Responsibilities still outstanding"),
     owed,
   );
-  boundary.replaceChildren(transport, provider);
+  const f = s.intakeFraming;
+  const framing = doc.createElement("article");
+  framing.className = "connections-boundary-card";
+  framing.dataset.connectionBoundary = "intake_framing";
+  const order = doc.createElement("ol");
+  order.className = "connections-framing-order";
+  order.append(...f.channels.map((c) => {
+    const item = doc.createElement("li");
+    item.dataset.framingChannel = c.id;
+    item.append(
+      text(doc, "strong", null, plain(c.id)),
+      text(doc, "small", null, `writers: ${c.writers.map(plain).join(", ")} · readers: ${c.readers.map(plain).join(", ")}`),
+      text(doc, "small", null, `${c.precedence === "not_applicable" ? "precedence not applicable" : "precedence requires verification — not verified"} · if unknown: ${plain(c.whenUnknown)} · authority not established by producer`),
+    );
+    return item;
+  }));
+  const duties = doc.createElement("ul");
+  duties.className = "connections-framing-duties";
+  duties.append(...f.responsibilities.map((d) => {
+    const item = doc.createElement("li");
+    item.dataset.framingDecision = d.decisionId;
+    item.append(
+      text(doc, "strong", null, `${d.decisionId} · assigned`),
+      text(doc, "small", null, plain(d.assigned)),
+      text(doc, "small", null, `implemented by this reconciliation: no · runtime implementation: not established here${d.groundwork ? ` · existing groundwork: ${plain(d.groundwork)}` : ""}`),
+    );
+    return item;
+  }));
+  const outcomes = doc.createElement("ul");
+  outcomes.className = "connections-framing-outcomes";
+  outcomes.append(...f.failClosedOutcomes.map((o) => text(doc, "li", null, plain(o))));
+  const details = doc.createElement("details");
+  details.className = "connection-satisfy";
+  details.append(
+    text(doc, "summary", null, `Declared channel ordering · ${f.channels.length} classes · precedence not verified here`),
+    text(doc, "p", "connection-satisfy-note", f.ordering.plainWords),
+    order,
+  );
+  framing.append(
+    text(doc, "h4", null, "Intake framing · declared"),
+    text(doc, "p", "connections-boundary-count", f.statusLine),
+    details,
+    text(doc, "h5", null, `Fails closed · ${f.failClosedOutcomes.length} outcomes`),
+    outcomes,
+    text(doc, "h5", null, "Responsibilities · assigned · runtime not established here"),
+    duties,
+    text(doc, "p", "connection-sources", `source binding (not runtime identity proof) · commit ${f.sourceBinding.commit.slice(0, 12)} · framing blob ${f.sourceBinding.framingBlob.slice(0, 12)} · reconciliation blob ${f.sourceBinding.reconciliationBlob.slice(0, 12)} · historical law ${f.lawBasis.historicalCommit.slice(0, 8)} preserved · reconciled to ${f.lawBasis.reconciledAdr} @ ${f.lawBasis.reconciledCommit.slice(0, 8)}`),
+  );
+  boundary.replaceChildren(transport, provider, framing);
 
   truthLine.textContent = s.truthLine;
   root.dataset.connectionsRenderPosture = "rendered_fixture_only";
